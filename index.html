@@ -12,7 +12,6 @@
       --bg: #ffffff;
       --bg-sidebar: #f7f7f5;
       --bg-hover: #f1f1ef;
-      --bg-active: #efefed;
       --text: #37352f;
       --text-muted: #787774;
       --text-light: #9b9a97;
@@ -21,15 +20,26 @@
       --btn-dark: #2f2d28;
       --btn-dark-hover: #191815;
 
-      /* Notion soft tag colors */
-      --blue-bg: #d3e5ef;
+      /* Notion soft colors */
+      --blue-bg: #e7f3f8;
+      --blue-border: #cde4ef;
       --blue-text: #183b56;
-      --green-bg: #dbeddb;
+      --blue-dot: #2383e2;
+
+      --green-bg: #edf3ec;
+      --green-border: #d0e3ce;
       --green-text: #1c3829;
-      --red-bg: #ffe2dd;
+      --green-dot: #2e9a5d;
+
+      --red-bg: #fdebec;
+      --red-border: #f4d0d2;
       --red-text: #5d1715;
+      --red-dot: #d44c47;
+
       --gray-bg: #f1f1ef;
-      --gray-text: #37352f;
+      --gray-border: #e2e2de;
+      --gray-text: #5a5955;
+      --gray-dot: #9b9a97;
     }
 
     * {
@@ -42,7 +52,7 @@
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
@@ -51,16 +61,16 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      height: 45px;
-      padding: 0 16px;
+      z-index: 20;
+      height: 44px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(6px);
       border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
@@ -81,45 +91,41 @@
     }
 
     .topbar-status {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-light);
       flex-shrink: 0;
+      margin-left: 8px;
     }
 
     /* Page canvas */
     .page {
       width: 100%;
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 36px 20px 64px;
+      padding: 24px 14px 48px;
     }
 
     .page-icon {
-      font-size: 2.2rem;
+      font-size: 1.9rem;
       line-height: 1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       user-select: none;
     }
 
     .page-title {
-      font-size: 1.85rem;
+      font-size: 1.45rem;
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--text);
       line-height: 1.25;
       margin-bottom: 6px;
+      word-break: break-word;
     }
 
     .page-subtitle {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 20px 0;
+      margin-bottom: 20px;
     }
 
     .hidden {
@@ -131,17 +137,17 @@
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
+      padding: 12px 14px;
+      font-size: 0.88rem;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .callout-error {
       background: var(--red-bg);
-      border-color: #f4c7c0;
+      border-color: var(--red-border);
       color: var(--red-text);
     }
 
@@ -150,11 +156,11 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 20px;
+      padding: 18px 16px;
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .form-group:last-of-type {
@@ -169,10 +175,11 @@
       margin-bottom: 6px;
     }
 
-    select {
+    select,
+    .combo-input {
       width: 100%;
       padding: 10px 12px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-family: inherit;
       color: var(--text);
       background-color: var(--bg);
@@ -180,22 +187,121 @@
       border-radius: 6px;
       outline: none;
       transition: border-color 0.15s, background-color 0.15s;
-      cursor: pointer;
     }
 
-    select:hover:not(:disabled) {
+    select:hover:not(:disabled),
+    .combo-input:hover:not(:disabled) {
       background-color: var(--bg-sidebar);
     }
 
-    select:focus {
+    select:focus,
+    .combo-input:focus {
       border-color: #2383e2;
       box-shadow: 0 0 0 2px rgba(35, 131, 226, 0.15);
+      background-color: var(--bg);
     }
 
-    select:disabled {
+    select:disabled,
+    .combo-input:disabled {
       background-color: var(--bg-sidebar);
       color: var(--text-light);
       cursor: not-allowed;
+    }
+
+    /* Searchable Combobox (Lokasi) */
+    .combo-wrap {
+      position: relative;
+    }
+
+    .combo-input {
+      padding-right: 36px;
+    }
+
+    .combo-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      font-size: 1.05rem;
+      line-height: 1;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .combo-clear:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .combo-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(15, 15, 15, 0.08);
+      max-height: 260px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .combo-option {
+      padding: 10px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background-color 0.1s;
+    }
+
+    .combo-option:last-child {
+      border-bottom: none;
+    }
+
+    .combo-option:hover,
+    .combo-option.active {
+      background-color: var(--bg-hover);
+    }
+
+    .combo-opt-name {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .combo-opt-date {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      white-space: nowrap;
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .combo-empty {
+      padding: 12px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    .helper-hint {
+      font-size: 0.76rem;
+      color: var(--text-light);
+      margin-top: 5px;
     }
 
     /* Buttons */
@@ -207,7 +313,7 @@
       font-family: inherit;
       font-size: 0.9rem;
       font-weight: 500;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: 6px;
       cursor: pointer;
       transition: background-color 0.15s, opacity 0.15s;
@@ -233,7 +339,7 @@
       background-color: var(--bg);
       color: var(--text);
       border: 1px solid var(--border-strong);
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
     .btn-ghost:hover {
@@ -245,17 +351,20 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      margin: 16px 0 24px;
+      margin: 12px 0 18px;
+      padding: 6px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .prop-row {
       display: grid;
-      grid-template-columns: 130px 1fr;
+      grid-template-columns: 92px 1fr;
       align-items: center;
-      min-height: 34px;
-      padding: 4px 6px;
+      min-height: 30px;
+      padding: 3px 4px;
       border-radius: 4px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     .prop-row:hover {
@@ -264,126 +373,249 @@
 
     .prop-key {
       color: var(--text-muted);
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-size: 0.82rem;
     }
 
     .prop-value {
       color: var(--text);
       font-weight: 500;
+      word-break: break-word;
     }
 
-    /* Notion Status Pill */
+    /* Status Pill */
     .tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 2px 9px;
+      gap: 5px;
+      padding: 2px 8px;
       border-radius: 4px;
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       font-weight: 500;
-      line-height: 1.5;
+      line-height: 1.45;
+      white-space: nowrap;
     }
 
     .tag-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .tag-running {
       background-color: var(--blue-bg);
       color: var(--blue-text);
     }
-
-    .tag-running .tag-dot {
-      background-color: #2383e2;
-    }
+    .tag-running .tag-dot { background-color: var(--blue-dot); }
 
     .tag-closed {
       background-color: var(--green-bg);
       color: var(--green-text);
     }
+    .tag-closed .tag-dot { background-color: var(--green-dot); }
 
-    .tag-closed .tag-dot {
-      background-color: #2e9a5d;
+    .tag-habis {
+      background-color: var(--red-bg);
+      color: var(--red-text);
     }
+    .tag-habis .tag-dot { background-color: var(--red-dot); }
 
-    /* Database Section Header */
+    .tag-sisa {
+      background-color: var(--blue-bg);
+      color: var(--blue-text);
+    }
+    .tag-sisa .tag-dot { background-color: var(--blue-dot); }
+
+    .tag-belum {
+      background-color: var(--gray-bg);
+      color: var(--gray-text);
+    }
+    .tag-belum .tag-dot { background-color: var(--gray-dot); }
+
+    /* Section Header & Legend */
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
     }
 
     .section-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--text);
     }
 
     .section-count {
-      font-size: 0.8rem;
-      color: var(--text-light);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Notion Database Table */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* Mobile-First Material Cards (NO horizontal scroll) */
+    .material-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mat-card {
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: 6px;
+      padding: 10px 11px;
+      background: var(--bg);
+    }
+
+    .mat-card.state-habis {
+      border-left-color: var(--red-dot);
+      background: #fffafa;
+    }
+
+    .mat-card.state-sisa {
+      border-left-color: var(--blue-dot);
+      background: #fafdff;
+    }
+
+    .mat-card.state-belum {
+      border-left-color: var(--gray-dot);
+      background: #fafaf9;
+    }
+
+    .mat-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mat-card-title {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .mat-no {
+      color: var(--text-light);
+      font-weight: 500;
+      margin-right: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mat-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 7px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-unit {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 2px;
+    }
+
+    /* Desktop Table (hidden on mobile) */
     .table-wrap {
+      display: none;
       width: 100%;
-      overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 6px;
-      -webkit-overflow-scrolling: touch;
+      overflow: hidden;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 540px;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
     }
 
     thead th {
       background-color: var(--bg-sidebar);
       color: var(--text-muted);
       font-weight: 500;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       text-align: left;
-      padding: 9px 12px;
+      padding: 9px 11px;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
       white-space: nowrap;
     }
 
-    thead th:last-child {
-      border-right: none;
-    }
+    thead th:last-child { border-right: none; }
 
     tbody td {
-      padding: 9px 12px;
+      padding: 9px 11px;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      vertical-align: top;
+      vertical-align: middle;
       color: var(--text);
     }
 
-    tbody td:last-child {
-      border-right: none;
-    }
+    tbody td:last-child { border-right: none; }
+    tbody tr:last-child td { border-bottom: none; }
 
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background-color: var(--bg-hover);
-    }
+    tbody tr.state-habis { background-color: var(--red-bg); }
+    tbody tr.state-sisa { background-color: var(--blue-bg); }
+    tbody tr.state-belum { background-color: #fafaf9; }
 
     .num {
       text-align: right;
@@ -397,20 +629,32 @@
     }
 
     .unit-tag {
-      background-color: var(--gray-bg);
-      color: var(--gray-text);
+      background-color: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      color: var(--text);
       padding: 1px 6px;
       border-radius: 4px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
+    .empty-material {
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: var(--bg-sidebar);
+    }
+
+    /* Desktop breakpoint */
     @media (min-width: 640px) {
       .page {
-        padding: 48px 32px 72px;
+        padding: 44px 28px 68px;
       }
 
       .page-title {
-        font-size: 2.15rem;
+        font-size: 2rem;
       }
 
       .form-section {
@@ -419,11 +663,19 @@
 
       .btn {
         width: auto;
-        min-width: 200px;
+        min-width: 210px;
       }
 
       .prop-row {
-        grid-template-columns: 160px 1fr;
+        grid-template-columns: 140px 1fr;
+      }
+
+      .material-cards {
+        display: none;
+      }
+
+      .table-wrap {
+        display: block;
       }
     }
   </style>
@@ -435,7 +687,7 @@
       <span>/</span>
       <span id="breadcrumbCurrent" class="breadcrumb-current">Pilih Lokasi</span>
     </div>
-    <div id="topbarStatus" class="topbar-status">Read-only</div>
+    <div class="topbar-status">Read-only</div>
   </header>
 
   <main class="page">
@@ -443,7 +695,7 @@
     <section id="session1">
       <div class="page-icon">📋</div>
       <h1 class="page-title">Tracker Material PPJU</h1>
-      <p class="page-subtitle">Pilih PPJU dan lokasi pekerjaan untuk melihat progres tanggal serta rincian pemakaian material.</p>
+      <p class="page-subtitle">Pilih PPJU lalu ketik atau pilih lokasi pekerjaan (diurutkan dari tanggal terbaru).</p>
 
       <div id="loadingBox" class="callout">
         <span>⏳</span>
@@ -461,10 +713,20 @@
         </div>
 
         <div class="form-group">
-          <label for="lokasiSelect">Lokasi (Alamat)</label>
-          <select id="lokasiSelect" disabled>
-            <option value="">Pilih PPJU terlebih dahulu...</option>
-          </select>
+          <label for="lokasiInput">Lokasi (Alamat)</label>
+          <div class="combo-wrap">
+            <input
+              type="text"
+              id="lokasiInput"
+              class="combo-input"
+              placeholder="Pilih PPJU terlebih dahulu..."
+              autocomplete="off"
+              disabled
+            />
+            <button type="button" id="clearLokasiBtn" class="combo-clear hidden" aria-label="Hapus lokasi">×</button>
+            <div id="lokasiDropdown" class="combo-dropdown hidden"></div>
+          </div>
+          <div id="lokasiHint" class="helper-hint hidden">Ketik kata kunci alamat atau pilih langsung dari daftar.</div>
         </div>
 
         <button id="confirmBtn" class="btn btn-primary" disabled>
@@ -473,7 +735,7 @@
       </div>
     </section>
 
-    <!-- JENDELA 2: DETAIL STATUS & TABEL MATERIAL -->
+    <!-- JENDELA 2: DETAIL STATUS & MATERIAL -->
     <section id="session2" class="hidden">
       <div class="page-icon">📍</div>
       <h1 id="detailAlamat" class="page-title">-</h1>
@@ -507,7 +769,17 @@
         <span id="rowCount" class="section-count">0 item</span>
       </div>
 
-      <div class="table-wrap">
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot" style="background:#d44c47"></span>Habis</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#2383e2"></span>Masih Ada Sisa</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#9b9a97"></span>Belum Diambil</span>
+      </div>
+
+      <!-- Mobile Compact Cards -->
+      <div id="materialCards" class="material-cards"></div>
+
+      <!-- Desktop Table -->
+      <div id="desktopTableWrap" class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -517,10 +789,15 @@
               <th class="num">Take</th>
               <th class="num">Sisa</th>
               <th class="center">Satuan</th>
+              <th class="center">Status</th>
             </tr>
           </thead>
           <tbody id="materialTableBody"></tbody>
         </table>
+      </div>
+
+      <div id="emptyMaterialBox" class="empty-material hidden">
+        Belum ada data material pada lokasi ini.
       </div>
 
       <button id="backBtn" class="btn btn-ghost">
@@ -533,6 +810,8 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3MhKN-TbEO3OUDbdBJuRWkAInqpTjnlfQMAb5GPNKKeWvW8TGgJL2IaWnlWFJFcCx/exec';
 
     let allData = [];
+    let currentLokasiList = []; // [{ alamat, dateStr, timestamp }]
+    let selectedLokasiValue = '';
 
     const session1 = document.getElementById('session1');
     const session2 = document.getElementById('session2');
@@ -542,9 +821,106 @@
     const errorBox = document.getElementById('errorBox');
 
     const ppjuSelect = document.getElementById('ppjuSelect');
-    const lokasiSelect = document.getElementById('lokasiSelect');
+    const lokasiInput = document.getElementById('lokasiInput');
+    const lokasiDropdown = document.getElementById('lokasiDropdown');
+    const clearLokasiBtn = document.getElementById('clearLokasiBtn');
+    const lokasiHint = document.getElementById('lokasiHint');
     const confirmBtn = document.getElementById('confirmBtn');
     const backBtn = document.getElementById('backBtn');
+
+    // Parse tanggal dari berbagai format umum (DD/MM/YYYY, YYYY-MM-DD, DD MMM YYYY)
+    function parseDateToTime(dateStr) {
+      if (!dateStr || dateStr === '-') return 0;
+      const s = String(dateStr).trim();
+
+      // Format YYYY-MM-DD atau YYYY/MM/DD
+      let m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+
+      // Format DD/MM/YYYY atau DD-MM-YYYY
+      m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (m) {
+        const year = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+        return new Date(year, +m[2] - 1, +m[1]).getTime();
+      }
+
+      // Format nama bulan Indonesia/Inggris (contoh: 12 Des 2026 / 12 Desember 2026)
+      const months = {
+        jan: 0, januari: 0, january: 0,
+        feb: 1, februari: 1, february: 1,
+        mar: 2, maret: 2, march: 2,
+        apr: 3, april: 3,
+        mei: 4, may: 4,
+        jun: 5, juni: 5, june: 5,
+        jul: 6, juli: 6, july: 6,
+        agu: 7, agt: 7, agustus: 7, aug: 7, august: 7,
+        sep: 8, sept: 8, september: 8,
+        okt: 9, oktober: 9, oct: 9, october: 9,
+        nov: 10, november: 10,
+        des: 11, desember: 11, dec: 11, december: 11
+      };
+      m = s.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+      if (m && months[m[2]] !== undefined) {
+        return new Date(+m[3], months[m[2]], +m[1]).getTime();
+      }
+
+      const fallback = Date.parse(s);
+      return isNaN(fallback) ? 0 : fallback;
+    }
+
+    // Parse angka format Indonesia (1.000,5) atau standar (1000.5)
+    function parseNumber(val) {
+      if (val === null || val === undefined) return 0;
+      let s = String(val).trim();
+      if (s === '' || s === '-') return 0;
+      s = s.replace(/\s+/g, '');
+
+      const hasComma = s.includes(',');
+      const hasDot = s.includes('.');
+
+      if (hasComma && hasDot) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (hasComma) {
+        const parts = s.split(',');
+        if (parts.length === 2 && parts[1].length <= 3) {
+          s = s.replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (hasDot) {
+        const parts = s.split('.');
+        if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
+          s = s.replace(/\./g, '');
+        }
+      }
+
+      const num = parseFloat(s);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function getMaterialState(row) {
+      const takeNum = parseNumber(row.take);
+      const rabNum = parseNumber(row.rab);
+      const hasSisaValue = row.sisa !== '' && row.sisa !== '-';
+      const sisaNum = hasSisaValue ? parseNumber(row.sisa) : (rabNum - takeNum);
+
+      if (takeNum <= 0) {
+        return { key: 'belum', label: 'Belum Diambil', badgeClass: 'tag-belum' };
+      }
+      if (sisaNum <= 0) {
+        return { key: 'habis', label: 'Habis', badgeClass: 'tag-habis' };
+      }
+      return { key: 'sisa', label: 'Ada Sisa', badgeClass: 'tag-sisa' };
+    }
+
+    function isValidMaterial(row) {
+      const mat = (row.material || '').trim();
+      return mat !== '' && mat !== '-';
+    }
 
     async function fetchSheetData() {
       try {
@@ -580,54 +956,147 @@
       });
     }
 
+    function buildLokasiListForPpju(selectedPpju) {
+      const map = new Map();
+
+      allData.forEach(item => {
+        if (item.ppju !== selectedPpju || !item.alamat) return;
+        const ts = parseDateToTime(item.mulai) || parseDateToTime(item.selesai);
+        const displayDate = item.mulai && item.mulai !== '-' ? item.mulai : '';
+
+        if (!map.has(item.alamat)) {
+          map.set(item.alamat, {
+            alamat: item.alamat,
+            dateStr: displayDate,
+            timestamp: ts
+          });
+        } else {
+          const existing = map.get(item.alamat);
+          if (ts > existing.timestamp) {
+            existing.timestamp = ts;
+            if (displayDate) existing.dateStr = displayDate;
+          }
+        }
+      });
+
+      // Urutkan dari tanggal paling baru (descending)
+      return Array.from(map.values()).sort((a, b) => {
+        if (b.timestamp !== a.timestamp) return b.timestamp - a.timestamp;
+        return a.alamat.localeCompare(b.alamat);
+      });
+    }
+
+    function renderLokasiDropdown(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const matches = q
+        ? currentLokasiList.filter(item => item.alamat.toLowerCase().includes(q))
+        : currentLokasiList;
+
+      lokasiDropdown.innerHTML = '';
+
+      if (matches.length === 0) {
+        lokasiDropdown.innerHTML = '<div class="combo-empty">Lokasi tidak ditemukan.</div>';
+      } else {
+        matches.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'combo-option';
+          div.innerHTML = `
+            <span class="combo-opt-name">${escapeHtml(item.alamat)}</span>
+            ${item.dateStr ? `<span class="combo-opt-date">${escapeHtml(item.dateStr)}</span>` : ''}
+          `;
+          div.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            selectLokasi(item.alamat);
+          });
+          lokasiDropdown.appendChild(div);
+        });
+      }
+
+      lokasiDropdown.classList.remove('hidden');
+    }
+
+    function selectLokasi(alamat) {
+      selectedLokasiValue = alamat;
+      lokasiInput.value = alamat;
+      clearLokasiBtn.classList.remove('hidden');
+      lokasiDropdown.classList.add('hidden');
+      confirmBtn.disabled = false;
+    }
+
+    function resetLokasiInput(isDisabled) {
+      selectedLokasiValue = '';
+      lokasiInput.value = '';
+      lokasiInput.disabled = isDisabled;
+      lokasiInput.placeholder = isDisabled
+        ? 'Pilih PPJU terlebih dahulu...'
+        : 'Ketik atau pilih lokasi...';
+      clearLokasiBtn.classList.add('hidden');
+      lokasiDropdown.classList.add('hidden');
+      lokasiHint.classList.toggle('hidden', isDisabled);
+      confirmBtn.disabled = true;
+    }
+
     ppjuSelect.addEventListener('change', () => {
       const selectedPpju = ppjuSelect.value;
-      confirmBtn.disabled = true;
-
       if (!selectedPpju) {
-        lokasiSelect.disabled = true;
-        lokasiSelect.innerHTML = '<option value="">Pilih PPJU terlebih dahulu...</option>';
+        currentLokasiList = [];
+        resetLokasiInput(true);
         return;
       }
 
-      const uniqueLokasi = [...new Set(
-        allData
-          .filter(item => item.ppju === selectedPpju && item.alamat)
-          .map(item => item.alamat)
-      )].sort();
-
-      lokasiSelect.innerHTML = '<option value="">Pilih Lokasi...</option>';
-      uniqueLokasi.forEach(lok => {
-        const opt = document.createElement('option');
-        opt.value = lok;
-        opt.textContent = lok;
-        lokasiSelect.appendChild(opt);
-      });
-      lokasiSelect.disabled = false;
+      currentLokasiList = buildLokasiListForPpju(selectedPpju);
+      resetLokasiInput(false);
     });
 
-    lokasiSelect.addEventListener('change', () => {
-      confirmBtn.disabled = !lokasiSelect.value;
+    lokasiInput.addEventListener('focus', () => {
+      if (!lokasiInput.disabled) {
+        renderLokasiDropdown(lokasiInput.value);
+      }
+    });
+
+    lokasiInput.addEventListener('input', () => {
+      const val = lokasiInput.value;
+      clearLokasiBtn.classList.toggle('hidden', val.length === 0);
+
+      // Cek apakah teks cocok persis dengan salah satu lokasi
+      const exactMatch = currentLokasiList.find(
+        item => item.alamat.toLowerCase() === val.trim().toLowerCase()
+      );
+      selectedLokasiValue = exactMatch ? exactMatch.alamat : '';
+      confirmBtn.disabled = !selectedLokasiValue;
+
+      renderLokasiDropdown(val);
+    });
+
+    lokasiInput.addEventListener('blur', () => {
+      setTimeout(() => lokasiDropdown.classList.add('hidden'), 150);
+    });
+
+    clearLokasiBtn.addEventListener('click', () => {
+      selectedLokasiValue = '';
+      lokasiInput.value = '';
+      clearLokasiBtn.classList.add('hidden');
+      confirmBtn.disabled = true;
+      lokasiInput.focus();
+      renderLokasiDropdown('');
     });
 
     confirmBtn.addEventListener('click', () => {
       const selectedPpju = ppjuSelect.value;
-      const selectedLokasi = lokasiSelect.value;
+      const selectedLokasi = selectedLokasiValue;
 
-      const filtered = allData.filter(
+      const filteredAll = allData.filter(
         item => item.ppju === selectedPpju && item.alamat === selectedLokasi
       );
+      if (filteredAll.length === 0) return;
 
-      if (filtered.length === 0) return;
-
-      const info = filtered[0];
+      const info = filteredAll[0];
       const hasSelesai = info.selesai !== '' && info.selesai !== '-';
 
       document.getElementById('detailAlamat').textContent = selectedLokasi;
       document.getElementById('detailPpju').textContent = selectedPpju;
       document.getElementById('detailMulai').textContent = info.mulai || '-';
       document.getElementById('detailSelesai').textContent = info.selesai || '-';
-      document.getElementById('rowCount').textContent = `${filtered.length} item`;
       breadcrumbCurrent.textContent = selectedLokasi;
 
       const badge = document.getElementById('detailStatus');
@@ -640,21 +1109,81 @@
         badge.className = 'tag tag-running';
       }
 
+      // Hanya hitung dan tampilkan baris yang benar-benar ada materialnya
+      const validRows = filteredAll.filter(isValidMaterial);
+      document.getElementById('rowCount').textContent = `${validRows.length} item`;
+
+      const cardsContainer = document.getElementById('materialCards');
       const tbody = document.getElementById('materialTableBody');
+      const emptyBox = document.getElementById('emptyMaterialBox');
+      const desktopTableWrap = document.getElementById('desktopTableWrap');
+
+      cardsContainer.innerHTML = '';
       tbody.innerHTML = '';
 
-      filtered.forEach(row => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="center">${escapeHtml(row.no || '-')}</td>
-          <td>${escapeHtml(row.material || '-')}</td>
-          <td class="num">${escapeHtml(row.rab || '-')}</td>
-          <td class="num">${escapeHtml(row.take || '0')}</td>
-          <td class="num">${escapeHtml(row.sisa || '-')}</td>
-          <td class="center"><span class="unit-tag">${escapeHtml(row.satuan || '-')}</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
+      if (validRows.length === 0) {
+        emptyBox.classList.remove('hidden');
+        desktopTableWrap.style.display = 'none';
+      } else {
+        emptyBox.classList.add('hidden');
+        desktopTableWrap.style.display = '';
+
+        validRows.forEach((row, idx) => {
+          const state = getMaterialState(row);
+          const noDisplay = row.no || String(idx + 1);
+          const rabDisplay = row.rab || '-';
+          const takeDisplay = row.take || '0';
+          const sisaDisplay = row.sisa || '-';
+          const unitDisplay = row.satuan || '';
+
+          // Mobile Card
+          const card = document.createElement('div');
+          card.className = `mat-card state-${state.key}`;
+          card.innerHTML = `
+            <div class="mat-card-top">
+              <div class="mat-card-title">
+                <span class="mat-no">#${escapeHtml(noDisplay)}</span>${escapeHtml(row.material)}
+              </div>
+              <span class="tag ${state.badgeClass}">
+                <span class="tag-dot"></span>${state.label}
+              </span>
+            </div>
+            <div class="mat-stats">
+              <div class="stat-box">
+                <div class="stat-label">RAB</div>
+                <div class="stat-value">${escapeHtml(rabDisplay)}<span class="stat-unit">${escapeHtml(unitDisplay)}</span></div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Take</div>
+                <div class="stat-value">${escapeHtml(takeDisplay)}<span class="stat-unit">${escapeHtml(unitDisplay)}</span></div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Sisa</div>
+                <div class="stat-value">${escapeHtml(sisaDisplay)}<span class="stat-unit">${escapeHtml(unitDisplay)}</span></div>
+              </div>
+            </div>
+          `;
+          cardsContainer.appendChild(card);
+
+          // Desktop Table Row
+          const tr = document.createElement('tr');
+          tr.className = `state-${state.key}`;
+          tr.innerHTML = `
+            <td class="center">${escapeHtml(noDisplay)}</td>
+            <td>${escapeHtml(row.material)}</td>
+            <td class="num">${escapeHtml(rabDisplay)}</td>
+            <td class="num">${escapeHtml(takeDisplay)}</td>
+            <td class="num">${escapeHtml(sisaDisplay)}</td>
+            <td class="center"><span class="unit-tag">${escapeHtml(unitDisplay || '-')}</span></td>
+            <td class="center">
+              <span class="tag ${state.badgeClass}">
+                <span class="tag-dot"></span>${state.label}
+              </span>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
 
       session1.classList.add('hidden');
       session2.classList.remove('hidden');
