@@ -1146,7 +1146,8 @@
         }
       });
 
-      return Array.from(map.values()).sort((a, b) => {
+     return Array.from(map.values()).sort((a, b) => {
+        if (a.isClosed !== b.isClosed) return a.isClosed ? 1 : -1;
         if (b.timestamp !== a.timestamp) return b.timestamp - a.timestamp;
         return a.alamat.localeCompare(b.alamat);
       });
