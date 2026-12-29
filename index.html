@@ -12,34 +12,37 @@
       --bg: #ffffff;
       --bg-sidebar: #f7f7f5;
       --bg-hover: #f1f1ef;
-      --text: #37352f;
-      --text-muted: #787774;
+      --text: #1f1e1b;
+      --text-body: #37352f;
+      --text-muted: #6f6e69;
       --text-light: #9b9a97;
-      --border: #e9e9e7;
-      --border-strong: #d3d1cb;
-      --btn-dark: #2f2d28;
-      --btn-dark-hover: #191815;
+      --border: #e6e5e2;
+      --border-strong: #cfcdc7;
+      --btn-dark: #252420;
+      --btn-dark-hover: #141311;
 
-      /* Notion soft colors */
-      --blue-bg: #e7f3f8;
-      --blue-border: #cde4ef;
-      --blue-text: #183b56;
-      --blue-dot: #2383e2;
+      /* Warna status tegas & kontras */
+      --habis-accent: #d93025;
+      --habis-bg: #fff3f2;
+      --habis-badge-bg: #fadbd8;
+      --habis-badge-text: #8c1d18;
+      --habis-border: #f3c6c3;
 
-      --green-bg: #edf3ec;
-      --green-border: #d0e3ce;
-      --green-text: #1c3829;
-      --green-dot: #2e9a5d;
+      --sisa-accent: #1a73e8;
+      --sisa-bg: #f1f7fe;
+      --sisa-badge-bg: #d7e8fc;
+      --sisa-badge-text: #124891;
+      --sisa-border: #c3dbf9;
 
-      --red-bg: #fdebec;
-      --red-border: #f4d0d2;
-      --red-text: #5d1715;
-      --red-dot: #d44c47;
+      --belum-accent: #807e78;
+      --belum-bg: #f6f6f4;
+      --belum-badge-bg: #e6e5e0;
+      --belum-badge-text: #474641;
+      --belum-border: #dcdbd5;
 
-      --gray-bg: #f1f1ef;
-      --gray-border: #e2e2de;
-      --gray-text: #5a5955;
-      --gray-dot: #9b9a97;
+      --closed-bg: #e3f3e8;
+      --closed-text: #175c32;
+      --closed-dot: #1e8e3e;
     }
 
     * {
@@ -51,8 +54,8 @@
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+      color: var(--text-body);
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
     }
@@ -62,22 +65,22 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      height: 44px;
-      padding: 0 14px;
+      height: 42px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(6px);
       border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
     .breadcrumb {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -85,13 +88,13 @@
 
     .breadcrumb-current {
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .topbar-status {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-light);
       flex-shrink: 0;
       margin-left: 8px;
@@ -100,45 +103,45 @@
     /* Page canvas */
     .page {
       width: 100%;
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 24px 14px 48px;
+      padding: 16px 12px 44px;
     }
 
     .page-icon {
-      font-size: 1.9rem;
+      font-size: 1.6rem;
       line-height: 1;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       user-select: none;
     }
 
     .page-title {
-      font-size: 1.45rem;
+      font-size: 1.32rem;
       font-weight: 700;
       letter-spacing: -0.025em;
       color: var(--text);
-      line-height: 1.25;
-      margin-bottom: 6px;
+      line-height: 1.22;
+      margin-bottom: 4px;
       word-break: break-word;
     }
 
     .page-subtitle {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Notion callout box */
+    /* Callout */
     .callout {
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      padding: 11px 13px;
+      font-size: 0.85rem;
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -146,9 +149,9 @@
     }
 
     .callout-error {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red-text);
+      background: var(--habis-bg);
+      border-color: var(--habis-border);
+      color: var(--habis-badge-text);
     }
 
     /* Form Controls (Jendela 1) */
@@ -156,30 +159,31 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 18px 16px;
+      padding: 16px 14px;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .form-group:last-of-type {
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
     }
 
     select,
     .combo-input {
       width: 100%;
       padding: 10px 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-family: inherit;
       color: var(--text);
       background-color: var(--bg);
@@ -196,8 +200,8 @@
 
     select:focus,
     .combo-input:focus {
-      border-color: #2383e2;
-      box-shadow: 0 0 0 2px rgba(35, 131, 226, 0.15);
+      border-color: var(--sisa-accent);
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
       background-color: var(--bg);
     }
 
@@ -208,7 +212,7 @@
       cursor: not-allowed;
     }
 
-    /* Searchable Combobox (Lokasi) */
+    /* Searchable Combobox */
     .combo-wrap {
       position: relative;
     }
@@ -250,58 +254,51 @@
       background: var(--bg);
       border: 1px solid var(--border-strong);
       border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(15, 15, 15, 0.08);
-      max-height: 260px;
+      box-shadow: 0 8px 24px rgba(15, 15, 15, 0.1);
+      max-height: 250px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
 
     .combo-option {
-      padding: 10px 12px;
+      padding: 9px 11px;
       cursor: pointer;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 10px;
-      transition: background-color 0.1s;
+      gap: 8px;
     }
 
-    .combo-option:last-child {
-      border-bottom: none;
-    }
-
-    .combo-option:hover,
-    .combo-option.active {
-      background-color: var(--bg-hover);
-    }
+    .combo-option:last-child { border-bottom: none; }
+    .combo-option:hover { background-color: var(--bg-hover); }
 
     .combo-opt-name {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text);
       font-weight: 500;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .combo-opt-date {
-      font-size: 0.75rem;
-      color: var(--text-light);
+      font-size: 0.72rem;
+      color: var(--text-muted);
       white-space: nowrap;
-      padding-top: 2px;
       font-variant-numeric: tabular-nums;
+      padding-top: 2px;
     }
 
     .combo-empty {
       padding: 12px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-light);
       text-align: center;
     }
 
     .helper-hint {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-light);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     /* Buttons */
@@ -311,9 +308,9 @@
       justify-content: center;
       gap: 6px;
       font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
       border-radius: 6px;
       cursor: pointer;
       transition: background-color 0.15s, opacity 0.15s;
@@ -331,7 +328,7 @@
     }
 
     .btn-primary:disabled {
-      opacity: 0.4;
+      opacity: 0.35;
       cursor: not-allowed;
     }
 
@@ -339,60 +336,75 @@
       background-color: var(--bg);
       color: var(--text);
       border: 1px solid var(--border-strong);
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .btn-ghost:hover {
       background-color: var(--bg-hover);
     }
 
-    /* Notion Page Properties (Jendela 2) */
-    .properties {
+    /* Jendela 2: Compact Notion Header & Properties */
+    .detail-head {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin: 12px 0 18px;
-      padding: 6px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .prop-row {
+    .detail-head .page-title {
+      margin-bottom: 0;
+    }
+
+    .properties {
       display: grid;
-      grid-template-columns: 92px 1fr;
-      align-items: center;
-      min-height: 30px;
-      padding: 3px 4px;
-      border-radius: 4px;
-      font-size: 0.86rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 6px;
     }
 
-    .prop-row:hover {
-      background-color: var(--bg-hover);
+    .prop-item {
+      min-width: 0;
+    }
+
+    .prop-item.full {
+      grid-column: 1 / -1;
     }
 
     .prop-key {
-      color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      line-height: 1.2;
     }
 
     .prop-value {
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--text);
-      font-weight: 500;
+      margin-top: 1px;
       word-break: break-word;
     }
 
-    /* Status Pill */
+    /* Badges */
     .tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
+      gap: 4px;
+      padding: 2px 7px;
       border-radius: 4px;
-      font-size: 0.76rem;
-      font-weight: 500;
-      line-height: 1.45;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tag-dot {
@@ -403,112 +415,191 @@
     }
 
     .tag-running {
-      background-color: var(--blue-bg);
-      color: var(--blue-text);
+      background-color: var(--sisa-badge-bg);
+      color: var(--sisa-badge-text);
     }
-    .tag-running .tag-dot { background-color: var(--blue-dot); }
+    .tag-running .tag-dot { background-color: var(--sisa-accent); }
 
     .tag-closed {
-      background-color: var(--green-bg);
-      color: var(--green-text);
+      background-color: var(--closed-bg);
+      color: var(--closed-text);
     }
-    .tag-closed .tag-dot { background-color: var(--green-dot); }
+    .tag-closed .tag-dot { background-color: var(--closed-dot); }
 
     .tag-habis {
-      background-color: var(--red-bg);
-      color: var(--red-text);
+      background-color: var(--habis-badge-bg);
+      color: var(--habis-badge-text);
     }
-    .tag-habis .tag-dot { background-color: var(--red-dot); }
+    .tag-habis .tag-dot { background-color: var(--habis-accent); }
 
     .tag-sisa {
-      background-color: var(--blue-bg);
-      color: var(--blue-text);
+      background-color: var(--sisa-badge-bg);
+      color: var(--sisa-badge-text);
     }
-    .tag-sisa .tag-dot { background-color: var(--blue-dot); }
+    .tag-sisa .tag-dot { background-color: var(--sisa-accent); }
 
     .tag-belum {
-      background-color: var(--gray-bg);
-      color: var(--gray-text);
+      background-color: var(--belum-badge-bg);
+      color: var(--belum-badge-text);
     }
-    .tag-belum .tag-dot { background-color: var(--gray-dot); }
+    .tag-belum .tag-dot { background-color: var(--belum-accent); }
 
-    /* Section Header & Legend */
+    /* Section Header & Status Summary */
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .section-title {
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       color: var(--text);
     }
 
     .section-count {
-      font-size: 0.78rem;
-      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-body);
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
-      padding: 2px 8px;
+      padding: 1px 8px;
       border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .status-summary {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
       font-variant-numeric: tabular-nums;
     }
 
-    .legend {
+    .status-summary .sum-habis { color: var(--habis-badge-text); font-weight: 700; }
+    .status-summary .sum-sisa { color: var(--sisa-badge-text); font-weight: 700; }
+    .status-summary .sum-belum { color: var(--belum-badge-text); font-weight: 700; }
+    .status-summary .sum-sep { color: var(--text-light); margin: 0 5px; }
+
+    /* Quick Filter Legend Buttons */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .legend-item {
+    .filter-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border);
-      padding: 3px 8px;
-      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.12s, background-color 0.12s, border-color 0.12s;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
     }
 
-    .legend-dot {
-      width: 7px;
-      height: 7px;
+    .filter-btn:active {
+      transform: scale(0.97);
+    }
+
+    .filter-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    /* Mobile-First Material Cards (NO horizontal scroll) */
+    .filter-all {
+      background: var(--bg-sidebar);
+      color: var(--text-body);
+      border-color: var(--border-strong);
+    }
+    .filter-all.active {
+      background: var(--btn-dark);
+      color: #ffffff;
+      border-color: var(--btn-dark);
+    }
+
+    .filter-habis {
+      background: var(--habis-badge-bg);
+      color: var(--habis-badge-text);
+      border-color: var(--habis-border);
+    }
+    .filter-habis .filter-dot { background: var(--habis-accent); }
+    .filter-habis.active {
+      background: var(--habis-accent);
+      color: #ffffff;
+      border-color: var(--habis-accent);
+    }
+    .filter-habis.active .filter-dot { background: #ffffff; }
+
+    .filter-sisa {
+      background: var(--sisa-badge-bg);
+      color: var(--sisa-badge-text);
+      border-color: var(--sisa-border);
+    }
+    .filter-sisa .filter-dot { background: var(--sisa-accent); }
+    .filter-sisa.active {
+      background: var(--sisa-accent);
+      color: #ffffff;
+      border-color: var(--sisa-accent);
+    }
+    .filter-sisa.active .filter-dot { background: #ffffff; }
+
+    .filter-belum {
+      background: var(--belum-badge-bg);
+      color: var(--belum-badge-text);
+      border-color: var(--belum-border);
+    }
+    .filter-belum .filter-dot { background: var(--belum-accent); }
+    .filter-belum.active {
+      background: var(--belum-accent);
+      color: #ffffff;
+      border-color: var(--belum-accent);
+    }
+    .filter-belum.active .filter-dot { background: #ffffff; }
+
+    /* Mobile ULTRA-COMPACT Cards (NO horizontal scroll) */
     .material-cards {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .mat-card {
       border: 1px solid var(--border);
-      border-left-width: 3px;
+      border-left: 4px solid var(--belum-accent);
       border-radius: 6px;
-      padding: 10px 11px;
+      overflow: hidden;
       background: var(--bg);
     }
 
     .mat-card.state-habis {
-      border-left-color: var(--red-dot);
-      background: #fffafa;
+      border-color: var(--habis-border);
+      border-left-color: var(--habis-accent);
+      background: var(--habis-bg);
     }
 
     .mat-card.state-sisa {
-      border-left-color: var(--blue-dot);
-      background: #fafdff;
+      border-color: var(--sisa-border);
+      border-left-color: var(--sisa-accent);
+      background: var(--sisa-bg);
     }
 
     .mat-card.state-belum {
-      border-left-color: var(--gray-dot);
-      background: #fafaf9;
+      border-color: var(--belum-border);
+      border-left-color: var(--belum-accent);
+      background: var(--belum-bg);
     }
 
     .mat-card-top {
@@ -516,64 +607,90 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 8px;
+      padding: 7px 9px 6px;
     }
 
     .mat-card-title {
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.3;
+      line-height: 1.28;
       word-break: break-word;
     }
 
     .mat-no {
-      color: var(--text-light);
-      font-weight: 500;
-      margin-right: 4px;
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 3px;
+      padding: 0 4px;
+      margin-right: 5px;
+      vertical-align: 1px;
       font-variant-numeric: tabular-nums;
     }
 
-    .mat-stats {
+    .mat-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.68);
     }
 
-    .stat-box {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 5px 7px;
+    .metric-cell {
+      padding: 4px 8px 5px;
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(0, 0, 0, 0.06);
     }
 
-    .stat-label {
-      font-size: 0.67rem;
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
       color: var(--text-light);
-      font-weight: 600;
+      line-height: 1.2;
     }
 
-    .stat-value {
-      font-size: 0.85rem;
-      font-weight: 600;
+    .metric-value {
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      line-height: 1.25;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .stat-unit {
-      font-size: 0.7rem;
+    .mat-card.state-habis .metric-sisa {
+      color: var(--habis-badge-text);
+    }
+
+    .mat-card.state-sisa .metric-sisa {
+      color: var(--sisa-badge-text);
+    }
+
+    .mat-card.state-belum .metric-take {
+      color: var(--text-light);
+    }
+
+    .metric-unit {
+      font-size: 0.66rem;
+      font-weight: 500;
       color: var(--text-muted);
-      font-weight: 400;
       margin-left: 2px;
     }
 
-    /* Desktop Table (hidden on mobile) */
+    /* Desktop Table */
     .table-wrap {
       display: none;
       width: 100%;
@@ -591,8 +708,10 @@
     thead th {
       background-color: var(--bg-sidebar);
       color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.79rem;
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       text-align: left;
       padding: 9px 11px;
       border-bottom: 1px solid var(--border);
@@ -613,9 +732,14 @@
     tbody td:last-child { border-right: none; }
     tbody tr:last-child td { border-bottom: none; }
 
-    tbody tr.state-habis { background-color: var(--red-bg); }
-    tbody tr.state-sisa { background-color: var(--blue-bg); }
-    tbody tr.state-belum { background-color: #fafaf9; }
+    tbody tr.state-habis { background-color: var(--habis-bg); }
+    tbody tr.state-habis td:first-child { box-shadow: inset 4px 0 0 var(--habis-accent); }
+
+    tbody tr.state-sisa { background-color: var(--sisa-bg); }
+    tbody tr.state-sisa td:first-child { box-shadow: inset 4px 0 0 var(--sisa-accent); }
+
+    tbody tr.state-belum { background-color: var(--belum-bg); }
+    tbody tr.state-belum td:first-child { box-shadow: inset 4px 0 0 var(--belum-accent); }
 
     .num {
       text-align: right;
@@ -628,46 +752,56 @@
       white-space: nowrap;
     }
 
-    .unit-tag {
-      background-color: rgba(255, 255, 255, 0.75);
-      border: 1px solid var(--border);
+    .mat-name-cell {
+      font-weight: 600;
       color: var(--text);
+    }
+
+    .unit-tag {
+      background-color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: var(--text-body);
       padding: 1px 6px;
       border-radius: 4px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
+      font-weight: 500;
     }
 
     .empty-material {
       border: 1px dashed var(--border-strong);
       border-radius: 6px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       background: var(--bg-sidebar);
     }
 
-    /* Desktop breakpoint */
     @media (min-width: 640px) {
       .page {
-        padding: 44px 28px 68px;
+        padding: 36px 28px 64px;
       }
 
       .page-title {
-        font-size: 2rem;
+        font-size: 1.85rem;
       }
 
       .form-section {
         padding: 24px;
       }
 
+      .properties {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        padding: 12px 16px;
+      }
+
+      .prop-item.full {
+        grid-column: auto;
+      }
+
       .btn {
         width: auto;
         min-width: 210px;
-      }
-
-      .prop-row {
-        grid-template-columns: 140px 1fr;
       }
 
       .material-cards {
@@ -695,7 +829,7 @@
     <section id="session1">
       <div class="page-icon">📋</div>
       <h1 class="page-title">Tracker Material PPJU</h1>
-      <p class="page-subtitle">Pilih PPJU lalu ketik atau pilih lokasi pekerjaan (diurutkan dari tanggal terbaru).</p>
+      <p class="page-subtitle">Pilih PPJU lalu ketik atau pilih lokasi pekerjaan (urut dari tanggal terbaru).</p>
 
       <div id="loadingBox" class="callout">
         <span>⏳</span>
@@ -726,7 +860,7 @@
             <button type="button" id="clearLokasiBtn" class="combo-clear hidden" aria-label="Hapus lokasi">×</button>
             <div id="lokasiDropdown" class="combo-dropdown hidden"></div>
           </div>
-          <div id="lokasiHint" class="helper-hint hidden">Ketik kata kunci alamat atau pilih langsung dari daftar.</div>
+          <div id="lokasiHint" class="helper-hint hidden">Ketik kata kunci alamat atau pilih dari daftar.</div>
         </div>
 
         <button id="confirmBtn" class="btn btn-primary" disabled>
@@ -737,28 +871,24 @@
 
     <!-- JENDELA 2: DETAIL STATUS & MATERIAL -->
     <section id="session2" class="hidden">
-      <div class="page-icon">📍</div>
-      <h1 id="detailAlamat" class="page-title">-</h1>
+      <div class="detail-head">
+        <h1 id="detailAlamat" class="page-title">-</h1>
+        <span id="detailStatus" class="tag tag-running">
+          <span class="tag-dot"></span>
+          <span id="detailStatusText">Berjalan</span>
+        </span>
+      </div>
 
       <div class="properties">
-        <div class="prop-row">
+        <div class="prop-item full">
           <div class="prop-key">PPJU</div>
           <div id="detailPpju" class="prop-value">-</div>
         </div>
-        <div class="prop-row">
-          <div class="prop-key">Status</div>
-          <div class="prop-value">
-            <span id="detailStatus" class="tag tag-running">
-              <span class="tag-dot"></span>
-              <span id="detailStatusText">Masih Berjalan</span>
-            </span>
-          </div>
-        </div>
-        <div class="prop-row">
+        <div class="prop-item">
           <div class="prop-key">Mulai</div>
           <div id="detailMulai" class="prop-value">-</div>
         </div>
-        <div class="prop-row">
+        <div class="prop-item">
           <div class="prop-key">Selesai</div>
           <div id="detailSelesai" class="prop-value">-</div>
         </div>
@@ -769,13 +899,25 @@
         <span id="rowCount" class="section-count">0 item</span>
       </div>
 
-      <div class="legend">
-        <span class="legend-item"><span class="legend-dot" style="background:#d44c47"></span>Habis</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#2383e2"></span>Masih Ada Sisa</span>
-        <span class="legend-item"><span class="legend-dot" style="background:#9b9a97"></span>Belum Diambil</span>
+      <div id="statusSummary" class="status-summary"></div>
+
+      <!-- Tombol Filter Cepat (Legend Interaktif) -->
+      <div class="filter-bar" role="group" aria-label="Filter status material">
+        <button type="button" class="filter-btn filter-all active" data-filter="all">
+          Semua (<span id="countAll">0</span>)
+        </button>
+        <button type="button" class="filter-btn filter-habis" data-filter="habis">
+          <span class="filter-dot"></span>Habis (<span id="countHabis">0</span>)
+        </button>
+        <button type="button" class="filter-btn filter-sisa" data-filter="sisa">
+          <span class="filter-dot"></span>Ada Sisa (<span id="countSisa">0</span>)
+        </button>
+        <button type="button" class="filter-btn filter-belum" data-filter="belum">
+          <span class="filter-dot"></span>Belum (<span id="countBelum">0</span>)
+        </button>
       </div>
 
-      <!-- Mobile Compact Cards -->
+      <!-- Mobile Ultra-Compact Cards -->
       <div id="materialCards" class="material-cards"></div>
 
       <!-- Desktop Table -->
@@ -810,8 +952,10 @@
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3MhKN-TbEO3OUDbdBJuRWkAInqpTjnlfQMAb5GPNKKeWvW8TGgJL2IaWnlWFJFcCx/exec';
 
     let allData = [];
-    let currentLokasiList = []; // [{ alamat, dateStr, timestamp }]
+    let currentLokasiList = [];
     let selectedLokasiValue = '';
+    let currentValidRows = [];
+    let activeFilter = 'all';
 
     const session1 = document.getElementById('session1');
     const session2 = document.getElementById('session2');
@@ -827,24 +971,21 @@
     const lokasiHint = document.getElementById('lokasiHint');
     const confirmBtn = document.getElementById('confirmBtn');
     const backBtn = document.getElementById('backBtn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
 
-    // Parse tanggal dari berbagai format umum (DD/MM/YYYY, YYYY-MM-DD, DD MMM YYYY)
     function parseDateToTime(dateStr) {
       if (!dateStr || dateStr === '-') return 0;
       const s = String(dateStr).trim();
 
-      // Format YYYY-MM-DD atau YYYY/MM/DD
       let m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
       if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
 
-      // Format DD/MM/YYYY atau DD-MM-YYYY
       m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
       if (m) {
         const year = m[3].length === 2 ? 2000 + +m[3] : +m[3];
         return new Date(year, +m[2] - 1, +m[1]).getTime();
       }
 
-      // Format nama bulan Indonesia/Inggris (contoh: 12 Des 2026 / 12 Desember 2026)
       const months = {
         jan: 0, januari: 0, january: 0,
         feb: 1, februari: 1, february: 1,
@@ -868,7 +1009,6 @@
       return isNaN(fallback) ? 0 : fallback;
     }
 
-    // Parse angka format Indonesia (1.000,5) atau standar (1000.5)
     function parseNumber(val) {
       if (val === null || val === undefined) return 0;
       let s = String(val).trim();
@@ -909,12 +1049,12 @@
       const sisaNum = hasSisaValue ? parseNumber(row.sisa) : (rabNum - takeNum);
 
       if (takeNum <= 0) {
-        return { key: 'belum', label: 'Belum Diambil', badgeClass: 'tag-belum' };
+        return { key: 'belum', label: 'Belum', badgeClass: 'tag-belum', desktopLabel: 'Belum Diambil' };
       }
       if (sisaNum <= 0) {
-        return { key: 'habis', label: 'Habis', badgeClass: 'tag-habis' };
+        return { key: 'habis', label: 'Habis', badgeClass: 'tag-habis', desktopLabel: 'Habis' };
       }
-      return { key: 'sisa', label: 'Ada Sisa', badgeClass: 'tag-sisa' };
+      return { key: 'sisa', label: 'Sisa', badgeClass: 'tag-sisa', desktopLabel: 'Ada Sisa' };
     }
 
     function isValidMaterial(row) {
@@ -932,7 +1072,12 @@
           throw new Error(json.message || 'Gagal membaca data sheet DATA.');
         }
 
-        allData = json.data || [];
+        allData = (json.data || []).filter(item => {
+          const ppju = (item.ppju || '').trim();
+          const alamat = (item.alamat || '').trim();
+          return ppju !== '' && ppju !== '-' && alamat !== '' && alamat !== '-';
+        });
+
         populatePpjuOptions();
 
         loadingBox.classList.add('hidden');
@@ -979,7 +1124,6 @@
         }
       });
 
-      // Urutkan dari tanggal paling baru (descending)
       return Array.from(map.values()).sort((a, b) => {
         if (b.timestamp !== a.timestamp) return b.timestamp - a.timestamp;
         return a.alamat.localeCompare(b.alamat);
@@ -1036,6 +1180,136 @@
       confirmBtn.disabled = true;
     }
 
+    function updateStatusSummary(rows) {
+      const counts = { habis: 0, sisa: 0, belum: 0 };
+      rows.forEach(r => {
+        counts[r._state.key] += 1;
+      });
+
+      document.getElementById('countAll').textContent = rows.length;
+      document.getElementById('countHabis').textContent = counts.habis;
+      document.getElementById('countSisa').textContent = counts.sisa;
+      document.getElementById('countBelum').textContent = counts.belum;
+
+      const summaryEl = document.getElementById('statusSummary');
+      summaryEl.innerHTML = `
+        <span class="sum-habis">${counts.habis} Habis</span>
+        <span class="sum-sep">·</span>
+        <span class="sum-sisa">${counts.sisa} Ada Sisa</span>
+        <span class="sum-sep">·</span>
+        <span class="sum-belum">${counts.belum} Belum</span>
+      `;
+    }
+
+    function setActiveFilter(filterKey) {
+      activeFilter = filterKey;
+      filterButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filterKey);
+      });
+      renderMaterialList();
+    }
+
+    function renderMaterialList() {
+      const cardsContainer = document.getElementById('materialCards');
+      const tbody = document.getElementById('materialTableBody');
+      const emptyBox = document.getElementById('emptyMaterialBox');
+      const desktopTableWrap = document.getElementById('desktopTableWrap');
+
+      const filteredRows = activeFilter === 'all'
+        ? currentValidRows
+        : currentValidRows.filter(row => row._state.key === activeFilter);
+
+      const rowCountEl = document.getElementById('rowCount');
+      if (activeFilter === 'all') {
+        rowCountEl.textContent = `${currentValidRows.length} item`;
+      } else {
+        rowCountEl.textContent = `${filteredRows.length} / ${currentValidRows.length} item`;
+      }
+
+      cardsContainer.innerHTML = '';
+      tbody.innerHTML = '';
+
+      if (currentValidRows.length === 0) {
+        emptyBox.textContent = 'Belum ada data material pada lokasi ini.';
+        emptyBox.classList.remove('hidden');
+        desktopTableWrap.style.display = 'none';
+        return;
+      }
+
+      if (filteredRows.length === 0) {
+        const labelMap = { habis: 'Habis', sisa: 'Ada Sisa', belum: 'Belum Diambil' };
+        emptyBox.textContent = `Tidak ada material dengan status "${labelMap[activeFilter] || activeFilter}".`;
+        emptyBox.classList.remove('hidden');
+        desktopTableWrap.style.display = 'none';
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      desktopTableWrap.style.display = '';
+
+      filteredRows.forEach((row, idx) => {
+        const state = row._state;
+        const noDisplay = row.no || String(idx + 1);
+        const rabDisplay = row.rab || '-';
+        const takeDisplay = row.take || '0';
+        const sisaDisplay = row.sisa || '-';
+        const unitDisplay = row.satuan || '';
+
+        // Mobile Ultra-Compact Card
+        const card = document.createElement('div');
+        card.className = `mat-card state-${state.key}`;
+        card.innerHTML = `
+          <div class="mat-card-top">
+            <div class="mat-card-title">
+              <span class="mat-no">${escapeHtml(noDisplay)}</span>${escapeHtml(row.material)}
+            </div>
+            <span class="tag ${state.badgeClass}">
+              <span class="tag-dot"></span>${state.label}
+            </span>
+          </div>
+          <div class="mat-metrics">
+            <div class="metric-cell">
+              <span class="metric-label">RAB</span>
+              <span class="metric-value">${escapeHtml(rabDisplay)}<span class="metric-unit">${escapeHtml(unitDisplay)}</span></span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Take</span>
+              <span class="metric-value metric-take">${escapeHtml(takeDisplay)}<span class="metric-unit">${escapeHtml(unitDisplay)}</span></span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Sisa</span>
+              <span class="metric-value metric-sisa">${escapeHtml(sisaDisplay)}<span class="metric-unit">${escapeHtml(unitDisplay)}</span></span>
+            </div>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+
+        // Desktop Table Row
+        const tr = document.createElement('tr');
+        tr.className = `state-${state.key}`;
+        tr.innerHTML = `
+          <td class="center">${escapeHtml(noDisplay)}</td>
+          <td class="mat-name-cell">${escapeHtml(row.material)}</td>
+          <td class="num">${escapeHtml(rabDisplay)}</td>
+          <td class="num">${escapeHtml(takeDisplay)}</td>
+          <td class="num" style="font-weight:700">${escapeHtml(sisaDisplay)}</td>
+          <td class="center"><span class="unit-tag">${escapeHtml(unitDisplay || '-')}</span></td>
+          <td class="center">
+            <span class="tag ${state.badgeClass}">
+              <span class="tag-dot"></span>${state.desktopLabel}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveFilter(btn.dataset.filter);
+      });
+    });
+
     ppjuSelect.addEventListener('change', () => {
       const selectedPpju = ppjuSelect.value;
       if (!selectedPpju) {
@@ -1058,7 +1332,6 @@
       const val = lokasiInput.value;
       clearLokasiBtn.classList.toggle('hidden', val.length === 0);
 
-      // Cek apakah teks cocok persis dengan salah satu lokasi
       const exactMatch = currentLokasiList.find(
         item => item.alamat.toLowerCase() === val.trim().toLowerCase()
       );
@@ -1105,85 +1378,1430 @@
         badgeText.textContent = 'Close';
         badge.className = 'tag tag-closed';
       } else {
-        badgeText.textContent = 'Masih Berjalan';
+        badgeText.textContent = 'Berjalan';
         badge.className = 'tag tag-running';
       }
 
-      // Hanya hitung dan tampilkan baris yang benar-benar ada materialnya
-      const validRows = filteredAll.filter(isValidMaterial);
-      document.getElementById('rowCount').textContent = `${validRows.length} item`;
+      currentValidRows = filteredAll
+        .filter(isValidMaterial)
+        .map(row => ({ ...row, _state: getMaterialState(row) }));
 
+      updateStatusSummary(currentValidRows);
+      setActiveFilter('all');
+
+      session1.classList.add('hidden');
+      session2.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    backBtn.addEventListener('click', () => {
+      session2.classList.add('hidden');
+      session1.classList.remove('hidden');
+      breadcrumbCurrent.textContent = 'Pilih Lokasi';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    fetchSheetData();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracker Material PPJU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-sidebar: #f7f7f5;
+      --bg-hover: #f1f1ef;
+      --text: #1f1e1b;
+      --text-body: #37352f;
+      --text-muted: #6f6e69;
+      --text-light: #9b9a97;
+      --border: #e6e5e2;
+      --border-strong: #cfcdc7;
+      --btn-dark: #252420;
+      --btn-dark-hover: #141311;
+
+      /* Warna status tegas & kontras */
+      --habis-accent: #d93025;
+      --habis-bg: #fff3f2;
+      --habis-badge-bg: #fadbd8;
+      --habis-badge-text: #8c1d18;
+      --habis-border: #f3c6c3;
+
+      --sisa-accent: #1a73e8;
+      --sisa-bg: #f1f7fe;
+      --sisa-badge-bg: #d7e8fc;
+      --sisa-badge-text: #124891;
+      --sisa-border: #c3dbf9;
+
+      --belum-accent: #807e78;
+      --belum-bg: #f6f6f4;
+      --belum-badge-bg: #e6e5e0;
+      --belum-badge-text: #474641;
+      --belum-border: #dcdbd5;
+
+      --closed-bg: #e3f3e8;
+      --closed-text: #175c32;
+      --closed-dot: #1e8e3e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-body);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Top bar ala Notion */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 42px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb-current {
+      color: var(--text);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-status {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    /* Page canvas */
+    .page {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 12px 44px;
+    }
+
+    .page-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-bottom: 6px;
+      user-select: none;
+    }
+
+    .page-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.22;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .page-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Callout */
+    .callout {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .callout-error {
+      background: var(--habis-bg);
+      border-color: var(--habis-border);
+      color: var(--habis-badge-text);
+    }
+
+    /* Form Controls (Jendela 1) */
+    .form-section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      letter-spacing: 0.01em;
+    }
+
+    select,
+    .combo-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    select:hover:not(:disabled),
+    .combo-input:hover:not(:disabled) {
+      background-color: var(--bg-sidebar);
+    }
+
+    select:focus,
+    .combo-input:focus {
+      border-color: var(--sisa-accent);
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+      background-color: var(--bg);
+    }
+
+    select:disabled,
+    .combo-input:disabled {
+      background-color: var(--bg-sidebar);
+      color: var(--text-light);
+      cursor: not-allowed;
+    }
+
+    /* Searchable Combobox */
+    .combo-wrap {
+      position: relative;
+    }
+
+    .combo-input {
+      padding-right: 36px;
+    }
+
+    .combo-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      font-size: 1.05rem;
+      line-height: 1;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .combo-clear:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .combo-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(15, 15, 15, 0.1);
+      max-height: 250px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .combo-option {
+      padding: 9px 11px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .combo-option:last-child { border-bottom: none; }
+    .combo-option:hover { background-color: var(--bg-hover); }
+
+    .combo-opt-name {
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .combo-opt-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+
+    .combo-empty {
+      padding: 12px;
+      font-size: 0.84rem;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    .helper-hint {
+      font-size: 0.74rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s, opacity 0.15s;
+      border: 1px solid transparent;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: var(--btn-dark);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--btn-dark-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      margin-top: 16px;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-hover);
+    }
+
+    /* Jendela 2: Compact Notion Header & Properties */
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .detail-head .page-title {
+      margin-bottom: 0;
+    }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .prop-item {
+      min-width: 0;
+    }
+
+    .prop-item.full {
+      grid-column: 1 / -1;
+    }
+
+    .prop-key {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      line-height: 1.2;
+    }
+
+    .prop-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 1px;
+      word-break: break-word;
+    }
+
+    /* Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tag-running {
+      background-color: var(--sisa-badge-bg);
+      color: var(--sisa-badge-text);
+    }
+    .tag-running .tag-dot { background-color: var(--sisa-accent); }
+
+    .tag-closed {
+      background-color: var(--closed-bg);
+      color: var(--closed-text);
+    }
+    .tag-closed .tag-dot { background-color: var(--closed-dot); }
+
+    .tag-habis {
+      background-color: var(--habis-badge-bg);
+      color: var(--habis-badge-text);
+    }
+    .tag-habis .tag-dot { background-color: var(--habis-accent); }
+
+    .tag-sisa {
+      background-color: var(--sisa-badge-bg);
+      color: var(--sisa-badge-text);
+    }
+    .tag-sisa .tag-dot { background-color: var(--sisa-accent); }
+
+    .tag-belum {
+      background-color: var(--belum-badge-bg);
+      color: var(--belum-badge-text);
+    }
+    .tag-belum .tag-dot { background-color: var(--belum-accent); }
+
+    /* Section Header & Status Summary */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-body);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .status-summary {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-summary .sum-habis { color: var(--habis-badge-text); font-weight: 700; }
+    .status-summary .sum-sisa { color: var(--sisa-badge-text); font-weight: 700; }
+    .status-summary .sum-belum { color: var(--belum-badge-text); font-weight: 700; }
+    .status-summary .sum-sep { color: var(--text-light); margin: 0 5px; }
+
+    /* Quick Filter Legend Buttons */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.12s, background-color 0.12s, border-color 0.12s;
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    .filter-btn:active {
+      transform: scale(0.97);
+    }
+
+    .filter-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .filter-all {
+      background: var(--bg-sidebar);
+      color: var(--text-body);
+      border-color: var(--border-strong);
+    }
+    .filter-all.active {
+      background: var(--btn-dark);
+      color: #ffffff;
+      border-color: var(--btn-dark);
+    }
+
+    .filter-habis {
+      background: var(--habis-badge-bg);
+      color: var(--habis-badge-text);
+      border-color: var(--habis-border);
+    }
+    .filter-habis .filter-dot { background: var(--habis-accent); }
+    .filter-habis.active {
+      background: var(--habis-accent);
+      color: #ffffff;
+      border-color: var(--habis-accent);
+    }
+    .filter-habis.active .filter-dot { background: #ffffff; }
+
+    .filter-sisa {
+      background: var(--sisa-badge-bg);
+      color: var(--sisa-badge-text);
+      border-color: var(--sisa-border);
+    }
+    .filter-sisa .filter-dot { background: var(--sisa-accent); }
+    .filter-sisa.active {
+      background: var(--sisa-accent);
+      color: #ffffff;
+      border-color: var(--sisa-accent);
+    }
+    .filter-sisa.active .filter-dot { background: #ffffff; }
+
+    .filter-belum {
+      background: var(--belum-badge-bg);
+      color: var(--belum-badge-text);
+      border-color: var(--belum-border);
+    }
+    .filter-belum .filter-dot { background: var(--belum-accent); }
+    .filter-belum.active {
+      background: var(--belum-accent);
+      color: #ffffff;
+      border-color: var(--belum-accent);
+    }
+    .filter-belum.active .filter-dot { background: #ffffff; }
+
+    /* Mobile ULTRA-COMPACT Cards (NO horizontal scroll) */
+    .material-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mat-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--belum-accent);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .mat-card.state-habis {
+      border-color: var(--habis-border);
+      border-left-color: var(--habis-accent);
+      background: var(--habis-bg);
+    }
+
+    .mat-card.state-sisa {
+      border-color: var(--sisa-border);
+      border-left-color: var(--sisa-accent);
+      background: var(--sisa-bg);
+    }
+
+    .mat-card.state-belum {
+      border-color: var(--belum-border);
+      border-left-color: var(--belum-accent);
+      background: var(--belum-bg);
+    }
+
+    .mat-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px 6px;
+    }
+
+    .mat-card-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.28;
+      word-break: break-word;
+    }
+
+    .mat-no {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 3px;
+      padding: 0 4px;
+      margin-right: 5px;
+      vertical-align: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mat-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.68);
+    }
+
+    .metric-cell {
+      padding: 4px 8px 5px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      line-height: 1.2;
+    }
+
+    .metric-value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mat-card.state-habis .metric-sisa {
+      color: var(--habis-badge-text);
+    }
+
+    .mat-card.state-sisa .metric-sisa {
+      color: var(--sisa-badge-text);
+    }
+
+    .mat-card.state-belum .metric-take {
+      color: var(--text-light);
+    }
+
+    .metric-unit {
+      font-size: 0.66rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    /* Desktop Table */
+    .table-wrap {
+      display: none;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    thead th {
+      background-color: var(--bg-sidebar);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th:last-child { border-right: none; }
+
+    tbody td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+      color: var(--text);
+    }
+
+    tbody td:last-child { border-right: none; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr.state-habis { background-color: var(--habis-bg); }
+    tbody tr.state-habis td:first-child { box-shadow: inset 4px 0 0 var(--habis-accent); }
+
+    tbody tr.state-sisa { background-color: var(--sisa-bg); }
+    tbody tr.state-sisa td:first-child { box-shadow: inset 4px 0 0 var(--sisa-accent); }
+
+    tbody tr.state-belum { background-color: var(--belum-bg); }
+    tbody tr.state-belum td:first-child { box-shadow: inset 4px 0 0 var(--belum-accent); }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .mat-name-cell {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .unit-tag {
+      background-color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: var(--text-body);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    .empty-material {
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
+      padding: 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: var(--bg-sidebar);
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding: 36px 28px 64px;
+      }
+
+      .page-title {
+        font-size: 1.85rem;
+      }
+
+      .form-section {
+        padding: 24px;
+      }
+
+      .properties {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        padding: 12px 16px;
+      }
+
+      .prop-item.full {
+        grid-column: auto;
+      }
+
+      .btn {
+        width: auto;
+        min-width: 210px;
+      }
+
+      .material-cards {
+        display: none;
+      }
+
+      .table-wrap {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="breadcrumb">
+      <span>Tracker Material</span>
+      <span>/</span>
+      <span id="breadcrumbCurrent" class="breadcrumb-current">Pilih Lokasi</span>
+    </div>
+    <div class="topbar-status">Read-only</div>
+  </header>
+
+  <main class="page">
+    <!-- JENDELA 1: PILIH PPJU & LOKASI -->
+    <section id="session1">
+      <div class="page-icon">📋</div>
+      <h1 class="page-title">Tracker Material PPJU</h1>
+      <p class="page-subtitle">Pilih PPJU lalu ketik atau pilih lokasi pekerjaan (urut dari tanggal terbaru).</p>
+
+      <div id="loadingBox" class="callout">
+        <span>⏳</span>
+        <span>Memuat data dari Google Sheet...</span>
+      </div>
+
+      <div id="errorBox" class="callout callout-error hidden"></div>
+
+      <div id="selectorForm" class="form-section hidden">
+        <div class="form-group">
+          <label for="ppjuSelect">PPJU</label>
+          <select id="ppjuSelect">
+            <option value="">Pilih PPJU...</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="lokasiInput">Lokasi (Alamat)</label>
+          <div class="combo-wrap">
+            <input
+              type="text"
+              id="lokasiInput"
+              class="combo-input"
+              placeholder="Pilih PPJU terlebih dahulu..."
+              autocomplete="off"
+              disabled
+            />
+            <button type="button" id="clearLokasiBtn" class="combo-clear hidden" aria-label="Hapus lokasi">×</button>
+            <div id="lokasiDropdown" class="combo-dropdown hidden"></div>
+          </div>
+          <div id="lokasiHint" class="helper-hint hidden">Ketik kata kunci alamat atau pilih dari daftar.</div>
+        </div>
+
+        <button id="confirmBtn" class="btn btn-primary" disabled>
+          Konfirmasi &amp; Lihat Material
+        </button>
+      </div>
+    </section>
+
+    <!-- JENDELA 2: DETAIL STATUS & MATERIAL -->
+    <section id="session2" class="hidden">
+      <div class="detail-head">
+        <h1 id="detailAlamat" class="page-title">-</h1>
+        <span id="detailStatus" class="tag tag-running">
+          <span class="tag-dot"></span>
+          <span id="detailStatusText">Berjalan</span>
+        </span>
+      </div>
+
+      <div class="properties">
+        <div class="prop-item full">
+          <div class="prop-key">PPJU</div>
+          <div id="detailPpju" class="prop-value">-</div>
+        </div>
+        <div class="prop-item">
+          <div class="prop-key">Mulai</div>
+          <div id="detailMulai" class="prop-value">-</div>
+        </div>
+        <div class="prop-item">
+          <div class="prop-key">Selesai</div>
+          <div id="detailSelesai" class="prop-value">-</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">Rincian Material</span>
+        <span id="rowCount" class="section-count">0 item</span>
+      </div>
+
+      <div id="statusSummary" class="status-summary"></div>
+
+      <!-- Tombol Filter Cepat (Legend Interaktif) -->
+      <div class="filter-bar" role="group" aria-label="Filter status material">
+        <button type="button" class="filter-btn filter-all active" data-filter="all">
+          Semua (<span id="countAll">0</span>)
+        </button>
+        <button type="button" class="filter-btn filter-habis" data-filter="habis">
+          <span class="filter-dot"></span>Habis (<span id="countHabis">0</span>)
+        </button>
+        <button type="button" class="filter-btn filter-sisa" data-filter="sisa">
+          <span class="filter-dot"></span>Ada Sisa (<span id="countSisa">0</span>)
+        </button>
+        <button type="button" class="filter-btn filter-belum" data-filter="belum">
+          <span class="filter-dot"></span>Belum (<span id="countBelum">0</span>)
+        </button>
+      </div>
+
+      <!-- Mobile Ultra-Compact Cards -->
+      <div id="materialCards" class="material-cards"></div>
+
+      <!-- Desktop Table -->
+      <div id="desktopTableWrap" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center">No</th>
+              <th>Material</th>
+              <th class="num">RAB</th>
+              <th class="num">Take</th>
+              <th class="num">Sisa</th>
+              <th class="center">Satuan</th>
+              <th class="center">Status</th>
+            </tr>
+          </thead>
+          <tbody id="materialTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyMaterialBox" class="empty-material hidden">
+        Belum ada data material pada lokasi ini.
+      </div>
+
+      <button id="backBtn" class="btn btn-ghost">
+        ← Kembali ke Pencarian Awal
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3MhKN-TbEO3OUDbdBJuRWkAInqpTjnlfQMAb5GPNKKeWvW8TGgJL2IaWnlWFJFcCx/exec';
+
+    let allData = [];
+    let currentLokasiList = [];
+    let selectedLokasiValue = '';
+    let currentValidRows = [];
+    let activeFilter = 'all';
+
+    const session1 = document.getElementById('session1');
+    const session2 = document.getElementById('session2');
+    const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+    const loadingBox = document.getElementById('loadingBox');
+    const selectorForm = document.getElementById('selectorForm');
+    const errorBox = document.getElementById('errorBox');
+
+    const ppjuSelect = document.getElementById('ppjuSelect');
+    const lokasiInput = document.getElementById('lokasiInput');
+    const lokasiDropdown = document.getElementById('lokasiDropdown');
+    const clearLokasiBtn = document.getElementById('clearLokasiBtn');
+    const lokasiHint = document.getElementById('lokasiHint');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const backBtn = document.getElementById('backBtn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function parseDateToTime(dateStr) {
+      if (!dateStr || dateStr === '-') return 0;
+      const s = String(dateStr).trim();
+
+      let m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+
+      m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (m) {
+        const year = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+        return new Date(year, +m[2] - 1, +m[1]).getTime();
+      }
+
+      const months = {
+        jan: 0, januari: 0, january: 0,
+        feb: 1, februari: 1, february: 1,
+        mar: 2, maret: 2, march: 2,
+        apr: 3, april: 3,
+        mei: 4, may: 4,
+        jun: 5, juni: 5, june: 5,
+        jul: 6, juli: 6, july: 6,
+        agu: 7, agt: 7, agustus: 7, aug: 7, august: 7,
+        sep: 8, sept: 8, september: 8,
+        okt: 9, oktober: 9, oct: 9, october: 9,
+        nov: 10, november: 10,
+        des: 11, desember: 11, dec: 11, december: 11
+      };
+      m = s.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+      if (m && months[m[2]] !== undefined) {
+        return new Date(+m[3], months[m[2]], +m[1]).getTime();
+      }
+
+      const fallback = Date.parse(s);
+      return isNaN(fallback) ? 0 : fallback;
+    }
+
+    function parseNumber(val) {
+      if (val === null || val === undefined) return 0;
+      let s = String(val).trim();
+      if (s === '' || s === '-') return 0;
+      s = s.replace(/\s+/g, '');
+
+      const hasComma = s.includes(',');
+      const hasDot = s.includes('.');
+
+      if (hasComma && hasDot) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+          s = s.replace(/\./g, '').replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (hasComma) {
+        const parts = s.split(',');
+        if (parts.length === 2 && parts[1].length <= 3) {
+          s = s.replace(',', '.');
+        } else {
+          s = s.replace(/,/g, '');
+        }
+      } else if (hasDot) {
+        const parts = s.split('.');
+        if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
+          s = s.replace(/\./g, '');
+        }
+      }
+
+      const num = parseFloat(s);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function getMaterialState(row) {
+      const takeNum = parseNumber(row.take);
+      const rabNum = parseNumber(row.rab);
+      const hasSisaValue = row.sisa !== '' && row.sisa !== '-';
+      const sisaNum = hasSisaValue ? parseNumber(row.sisa) : (rabNum - takeNum);
+
+      if (takeNum <= 0) {
+        return { key: 'belum', label: 'Belum', badgeClass: 'tag-belum', desktopLabel: 'Belum Diambil' };
+      }
+      if (sisaNum <= 0) {
+        return { key: 'habis', label: 'Habis', badgeClass: 'tag-habis', desktopLabel: 'Habis' };
+      }
+      return { key: 'sisa', label: 'Sisa', badgeClass: 'tag-sisa', desktopLabel: 'Ada Sisa' };
+    }
+
+    function isValidMaterial(row) {
+      const mat = (row.material || '').trim();
+      return mat !== '' && mat !== '-';
+    }
+
+    async function fetchSheetData() {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script.');
+        const json = await res.json();
+
+        if (json.status !== 'ok') {
+          throw new Error(json.message || 'Gagal membaca data sheet DATA.');
+        }
+
+        allData = (json.data || []).filter(item => {
+          const ppju = (item.ppju || '').trim();
+          const alamat = (item.alamat || '').trim();
+          return ppju !== '' && ppju !== '-' && alamat !== '' && alamat !== '-';
+        });
+
+        populatePpjuOptions();
+
+        loadingBox.classList.add('hidden');
+        selectorForm.classList.remove('hidden');
+      } catch (err) {
+        loadingBox.classList.add('hidden');
+        errorBox.textContent = 'Terjadi kesalahan: ' + err.message;
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    function populatePpjuOptions() {
+      const uniquePpju = [...new Set(allData.map(item => item.ppju).filter(Boolean))].sort();
+      ppjuSelect.innerHTML = '<option value="">Pilih PPJU...</option>';
+
+      uniquePpju.forEach(ppju => {
+        const opt = document.createElement('option');
+        opt.value = ppju;
+        opt.textContent = ppju;
+        ppjuSelect.appendChild(opt);
+      });
+    }
+
+    function buildLokasiListForPpju(selectedPpju) {
+      const map = new Map();
+
+      allData.forEach(item => {
+        if (item.ppju !== selectedPpju || !item.alamat) return;
+        const ts = parseDateToTime(item.mulai) || parseDateToTime(item.selesai);
+        const displayDate = item.mulai && item.mulai !== '-' ? item.mulai : '';
+
+        if (!map.has(item.alamat)) {
+          map.set(item.alamat, {
+            alamat: item.alamat,
+            dateStr: displayDate,
+            timestamp: ts
+          });
+        } else {
+          const existing = map.get(item.alamat);
+          if (ts > existing.timestamp) {
+            existing.timestamp = ts;
+            if (displayDate) existing.dateStr = displayDate;
+          }
+        }
+      });
+
+      return Array.from(map.values()).sort((a, b) => {
+        if (b.timestamp !== a.timestamp) return b.timestamp - a.timestamp;
+        return a.alamat.localeCompare(b.alamat);
+      });
+    }
+
+    function renderLokasiDropdown(filterText = '') {
+      const q = filterText.trim().toLowerCase();
+      const matches = q
+        ? currentLokasiList.filter(item => item.alamat.toLowerCase().includes(q))
+        : currentLokasiList;
+
+      lokasiDropdown.innerHTML = '';
+
+      if (matches.length === 0) {
+        lokasiDropdown.innerHTML = '<div class="combo-empty">Lokasi tidak ditemukan.</div>';
+      } else {
+        matches.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'combo-option';
+          div.innerHTML = `
+            <span class="combo-opt-name">${escapeHtml(item.alamat)}</span>
+            ${item.dateStr ? `<span class="combo-opt-date">${escapeHtml(item.dateStr)}</span>` : ''}
+          `;
+          div.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            selectLokasi(item.alamat);
+          });
+          lokasiDropdown.appendChild(div);
+        });
+      }
+
+      lokasiDropdown.classList.remove('hidden');
+    }
+
+    function selectLokasi(alamat) {
+      selectedLokasiValue = alamat;
+      lokasiInput.value = alamat;
+      clearLokasiBtn.classList.remove('hidden');
+      lokasiDropdown.classList.add('hidden');
+      confirmBtn.disabled = false;
+    }
+
+    function resetLokasiInput(isDisabled) {
+      selectedLokasiValue = '';
+      lokasiInput.value = '';
+      lokasiInput.disabled = isDisabled;
+      lokasiInput.placeholder = isDisabled
+        ? 'Pilih PPJU terlebih dahulu...'
+        : 'Ketik atau pilih lokasi...';
+      clearLokasiBtn.classList.add('hidden');
+      lokasiDropdown.classList.add('hidden');
+      lokasiHint.classList.toggle('hidden', isDisabled);
+      confirmBtn.disabled = true;
+    }
+
+    function updateStatusSummary(rows) {
+      const counts = { habis: 0, sisa: 0, belum: 0 };
+      rows.forEach(r => {
+        counts[r._state.key] += 1;
+      });
+
+      document.getElementById('countAll').textContent = rows.length;
+      document.getElementById('countHabis').textContent = counts.habis;
+      document.getElementById('countSisa').textContent = counts.sisa;
+      document.getElementById('countBelum').textContent = counts.belum;
+
+      const summaryEl = document.getElementById('statusSummary');
+      summaryEl.innerHTML = `
+        <span class="sum-habis">${counts.habis} Habis</span>
+        <span class="sum-sep">·</span>
+        <span class="sum-sisa">${counts.sisa} Ada Sisa</span>
+        <span class="sum-sep">·</span>
+        <span class="sum-belum">${counts.belum} Belum</span>
+      `;
+    }
+
+    function setActiveFilter(filterKey) {
+      activeFilter = filterKey;
+      filterButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filterKey);
+      });
+      renderMaterialList();
+    }
+
+    function renderMaterialList() {
       const cardsContainer = document.getElementById('materialCards');
       const tbody = document.getElementById('materialTableBody');
       const emptyBox = document.getElementById('emptyMaterialBox');
       const desktopTableWrap = document.getElementById('desktopTableWrap');
 
+      const filteredRows = activeFilter === 'all'
+        ? currentValidRows
+        : currentValidRows.filter(row => row._state.key === activeFilter);
+
+      const rowCountEl = document.getElementById('rowCount');
+      if (activeFilter === 'all') {
+        rowCountEl.textContent = `${currentValidRows.length} item`;
+      } else {
+        rowCountEl.textContent = `${filteredRows.length} / ${currentValidRows.length} item`;
+      }
+
       cardsContainer.innerHTML = '';
       tbody.innerHTML = '';
 
-      if (validRows.length === 0) {
+      if (currentValidRows.length === 0) {
+        emptyBox.textContent = 'Belum ada data material pada lokasi ini.';
         emptyBox.classList.remove('hidden');
         desktopTableWrap.style.display = 'none';
-      } else {
-        emptyBox.classList.add('hidden');
-        desktopTableWrap.style.display = '';
-
-        validRows.forEach((row, idx) => {
-          const state = getMaterialState(row);
-          const noDisplay = row.no || String(idx + 1);
-          const rabDisplay = row.rab || '-';
-          const takeDisplay = row.take || '0';
-          const sisaDisplay = row.sisa || '-';
-          const unitDisplay = row.satuan || '';
-
-          // Mobile Card
-          const card = document.createElement('div');
-          card.className = `mat-card state-${state.key}`;
-          card.innerHTML = `
-            <div class="mat-card-top">
-              <div class="mat-card-title">
-                <span class="mat-no">#${escapeHtml(noDisplay)}</span>${escapeHtml(row.material)}
-              </div>
-              <span class="tag ${state.badgeClass}">
-                <span class="tag-dot"></span>${state.label}
-              </span>
-            </div>
-            <div class="mat-stats">
-              <div class="stat-box">
-                <div class="stat-label">RAB</div>
-                <div class="stat-value">${escapeHtml(rabDisplay)}<span class="stat-unit">${escapeHtml(unitDisplay)}</span></div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Take</div>
-                <div class="stat-value">${escapeHtml(takeDisplay)}<span class="stat-unit">${escapeHtml(unitDisplay)}</span></div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Sisa</div>
-                <div class="stat-value">${escapeHtml(sisaDisplay)}<span class="stat-unit">${escapeHtml(unitDisplay)}</span></div>
-              </div>
-            </div>
-          `;
-          cardsContainer.appendChild(card);
-
-          // Desktop Table Row
-          const tr = document.createElement('tr');
-          tr.className = `state-${state.key}`;
-          tr.innerHTML = `
-            <td class="center">${escapeHtml(noDisplay)}</td>
-            <td>${escapeHtml(row.material)}</td>
-            <td class="num">${escapeHtml(rabDisplay)}</td>
-            <td class="num">${escapeHtml(takeDisplay)}</td>
-            <td class="num">${escapeHtml(sisaDisplay)}</td>
-            <td class="center"><span class="unit-tag">${escapeHtml(unitDisplay || '-')}</span></td>
-            <td class="center">
-              <span class="tag ${state.badgeClass}">
-                <span class="tag-dot"></span>${state.label}
-              </span>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
+        return;
       }
+
+      if (filteredRows.length === 0) {
+        const labelMap = { habis: 'Habis', sisa: 'Ada Sisa', belum: 'Belum Diambil' };
+        emptyBox.textContent = `Tidak ada material dengan status "${labelMap[activeFilter] || activeFilter}".`;
+        emptyBox.classList.remove('hidden');
+        desktopTableWrap.style.display = 'none';
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      desktopTableWrap.style.display = '';
+
+      filteredRows.forEach((row, idx) => {
+        const state = row._state;
+        const noDisplay = row.no || String(idx + 1);
+        const rabDisplay = row.rab || '-';
+        const takeDisplay = row.take || '0';
+        const sisaDisplay = row.sisa || '-';
+        const unitDisplay = row.satuan || '';
+
+        // Mobile Ultra-Compact Card
+        const card = document.createElement('div');
+        card.className = `mat-card state-${state.key}`;
+        card.innerHTML = `
+          <div class="mat-card-top">
+            <div class="mat-card-title">
+              <span class="mat-no">${escapeHtml(noDisplay)}</span>${escapeHtml(row.material)}
+            </div>
+            <span class="tag ${state.badgeClass}">
+              <span class="tag-dot"></span>${state.label}
+            </span>
+          </div>
+          <div class="mat-metrics">
+            <div class="metric-cell">
+              <span class="metric-label">RAB</span>
+              <span class="metric-value">${escapeHtml(rabDisplay)}<span class="metric-unit">${escapeHtml(unitDisplay)}</span></span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Take</span>
+              <span class="metric-value metric-take">${escapeHtml(takeDisplay)}<span class="metric-unit">${escapeHtml(unitDisplay)}</span></span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Sisa</span>
+              <span class="metric-value metric-sisa">${escapeHtml(sisaDisplay)}<span class="metric-unit">${escapeHtml(unitDisplay)}</span></span>
+            </div>
+          </div>
+        `;
+        cardsContainer.appendChild(card);
+
+        // Desktop Table Row
+        const tr = document.createElement('tr');
+        tr.className = `state-${state.key}`;
+        tr.innerHTML = `
+          <td class="center">${escapeHtml(noDisplay)}</td>
+          <td class="mat-name-cell">${escapeHtml(row.material)}</td>
+          <td class="num">${escapeHtml(rabDisplay)}</td>
+          <td class="num">${escapeHtml(takeDisplay)}</td>
+          <td class="num" style="font-weight:700">${escapeHtml(sisaDisplay)}</td>
+          <td class="center"><span class="unit-tag">${escapeHtml(unitDisplay || '-')}</span></td>
+          <td class="center">
+            <span class="tag ${state.badgeClass}">
+              <span class="tag-dot"></span>${state.desktopLabel}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setActiveFilter(btn.dataset.filter);
+      });
+    });
+
+    ppjuSelect.addEventListener('change', () => {
+      const selectedPpju = ppjuSelect.value;
+      if (!selectedPpju) {
+        currentLokasiList = [];
+        resetLokasiInput(true);
+        return;
+      }
+
+      currentLokasiList = buildLokasiListForPpju(selectedPpju);
+      resetLokasiInput(false);
+    });
+
+    lokasiInput.addEventListener('focus', () => {
+      if (!lokasiInput.disabled) {
+        renderLokasiDropdown(lokasiInput.value);
+      }
+    });
+
+    lokasiInput.addEventListener('input', () => {
+      const val = lokasiInput.value;
+      clearLokasiBtn.classList.toggle('hidden', val.length === 0);
+
+      const exactMatch = currentLokasiList.find(
+        item => item.alamat.toLowerCase() === val.trim().toLowerCase()
+      );
+      selectedLokasiValue = exactMatch ? exactMatch.alamat : '';
+      confirmBtn.disabled = !selectedLokasiValue;
+
+      renderLokasiDropdown(val);
+    });
+
+    lokasiInput.addEventListener('blur', () => {
+      setTimeout(() => lokasiDropdown.classList.add('hidden'), 150);
+    });
+
+    clearLokasiBtn.addEventListener('click', () => {
+      selectedLokasiValue = '';
+      lokasiInput.value = '';
+      clearLokasiBtn.classList.add('hidden');
+      confirmBtn.disabled = true;
+      lokasiInput.focus();
+      renderLokasiDropdown('');
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      const selectedPpju = ppjuSelect.value;
+      const selectedLokasi = selectedLokasiValue;
+
+      const filteredAll = allData.filter(
+        item => item.ppju === selectedPpju && item.alamat === selectedLokasi
+      );
+      if (filteredAll.length === 0) return;
+
+      const info = filteredAll[0];
+      const hasSelesai = info.selesai !== '' && info.selesai !== '-';
+
+      document.getElementById('detailAlamat').textContent = selectedLokasi;
+      document.getElementById('detailPpju').textContent = selectedPpju;
+      document.getElementById('detailMulai').textContent = info.mulai || '-';
+      document.getElementById('detailSelesai').textContent = info.selesai || '-';
+      breadcrumbCurrent.textContent = selectedLokasi;
+
+      const badge = document.getElementById('detailStatus');
+      const badgeText = document.getElementById('detailStatusText');
+      if (hasSelesai) {
+        badgeText.textContent = 'Close';
+        badge.className = 'tag tag-closed';
+      } else {
+        badgeText.textContent = 'Berjalan';
+        badge.className = 'tag tag-running';
+      }
+
+      currentValidRows = filteredAll
+        .filter(isValidMaterial)
+        .map(row => ({ ...row, _state: getMaterialState(row) }));
+
+      updateStatusSummary(currentValidRows);
+      setActiveFilter('all');
 
       session1.classList.add('hidden');
       session2.classList.remove('hidden');
