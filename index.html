@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracker Material PPJU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-sidebar: #f7f7f5;
+      --bg-hover: #f1f1ef;
+      --bg-active: #efefed;
+      --text: #37352f;
+      --text-muted: #787774;
+      --text-light: #9b9a97;
+      --border: #e9e9e7;
+      --border-strong: #d3d1cb;
+      --btn-dark: #2f2d28;
+      --btn-dark-hover: #191815;
+
+      /* Notion soft tag colors */
+      --blue-bg: #d3e5ef;
+      --blue-text: #183b56;
+      --green-bg: #dbeddb;
+      --green-text: #1c3829;
+      --red-bg: #ffe2dd;
+      --red-text: #5d1715;
+      --gray-bg: #f1f1ef;
+      --gray-text: #37352f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Top bar ala Notion */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 45px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breadcrumb-current {
+      color: var(--text);
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-status {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      flex-shrink: 0;
+    }
+
+    /* Page canvas */
+    .page {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .page-icon {
+      font-size: 2.2rem;
+      line-height: 1;
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .page-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Notion callout box */
+    .callout {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .callout-error {
+      background: var(--red-bg);
+      border-color: #f4c7c0;
+      color: var(--red-text);
+    }
+
+    /* Form Controls (Jendela 1) */
+    .form-section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group:last-of-type {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+      cursor: pointer;
+    }
+
+    select:hover:not(:disabled) {
+      background-color: var(--bg-sidebar);
+    }
+
+    select:focus {
+      border-color: #2383e2;
+      box-shadow: 0 0 0 2px rgba(35, 131, 226, 0.15);
+    }
+
+    select:disabled {
+      background-color: var(--bg-sidebar);
+      color: var(--text-light);
+      cursor: not-allowed;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s, opacity 0.15s;
+      border: 1px solid transparent;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: var(--btn-dark);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--btn-dark-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      margin-top: 22px;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-hover);
+    }
+
+    /* Notion Page Properties (Jendela 2) */
+    .properties {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 16px 0 24px;
+    }
+
+    .prop-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      align-items: center;
+      min-height: 34px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+
+    .prop-row:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .prop-key {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prop-value {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Notion Status Pill */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .tag-running {
+      background-color: var(--blue-bg);
+      color: var(--blue-text);
+    }
+
+    .tag-running .tag-dot {
+      background-color: #2383e2;
+    }
+
+    .tag-closed {
+      background-color: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .tag-closed .tag-dot {
+      background-color: #2e9a5d;
+    }
+
+    /* Database Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Notion Database Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.87rem;
+    }
+
+    thead th {
+      background-color: var(--bg-sidebar);
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th:last-child {
+      border-right: none;
+    }
+
+    tbody td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    tbody td:last-child {
+      border-right: none;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .unit-tag {
+      background-color: var(--gray-bg);
+      color: var(--gray-text);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding: 48px 32px 72px;
+      }
+
+      .page-title {
+        font-size: 2.15rem;
+      }
+
+      .form-section {
+        padding: 24px;
+      }
+
+      .btn {
+        width: auto;
+        min-width: 200px;
+      }
+
+      .prop-row {
+        grid-template-columns: 160px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="breadcrumb">
+      <span>Tracker Material</span>
+      <span>/</span>
+      <span id="breadcrumbCurrent" class="breadcrumb-current">Pilih Lokasi</span>
+    </div>
+    <div id="topbarStatus" class="topbar-status">Read-only</div>
+  </header>
+
+  <main class="page">
+    <!-- JENDELA 1: PILIH PPJU & LOKASI -->
+    <section id="session1">
+      <div class="page-icon">📋</div>
+      <h1 class="page-title">Tracker Material PPJU</h1>
+      <p class="page-subtitle">Pilih PPJU dan lokasi pekerjaan untuk melihat progres tanggal serta rincian pemakaian material.</p>
+
+      <div id="loadingBox" class="callout">
+        <span>⏳</span>
+        <span>Memuat data dari Google Sheet...</span>
+      </div>
+
+      <div id="errorBox" class="callout callout-error hidden"></div>
+
+      <div id="selectorForm" class="form-section hidden">
+        <div class="form-group">
+          <label for="ppjuSelect">PPJU</label>
+          <select id="ppjuSelect">
+            <option value="">Pilih PPJU...</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="lokasiSelect">Lokasi (Alamat)</label>
+          <select id="lokasiSelect" disabled>
+            <option value="">Pilih PPJU terlebih dahulu...</option>
+          </select>
+        </div>
+
+        <button id="confirmBtn" class="btn btn-primary" disabled>
+          Konfirmasi &amp; Lihat Material
+        </button>
+      </div>
+    </section>
+
+    <!-- JENDELA 2: DETAIL STATUS & TABEL MATERIAL -->
+    <section id="session2" class="hidden">
+      <div class="page-icon">📍</div>
+      <h1 id="detailAlamat" class="page-title">-</h1>
+
+      <div class="properties">
+        <div class="prop-row">
+          <div class="prop-key">PPJU</div>
+          <div id="detailPpju" class="prop-value">-</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Status</div>
+          <div class="prop-value">
+            <span id="detailStatus" class="tag tag-running">
+              <span class="tag-dot"></span>
+              <span id="detailStatusText">Masih Berjalan</span>
+            </span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Mulai</div>
+          <div id="detailMulai" class="prop-value">-</div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Selesai</div>
+          <div id="detailSelesai" class="prop-value">-</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">Rincian Material</span>
+        <span id="rowCount" class="section-count">0 item</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center">No</th>
+              <th>Material</th>
+              <th class="num">RAB</th>
+              <th class="num">Take</th>
+              <th class="num">Sisa</th>
+              <th class="center">Satuan</th>
+            </tr>
+          </thead>
+          <tbody id="materialTableBody"></tbody>
+        </table>
+      </div>
+
+      <button id="backBtn" class="btn btn-ghost">
+        ← Kembali ke Pencarian Awal
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3MhKN-TbEO3OUDbdBJuRWkAInqpTjnlfQMAb5GPNKKeWvW8TGgJL2IaWnlWFJFcCx/exec';
+
+    let allData = [];
+
+    const session1 = document.getElementById('session1');
+    const session2 = document.getElementById('session2');
+    const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+    const loadingBox = document.getElementById('loadingBox');
+    const selectorForm = document.getElementById('selectorForm');
+    const errorBox = document.getElementById('errorBox');
+
+    const ppjuSelect = document.getElementById('ppjuSelect');
+    const lokasiSelect = document.getElementById('lokasiSelect');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const backBtn = document.getElementById('backBtn');
+
+    async function fetchSheetData() {
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script.');
+        const json = await res.json();
+
+        if (json.status !== 'ok') {
+          throw new Error(json.message || 'Gagal membaca data sheet DATA.');
+        }
+
+        allData = json.data || [];
+        populatePpjuOptions();
+
+        loadingBox.classList.add('hidden');
+        selectorForm.classList.remove('hidden');
+      } catch (err) {
+        loadingBox.classList.add('hidden');
+        errorBox.textContent = 'Terjadi kesalahan: ' + err.message;
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    function populatePpjuOptions() {
+      const uniquePpju = [...new Set(allData.map(item => item.ppju).filter(Boolean))].sort();
+      ppjuSelect.innerHTML = '<option value="">Pilih PPJU...</option>';
+
+      uniquePpju.forEach(ppju => {
+        const opt = document.createElement('option');
+        opt.value = ppju;
+        opt.textContent = ppju;
+        ppjuSelect.appendChild(opt);
+      });
+    }
+
+    ppjuSelect.addEventListener('change', () => {
+      const selectedPpju = ppjuSelect.value;
+      confirmBtn.disabled = true;
+
+      if (!selectedPpju) {
+        lokasiSelect.disabled = true;
+        lokasiSelect.innerHTML = '<option value="">Pilih PPJU terlebih dahulu...</option>';
+        return;
+      }
+
+      const uniqueLokasi = [...new Set(
+        allData
+          .filter(item => item.ppju === selectedPpju && item.alamat)
+          .map(item => item.alamat)
+      )].sort();
+
+      lokasiSelect.innerHTML = '<option value="">Pilih Lokasi...</option>';
+      uniqueLokasi.forEach(lok => {
+        const opt = document.createElement('option');
+        opt.value = lok;
+        opt.textContent = lok;
+        lokasiSelect.appendChild(opt);
+      });
+      lokasiSelect.disabled = false;
+    });
+
+    lokasiSelect.addEventListener('change', () => {
+      confirmBtn.disabled = !lokasiSelect.value;
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      const selectedPpju = ppjuSelect.value;
+      const selectedLokasi = lokasiSelect.value;
+
+      const filtered = allData.filter(
+        item => item.ppju === selectedPpju && item.alamat === selectedLokasi
+      );
+
+      if (filtered.length === 0) return;
+
+      const info = filtered[0];
+      const hasSelesai = info.selesai !== '' && info.selesai !== '-';
+
+      document.getElementById('detailAlamat').textContent = selectedLokasi;
+      document.getElementById('detailPpju').textContent = selectedPpju;
+      document.getElementById('detailMulai').textContent = info.mulai || '-';
+      document.getElementById('detailSelesai').textContent = info.selesai || '-';
+      document.getElementById('rowCount').textContent = `${filtered.length} item`;
+      breadcrumbCurrent.textContent = selectedLokasi;
+
+      const badge = document.getElementById('detailStatus');
+      const badgeText = document.getElementById('detailStatusText');
+      if (hasSelesai) {
+        badgeText.textContent = 'Close';
+        badge.className = 'tag tag-closed';
+      } else {
+        badgeText.textContent = 'Masih Berjalan';
+        badge.className = 'tag tag-running';
+      }
+
+      const tbody = document.getElementById('materialTableBody');
+      tbody.innerHTML = '';
+
+      filtered.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="center">${escapeHtml(row.no || '-')}</td>
+          <td>${escapeHtml(row.material || '-')}</td>
+          <td class="num">${escapeHtml(row.rab || '-')}</td>
+          <td class="num">${escapeHtml(row.take || '0')}</td>
+          <td class="num">${escapeHtml(row.sisa || '-')}</td>
+          <td class="center"><span class="unit-tag">${escapeHtml(row.satuan || '-')}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      session1.classList.add('hidden');
+      session2.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    backBtn.addEventListener('click', () => {
+      session2.classList.add('hidden');
+      session1.classList.remove('hidden');
+      breadcrumbCurrent.textContent = 'Pilih Lokasi';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    fetchSheetData();
+  </script>
+</body>
+</html>
