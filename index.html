@@ -1058,9 +1058,8 @@
         populatePpjuOptions();
         ppjuSelect.disabled = false;
         refreshBtn.disabled = false;
-        sourceStatus.textContent = `Siap · ${allData.length} baris aktif dari ${activeSourceLabel}`;
-        sourceStatus.className = 'source-status';
-        sourceStatus.classList.remove('hidden');
+        sourceStatus.textContent = '';
+        sourceStatus.className = 'source-status hidden';
         return;
       }
 
@@ -1093,14 +1092,13 @@
 
         populatePpjuOptions();
         ppjuSelect.disabled = false;
-        sourceStatus.textContent = forceRefresh
-          ? `Diperbarui · ${allData.length} baris aktif dari ${activeSourceLabel}`
-          : `Siap · ${allData.length} baris aktif dari ${activeSourceLabel}`;
-        sourceStatus.className = 'source-status';
+        sourceStatus.textContent = '';
+        sourceStatus.className = 'source-status hidden';
       } catch (err) {
         ppjuSelect.innerHTML = '<option value="">Gagal memuat data</option>';
         sourceStatus.textContent = 'Error: ' + err.message;
         sourceStatus.className = 'source-status error';
+        sourceStatus.classList.remove('hidden');
       } finally {
         sumberSelect.disabled = false;
         refreshBtn.disabled = !sumberSelect.value;
@@ -1146,8 +1144,11 @@
         }
       });
 
-     return Array.from(map.values()).sort((a, b) => {
-        if (a.isClosed !== b.isClosed) return a.isClosed ? 1 : -1;
+      // Prioritas utama: status Berjalan selalu di atas, baru urut tanggal terbaru
+      return Array.from(map.values()).sort((a, b) => {
+        const aDone = Boolean(a.isClosed);
+        const bDone = Boolean(b.isClosed);
+        if (aDone !== bDone) return aDone ? 1 : -1;
         if (b.timestamp !== a.timestamp) return b.timestamp - a.timestamp;
         return a.alamat.localeCompare(b.alamat);
       });
