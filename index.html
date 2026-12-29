@@ -206,6 +206,41 @@
       cursor: not-allowed;
     }
 
+    /* Help note ringkasan PPJU (Sesi 1) */
+    .ppju-summary {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ppju-sum-total {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .ppju-sum-running {
+      color: var(--sisa-badge-text);
+      font-weight: 700;
+    }
+
+    .ppju-sum-closed {
+      color: var(--closed-text);
+      font-weight: 700;
+    }
+
+    .ppju-sum-sep {
+      color: var(--text-light);
+    }
+
     /* Searchable Combobox */
     .combo-wrap {
       position: relative;
@@ -844,6 +879,7 @@
           <select id="ppjuSelect">
             <option value="">Pilih PPJU...</option>
           </select>
+          <div id="ppjuSummary" class="ppju-summary hidden" aria-live="polite"></div>
         </div>
 
         <div class="form-group">
@@ -955,7 +991,7 @@
     let currentLokasiList = [];
     let selectedLokasiValue = '';
     let currentValidRows = [];
-    let activeFilters = new Set(); // Kosong = Semua aktif; bisa diisi lebih dari 1 status
+    let activeFilters = new Set();
 
     const session1 = document.getElementById('session1');
     const session2 = document.getElementById('session2');
@@ -965,6 +1001,7 @@
     const errorBox = document.getElementById('errorBox');
 
     const ppjuSelect = document.getElementById('ppjuSelect');
+    const ppjuSummary = document.getElementById('ppjuSummary');
     const lokasiInput = document.getElementById('lokasiInput');
     const lokasiDropdown = document.getElementById('lokasiDropdown');
     const clearLokasiBtn = document.getElementById('clearLokasiBtn');
@@ -1133,6 +1170,27 @@
       });
     }
 
+    function updatePpjuSummary(list) {
+      if (!list || list.length === 0) {
+        ppjuSummary.classList.add('hidden');
+        ppjuSummary.innerHTML = '';
+        return;
+      }
+
+      const total = list.length;
+      const selesai = list.filter(item => item.isClosed).length;
+      const berjalan = total - selesai;
+
+      ppjuSummary.innerHTML = `
+        <span class="ppju-sum-total">${total} Lokasi</span>
+        <span class="ppju-sum-sep">·</span>
+        <span class="ppju-sum-running">${berjalan} Berjalan</span>
+        <span class="ppju-sum-sep">·</span>
+        <span class="ppju-sum-closed">${selesai} Selesai</span>
+      `;
+      ppjuSummary.classList.remove('hidden');
+    }
+
     function renderLokasiDropdown(filterText = '') {
       const q = filterText.trim().toLowerCase();
       const matches = q
@@ -1233,7 +1291,6 @@
         } else {
           activeFilters.add(filterKey);
         }
-        // Jika semua 3 status dipilih bersamaan, kembalikan ke "Semua"
         if (activeFilters.size === 3) {
           activeFilters.clear();
         }
@@ -1347,11 +1404,13 @@
       const selectedPpju = ppjuSelect.value;
       if (!selectedPpju) {
         currentLokasiList = [];
+        updatePpjuSummary([]);
         resetLokasiInput(true);
         return;
       }
 
       currentLokasiList = buildLokasiListForPpju(selectedPpju);
+      updatePpjuSummary(currentLokasiList);
       resetLokasiInput(false);
     });
 
