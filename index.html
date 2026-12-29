@@ -21,7 +21,6 @@
       --btn-dark: #252420;
       --btn-dark-hover: #141311;
 
-      /* Warna status tegas & kontras */
       --habis-accent: #d93025;
       --habis-bg: #fff3f2;
       --habis-badge-bg: #fadbd8;
@@ -60,7 +59,6 @@
       min-height: 100vh;
     }
 
-    /* Top bar ala Notion */
     .topbar {
       position: sticky;
       top: 0;
@@ -100,7 +98,6 @@
       margin-left: 8px;
     }
 
-    /* Page canvas */
     .page {
       width: 100%;
       max-width: 880px;
@@ -129,7 +126,6 @@
       display: none !important;
     }
 
-    /* Callout */
     .callout {
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
@@ -140,6 +136,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-bottom: 12px;
     }
 
     .callout-error {
@@ -148,7 +145,6 @@
       color: var(--habis-badge-text);
     }
 
-    /* Form Controls (Jendela 1) */
     .form-section {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -171,6 +167,61 @@
       color: var(--text-muted);
       margin-bottom: 5px;
       letter-spacing: 0.01em;
+    }
+
+    /* Baris dropdown Sumber Data + tombol Refresh */
+    .source-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .source-row select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background-color: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s, opacity 0.15s;
+    }
+
+    .btn-refresh:hover:not(:disabled) {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .refresh-icon {
+      display: inline-block;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .btn-refresh.loading .refresh-icon {
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     select,
@@ -206,7 +257,17 @@
       cursor: not-allowed;
     }
 
-    /* Help note ringkasan PPJU (Sesi 1) */
+    .source-status {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .source-status.error {
+      color: var(--habis-badge-text);
+      font-weight: 500;
+    }
+
     .ppju-summary {
       margin-top: 8px;
       padding: 8px 10px;
@@ -222,33 +283,13 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .ppju-sum-total {
-      color: var(--text);
-      font-weight: 700;
-    }
+    .ppju-sum-total { color: var(--text); font-weight: 700; }
+    .ppju-sum-running { color: var(--sisa-badge-text); font-weight: 700; }
+    .ppju-sum-closed { color: var(--closed-text); font-weight: 700; }
+    .ppju-sum-sep { color: var(--text-light); }
 
-    .ppju-sum-running {
-      color: var(--sisa-badge-text);
-      font-weight: 700;
-    }
-
-    .ppju-sum-closed {
-      color: var(--closed-text);
-      font-weight: 700;
-    }
-
-    .ppju-sum-sep {
-      color: var(--text-light);
-    }
-
-    /* Searchable Combobox */
-    .combo-wrap {
-      position: relative;
-    }
-
-    .combo-input {
-      padding-right: 36px;
-    }
+    .combo-wrap { position: relative; }
+    .combo-input { padding-right: 36px; }
 
     .combo-clear {
       position: absolute;
@@ -302,10 +343,7 @@
     .combo-option:last-child { border-bottom: none; }
     .combo-option:hover { background-color: var(--bg-hover); }
 
-    .combo-opt-main {
-      min-width: 0;
-      flex: 1;
-    }
+    .combo-opt-main { min-width: 0; flex: 1; }
 
     .combo-opt-name {
       display: block;
@@ -337,7 +375,6 @@
       margin-top: 4px;
     }
 
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -379,7 +416,6 @@
       background-color: var(--bg-hover);
     }
 
-    /* Jendela 2: Compact Notion Header & Properties */
     .detail-head {
       display: flex;
       align-items: flex-start;
@@ -388,9 +424,7 @@
       margin-bottom: 10px;
     }
 
-    .detail-head .page-title {
-      margin-bottom: 0;
-    }
+    .detail-head .page-title { margin-bottom: 0; }
 
     .properties {
       display: grid;
@@ -403,13 +437,8 @@
       border-radius: 6px;
     }
 
-    .prop-item {
-      min-width: 0;
-    }
-
-    .prop-item.full {
-      grid-column: 1 / -1;
-    }
+    .prop-item { min-width: 0; }
+    .prop-item.full { grid-column: 1 / -1; }
 
     .prop-key {
       font-size: 0.64rem;
@@ -428,7 +457,6 @@
       word-break: break-word;
     }
 
-    /* Badges */
     .tag {
       display: inline-flex;
       align-items: center;
@@ -450,37 +478,21 @@
       flex-shrink: 0;
     }
 
-    .tag-running {
-      background-color: var(--sisa-badge-bg);
-      color: var(--sisa-badge-text);
-    }
+    .tag-running { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
     .tag-running .tag-dot { background-color: var(--sisa-accent); }
 
-    .tag-closed {
-      background-color: var(--closed-bg);
-      color: var(--closed-text);
-    }
+    .tag-closed { background-color: var(--closed-bg); color: var(--closed-text); }
     .tag-closed .tag-dot { background-color: var(--closed-dot); }
 
-    .tag-habis {
-      background-color: var(--habis-badge-bg);
-      color: var(--habis-badge-text);
-    }
+    .tag-habis { background-color: var(--habis-badge-bg); color: var(--habis-badge-text); }
     .tag-habis .tag-dot { background-color: var(--habis-accent); }
 
-    .tag-sisa {
-      background-color: var(--sisa-badge-bg);
-      color: var(--sisa-badge-text);
-    }
+    .tag-sisa { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
     .tag-sisa .tag-dot { background-color: var(--sisa-accent); }
 
-    .tag-utuh {
-      background-color: var(--utuh-badge-bg);
-      color: var(--utuh-badge-text);
-    }
+    .tag-utuh { background-color: var(--utuh-badge-bg); color: var(--utuh-badge-text); }
     .tag-utuh .tag-dot { background-color: var(--utuh-accent); }
 
-    /* Section Header & Status Summary */
     .section-header {
       display: flex;
       align-items: center;
@@ -489,11 +501,7 @@
       margin-bottom: 4px;
     }
 
-    .section-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .section-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
 
     .section-count {
       font-size: 0.72rem;
@@ -520,7 +528,6 @@
     .status-summary .sum-utuh { color: var(--utuh-badge-text); font-weight: 700; }
     .status-summary .sum-sep { color: var(--text-light); margin: 0 5px; }
 
-    /* Multi-Select Quick Filter Buttons */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -544,73 +551,28 @@
       user-select: none;
     }
 
-    .filter-btn:active {
-      transform: scale(0.97);
-    }
+    .filter-btn:active { transform: scale(0.97); }
+    .filter-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
-    .filter-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .filter-all { background: var(--bg-sidebar); color: var(--text-body); border-color: var(--border-strong); }
+    .filter-all.active { background: var(--btn-dark); color: #ffffff; border-color: var(--btn-dark); }
 
-    .filter-all {
-      background: var(--bg-sidebar);
-      color: var(--text-body);
-      border-color: var(--border-strong);
-    }
-    .filter-all.active {
-      background: var(--btn-dark);
-      color: #ffffff;
-      border-color: var(--btn-dark);
-    }
-
-    .filter-habis {
-      background: var(--habis-badge-bg);
-      color: var(--habis-badge-text);
-      border-color: var(--habis-border);
-    }
+    .filter-habis { background: var(--habis-badge-bg); color: var(--habis-badge-text); border-color: var(--habis-border); }
     .filter-habis .filter-dot { background: var(--habis-accent); }
-    .filter-habis.active {
-      background: var(--habis-accent);
-      color: #ffffff;
-      border-color: var(--habis-accent);
-    }
+    .filter-habis.active { background: var(--habis-accent); color: #ffffff; border-color: var(--habis-accent); }
     .filter-habis.active .filter-dot { background: #ffffff; }
 
-    .filter-sisa {
-      background: var(--sisa-badge-bg);
-      color: var(--sisa-badge-text);
-      border-color: var(--sisa-border);
-    }
+    .filter-sisa { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); border-color: var(--sisa-border); }
     .filter-sisa .filter-dot { background: var(--sisa-accent); }
-    .filter-sisa.active {
-      background: var(--sisa-accent);
-      color: #ffffff;
-      border-color: var(--sisa-accent);
-    }
+    .filter-sisa.active { background: var(--sisa-accent); color: #ffffff; border-color: var(--sisa-accent); }
     .filter-sisa.active .filter-dot { background: #ffffff; }
 
-    .filter-utuh {
-      background: var(--utuh-badge-bg);
-      color: var(--utuh-badge-text);
-      border-color: var(--utuh-border);
-    }
+    .filter-utuh { background: var(--utuh-badge-bg); color: var(--utuh-badge-text); border-color: var(--utuh-border); }
     .filter-utuh .filter-dot { background: var(--utuh-accent); }
-    .filter-utuh.active {
-      background: var(--utuh-accent);
-      color: #ffffff;
-      border-color: var(--utuh-accent);
-    }
+    .filter-utuh.active { background: var(--utuh-accent); color: #ffffff; border-color: var(--utuh-accent); }
     .filter-utuh.active .filter-dot { background: #ffffff; }
 
-    /* Mobile ULTRA-COMPACT Cards (NO horizontal scroll) */
-    .material-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .material-cards { display: flex; flex-direction: column; gap: 6px; }
 
     .mat-card {
       border: 1px solid var(--border);
@@ -620,23 +582,9 @@
       background: var(--bg);
     }
 
-    .mat-card.state-habis {
-      border-color: var(--habis-border);
-      border-left-color: var(--habis-accent);
-      background: var(--habis-bg);
-    }
-
-    .mat-card.state-sisa {
-      border-color: var(--sisa-border);
-      border-left-color: var(--sisa-accent);
-      background: var(--sisa-bg);
-    }
-
-    .mat-card.state-utuh {
-      border-color: var(--utuh-border);
-      border-left-color: var(--utuh-accent);
-      background: var(--utuh-bg);
-    }
+    .mat-card.state-habis { border-color: var(--habis-border); border-left-color: var(--habis-accent); background: var(--habis-bg); }
+    .mat-card.state-sisa { border-color: var(--sisa-border); border-left-color: var(--sisa-accent); background: var(--sisa-bg); }
+    .mat-card.state-utuh { border-color: var(--utuh-border); border-left-color: var(--utuh-accent); background: var(--utuh-bg); }
 
     .mat-card-top {
       display: flex;
@@ -683,9 +631,7 @@
       border-right: 1px solid rgba(0, 0, 0, 0.06);
     }
 
-    .metric-cell:last-child {
-      border-right: none;
-    }
+    .metric-cell:last-child { border-right: none; }
 
     .metric-label {
       font-size: 0.6rem;
@@ -707,17 +653,9 @@
       text-overflow: ellipsis;
     }
 
-    .mat-card.state-habis .metric-sisa {
-      color: var(--habis-badge-text);
-    }
-
-    .mat-card.state-sisa .metric-sisa {
-      color: var(--sisa-badge-text);
-    }
-
-    .mat-card.state-utuh .metric-take {
-      color: var(--text-light);
-    }
+    .mat-card.state-habis .metric-sisa { color: var(--habis-badge-text); }
+    .mat-card.state-sisa .metric-sisa { color: var(--sisa-badge-text); }
+    .mat-card.state-utuh .metric-take { color: var(--text-light); }
 
     .metric-unit {
       font-size: 0.66rem;
@@ -726,7 +664,6 @@
       margin-left: 2px;
     }
 
-    /* Desktop Table */
     .table-wrap {
       display: none;
       width: 100%;
@@ -735,11 +672,7 @@
       overflow: hidden;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
 
     thead th {
       background-color: var(--bg-sidebar);
@@ -777,21 +710,9 @@
     tbody tr.state-utuh { background-color: var(--utuh-bg); }
     tbody tr.state-utuh td:first-child { box-shadow: inset 4px 0 0 var(--utuh-accent); }
 
-    .num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .center {
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .mat-name-cell {
-      font-weight: 600;
-      color: var(--text);
-    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .center { text-align: center; white-space: nowrap; }
+    .mat-name-cell { font-weight: 600; color: var(--text); }
 
     .unit-tag {
       background-color: rgba(255, 255, 255, 0.8);
@@ -814,39 +735,14 @@
     }
 
     @media (min-width: 640px) {
-      .page {
-        padding: 36px 28px 64px;
-      }
-
-      .page-title {
-        font-size: 1.85rem;
-      }
-
-      .form-section {
-        padding: 24px;
-      }
-
-      .properties {
-        grid-template-columns: 1.5fr 1fr 1fr;
-        padding: 12px 16px;
-      }
-
-      .prop-item.full {
-        grid-column: auto;
-      }
-
-      .btn {
-        width: auto;
-        min-width: 210px;
-      }
-
-      .material-cards {
-        display: none;
-      }
-
-      .table-wrap {
-        display: block;
-      }
+      .page { padding: 36px 28px 64px; }
+      .page-title { font-size: 1.85rem; }
+      .form-section { padding: 24px; }
+      .properties { grid-template-columns: 1.4fr 1.4fr 1fr 1fr; padding: 12px 16px; }
+      .prop-item.full { grid-column: auto; }
+      .btn { width: auto; min-width: 210px; }
+      .material-cards { display: none; }
+      .table-wrap { display: block; }
     }
   </style>
 </head>
@@ -861,23 +757,37 @@
   </header>
 
   <main class="page">
-    <!-- JENDELA 1: PILIH PPJU & LOKASI -->
+    <!-- JENDELA 1: PILIH SUMBER, PPJU & LOKASI -->
     <section id="session1">
       <div class="page-icon">📋</div>
       <h1 class="page-title">Tracker Material PPJU</h1>
 
       <div id="loadingBox" class="callout">
         <span>⏳</span>
-        <span>Memuat data dari Google Sheet...</span>
+        <span>Loading data, Mohon tunggu...</span>
       </div>
 
       <div id="errorBox" class="callout callout-error hidden"></div>
 
       <div id="selectorForm" class="form-section hidden">
         <div class="form-group">
+          <label for="sumberSelect">Sumber Data</label>
+          <div class="source-row">
+            <select id="sumberSelect">
+              <option value="">Pilih sumber data...</option>
+            </select>
+            <button type="button" id="refreshBtn" class="btn-refresh" disabled title="Tarik ulang data terbaru">
+              <span class="refresh-icon" aria-hidden="true">↻</span>
+              <span>Refresh</span>
+            </button>
+          </div>
+          <div id="sourceStatus" class="source-status hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="form-group">
           <label for="ppjuSelect">PPJU</label>
-          <select id="ppjuSelect">
-            <option value="">Pilih PPJU...</option>
+          <select id="ppjuSelect" disabled>
+            <option value="">Pilih sumber data terlebih dahulu...</option>
           </select>
           <div id="ppjuSummary" class="ppju-summary hidden" aria-live="polite"></div>
         </div>
@@ -917,6 +827,10 @@
 
       <div class="properties">
         <div class="prop-item full">
+          <div class="prop-key">Sumber Data</div>
+          <div id="detailSumber" class="prop-value">-</div>
+        </div>
+        <div class="prop-item full">
           <div class="prop-key">PPJU</div>
           <div id="detailPpju" class="prop-value">-</div>
         </div>
@@ -937,7 +851,6 @@
 
       <div id="statusSummary" class="status-summary"></div>
 
-      <!-- Tombol Filter Cepat (Multi-Select) -->
       <div class="filter-bar" role="group" aria-label="Filter status material">
         <button type="button" class="filter-btn filter-all active" data-filter="all">
           Semua (<span id="countAll">0</span>)
@@ -953,10 +866,8 @@
         </button>
       </div>
 
-      <!-- Mobile Ultra-Compact Cards -->
       <div id="materialCards" class="material-cards"></div>
 
-      <!-- Desktop Table -->
       <div id="desktopTableWrap" class="table-wrap">
         <table>
           <thead>
@@ -987,6 +898,9 @@
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3MhKN-TbEO3OUDbdBJuRWkAInqpTjnlfQMAb5GPNKKeWvW8TGgJL2IaWnlWFJFcCx/exec';
 
+    const dataCache = {};
+    let sourceList = [];
+    let activeSourceLabel = '';
     let allData = [];
     let currentLokasiList = [];
     let selectedLokasiValue = '';
@@ -1000,6 +914,9 @@
     const selectorForm = document.getElementById('selectorForm');
     const errorBox = document.getElementById('errorBox');
 
+    const sumberSelect = document.getElementById('sumberSelect');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const sourceStatus = document.getElementById('sourceStatus');
     const ppjuSelect = document.getElementById('ppjuSelect');
     const ppjuSummary = document.getElementById('ppjuSummary');
     const lokasiInput = document.getElementById('lokasiInput');
@@ -1099,23 +1016,24 @@
       return mat !== '' && mat !== '-';
     }
 
-    async function fetchSheetData() {
+    async function loadSources() {
       try {
-        const res = await fetch(APPS_SCRIPT_URL);
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=sources`);
         if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script.');
         const json = await res.json();
 
         if (json.status !== 'ok') {
-          throw new Error(json.message || 'Gagal membaca data sheet DATA.');
+          throw new Error(json.message || 'Gagal membaca daftar sumber data.');
         }
 
-        allData = (json.data || []).filter(item => {
-          const ppju = (item.ppju || '').trim();
-          const alamat = (item.alamat || '').trim();
-          return ppju !== '' && ppju !== '-' && alamat !== '' && alamat !== '-';
+        sourceList = json.sources || [];
+        sumberSelect.innerHTML = '<option value="">Pilih sumber data...</option>';
+        sourceList.forEach(src => {
+          const opt = document.createElement('option');
+          opt.value = src.key;
+          opt.textContent = src.label;
+          sumberSelect.appendChild(opt);
         });
-
-        populatePpjuOptions();
 
         loadingBox.classList.add('hidden');
         selectorForm.classList.remove('hidden');
@@ -1123,6 +1041,71 @@
         loadingBox.classList.add('hidden');
         errorBox.textContent = 'Terjadi kesalahan: ' + err.message;
         errorBox.classList.remove('hidden');
+      }
+    }
+
+    async function loadDataBySource(sourceKey, forceRefresh = false) {
+      const srcObj = sourceList.find(s => s.key === sourceKey);
+      activeSourceLabel = srcObj ? srcObj.label : sourceKey;
+
+      allData = [];
+      currentLokasiList = [];
+      updatePpjuSummary([]);
+      resetLokasiInput(true);
+      ppjuSelect.disabled = true;
+
+      if (!forceRefresh && dataCache[sourceKey]) {
+        allData = dataCache[sourceKey];
+        populatePpjuOptions();
+        ppjuSelect.disabled = false;
+        refreshBtn.disabled = false;
+        sourceStatus.textContent = `Siap · ${allData.length} baris aktif dari ${activeSourceLabel}`;
+        sourceStatus.className = 'source-status';
+        sourceStatus.classList.remove('hidden');
+        return;
+      }
+
+      refreshBtn.disabled = true;
+      refreshBtn.classList.add('loading');
+      sumberSelect.disabled = true;
+      ppjuSelect.innerHTML = '<option value="">Loading data, Mohon tunggu...</option>';
+      sourceStatus.textContent = 'Loading data, Mohon tunggu...';
+      sourceStatus.className = 'source-status';
+      sourceStatus.classList.remove('hidden');
+
+      try {
+        const cacheBuster = forceRefresh ? `&t=${Date.now()}` : '';
+        const res = await fetch(`${APPS_SCRIPT_URL}?sumber=${encodeURIComponent(sourceKey)}${cacheBuster}`);
+        if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script.');
+        const json = await res.json();
+
+        if (json.status !== 'ok') {
+          throw new Error(json.message || 'Gagal membaca data spreadsheet.');
+        }
+
+        const filtered = (json.data || []).filter(item => {
+          const ppju = (item.ppju || '').trim();
+          const alamat = (item.alamat || '').trim();
+          return ppju !== '' && ppju !== '-' && alamat !== '' && alamat !== '-';
+        });
+
+        dataCache[sourceKey] = filtered;
+        allData = filtered;
+
+        populatePpjuOptions();
+        ppjuSelect.disabled = false;
+        sourceStatus.textContent = forceRefresh
+          ? `Diperbarui · ${allData.length} baris aktif dari ${activeSourceLabel}`
+          : `Siap · ${allData.length} baris aktif dari ${activeSourceLabel}`;
+        sourceStatus.className = 'source-status';
+      } catch (err) {
+        ppjuSelect.innerHTML = '<option value="">Gagal memuat data</option>';
+        sourceStatus.textContent = 'Error: ' + err.message;
+        sourceStatus.className = 'source-status error';
+      } finally {
+        sumberSelect.disabled = false;
+        refreshBtn.disabled = !sumberSelect.value;
+        refreshBtn.classList.remove('loading');
       }
     }
 
@@ -1251,17 +1234,14 @@
 
     function updateStatusSummary(rows) {
       const counts = { habis: 0, sisa: 0, utuh: 0 };
-      rows.forEach(r => {
-        counts[r._state.key] += 1;
-      });
+      rows.forEach(r => { counts[r._state.key] += 1; });
 
       document.getElementById('countAll').textContent = rows.length;
       document.getElementById('countHabis').textContent = counts.habis;
       document.getElementById('countSisa').textContent = counts.sisa;
       document.getElementById('countUtuh').textContent = counts.utuh;
 
-      const summaryEl = document.getElementById('statusSummary');
-      summaryEl.innerHTML = `
+      document.getElementById('statusSummary').innerHTML = `
         <span class="sum-habis">${counts.habis} Habis</span>
         <span class="sum-sep">·</span>
         <span class="sum-sisa">${counts.sisa} Ada Sisa</span>
@@ -1274,11 +1254,7 @@
       const isAll = activeFilters.size === 0;
       filterButtons.forEach(btn => {
         const key = btn.dataset.filter;
-        if (key === 'all') {
-          btn.classList.toggle('active', isAll);
-        } else {
-          btn.classList.toggle('active', activeFilters.has(key));
-        }
+        btn.classList.toggle('active', key === 'all' ? isAll : activeFilters.has(key));
       });
     }
 
@@ -1310,8 +1286,7 @@
         ? currentValidRows
         : currentValidRows.filter(row => activeFilters.has(row._state.key));
 
-      const rowCountEl = document.getElementById('rowCount');
-      rowCountEl.textContent = isAll
+      document.getElementById('rowCount').textContent = isAll
         ? `${currentValidRows.length} item`
         : `${filteredRows.length} / ${currentValidRows.length} item`;
 
@@ -1345,7 +1320,6 @@
         const sisaDisplay = row.sisa || '-';
         const unitDisplay = row.satuan || '';
 
-        // Mobile Ultra-Compact Card
         const card = document.createElement('div');
         card.className = `mat-card state-${state.key}`;
         card.innerHTML = `
@@ -1374,7 +1348,6 @@
         `;
         cardsContainer.appendChild(card);
 
-        // Desktop Table Row
         const tr = document.createElement('tr');
         tr.className = `state-${state.key}`;
         tr.innerHTML = `
@@ -1395,9 +1368,29 @@
     }
 
     filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        toggleFilter(btn.dataset.filter);
-      });
+      btn.addEventListener('click', () => toggleFilter(btn.dataset.filter));
+    });
+
+    sumberSelect.addEventListener('change', () => {
+      const sourceKey = sumberSelect.value;
+      if (!sourceKey) {
+        allData = [];
+        activeSourceLabel = '';
+        refreshBtn.disabled = true;
+        sourceStatus.classList.add('hidden');
+        ppjuSelect.disabled = true;
+        ppjuSelect.innerHTML = '<option value="">Pilih sumber data terlebih dahulu...</option>';
+        updatePpjuSummary([]);
+        resetLokasiInput(true);
+        return;
+      }
+      loadDataBySource(sourceKey, false);
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      const sourceKey = sumberSelect.value;
+      if (!sourceKey) return;
+      loadDataBySource(sourceKey, true);
     });
 
     ppjuSelect.addEventListener('change', () => {
@@ -1408,16 +1401,13 @@
         resetLokasiInput(true);
         return;
       }
-
       currentLokasiList = buildLokasiListForPpju(selectedPpju);
       updatePpjuSummary(currentLokasiList);
       resetLokasiInput(false);
     });
 
     lokasiInput.addEventListener('focus', () => {
-      if (!lokasiInput.disabled) {
-        renderLokasiDropdown(lokasiInput.value);
-      }
+      if (!lokasiInput.disabled) renderLokasiDropdown(lokasiInput.value);
     });
 
     lokasiInput.addEventListener('input', () => {
@@ -1459,6 +1449,7 @@
       const hasSelesai = (info.selesai || '').trim() !== '' && (info.selesai || '').trim() !== '-';
 
       document.getElementById('detailAlamat').textContent = selectedLokasi;
+      document.getElementById('detailSumber').textContent = activeSourceLabel || '-';
       document.getElementById('detailPpju').textContent = selectedPpju;
       document.getElementById('detailMulai').textContent = info.mulai || '-';
       document.getElementById('detailSelesai').textContent = info.selesai || '-';
@@ -1503,7 +1494,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    fetchSheetData();
+    loadSources();
   </script>
 </body>
 </html>
