@@ -898,7 +898,7 @@
               <th class="center">No</th>
               <th>Material</th>
               <th class="num">RAB</th>
-              <th class="num">Take</th>
+              <th class="num">Diambil</th>
               <th class="num">Sisa</th>
               <th class="center">Satuan</th>
               <th class="center">Status</th>
@@ -1099,7 +1099,7 @@
       refreshBtn.disabled = true;
       refreshBtn.classList.add('loading');
       sumberSelect.disabled = true;
-      ppjuSelect.innerHTML = '<option value="">Loading data, Mohon tunggu...</option>';
+      ppjuSelect.innerHTML = '<option value="">Menunggu sumber data...</option>';
       sourceStatus.textContent = 'Loading data, Mohon tunggu...';
       sourceStatus.className = 'source-status';
       sourceStatus.classList.remove('hidden');
@@ -1367,7 +1367,7 @@
               <span class="metric-value">${escapeHtml(rabDisplay)}</span>
             </div>
             <div class="metric-cell">
-              <span class="metric-label">Take</span>
+              <span class="metric-label">Diambil</span>
               <span class="metric-value metric-take">${escapeHtml(takeDisplay)}</span>
             </div>
             <div class="metric-cell">
