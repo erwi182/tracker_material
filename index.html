@@ -1,28 +1,31 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tracker Material SDA Cempaka Putih</title>
+  <title>Tracker Material SDA Cempaka Putih - Interactive Preview</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
       --bg: #ffffff;
-      --bg-sidebar: #f7f7f5;
-      --bg-hover: #f1f1ef;
+      --bg-sidebar: #f7f6f3;
+      --bg-hover: #efefef;
       --card-bg: #ffffff;
-      --text: #1f1e1b;
+      --text: #1f1f1f;
       --text-body: #37352f;
-      --text-muted: #6f6e69;
+      --text-muted: #6b6b6b;
       --text-light: #9b9a97;
-      --border: #e6e5e2;
-      --border-strong: #cfcdc7;
-      --btn-dark: #252420;
-      --btn-dark-hover: #141311;
-      --topbar-bg: rgba(255, 255, 255, 0.96);
-      --tag-bg-subtle: rgba(255, 255, 255, 0.8);
+      --border: #e9e9e7;
+      --border-strong: #d3d3d0;
+      --btn-dark: #1f1f1f;
+      --btn-dark-hover: #37352f;
+      --topbar-bg: rgba(255, 255, 255, 0.95);
+      --tag-bg-subtle: rgba(0, 0, 0, 0.04);
 
       --habis-accent: #d93025;
       --habis-bg: #fff3f2;
@@ -468,7 +471,26 @@
     .pill-btn:active { transform: scale(0.96); }
     .pill-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
 
-    /* Status lokasi pills */
+    /* Muted inactive filter pills across Status, PPJU, Kelurahan, and Material filters */
+    .filter-rows .pill-btn:not(.active),
+    .filter-bar .pill-btn:not(.active) {
+      background: var(--bg-sidebar);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+
+    .filter-rows .pill-btn:not(.active) .pill-dot,
+    .filter-bar .pill-btn:not(.active) .pill-dot {
+      background: var(--text-light);
+    }
+
+    .filter-rows .pill-btn:not(.active):hover,
+    .filter-bar .pill-btn:not(.active):hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    /* Status lokasi pills (active = vivid) */
     .status-running { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); border-color: var(--sisa-border); }
     .status-running .pill-dot { background: var(--sisa-accent); }
     .status-running.active { background: var(--sisa-accent); color: #ffffff; border-color: var(--sisa-accent); }
@@ -479,26 +501,7 @@
     .status-closed.active { background: var(--closed-dot); color: #ffffff; border-color: var(--closed-dot); }
     .status-closed.active .pill-dot { background: #ffffff; }
 
-    /* Kelurahan color classes */
-    .kel-color-0 { background: var(--kel-0-bg); color: var(--kel-0-text); border-color: var(--kel-0-border); }
-    .kel-color-0 .pill-dot { background: var(--kel-0-active); }
-    .kel-color-0.active { background: var(--kel-0-active); color: #ffffff; border-color: var(--kel-0-active); }
-    .kel-color-0.active .pill-dot { background: #ffffff; }
-
-    .kel-color-1 { background: var(--kel-1-bg); color: var(--kel-1-text); border-color: var(--kel-1-border); }
-    .kel-color-1 .pill-dot { background: var(--kel-1-active); }
-    .kel-color-1.active { background: var(--kel-1-active); color: #ffffff; border-color: var(--kel-1-active); }
-    .kel-color-1.active .pill-dot { background: #ffffff; }
-
-    .kel-color-2 { background: var(--kel-2-bg); color: var(--kel-2-text); border-color: var(--kel-2-border); }
-    .kel-color-2 .pill-dot { background: var(--kel-2-active); }
-    .kel-color-2.active { background: var(--kel-2-active); color: #ffffff; border-color: var(--kel-2-active); }
-    .kel-color-2.active .pill-dot { background: #ffffff; }
-
-    .kel-color-3 { background: var(--kel-3-bg); color: var(--kel-3-text); border-color: var(--kel-3-border); }
-    .kel-color-3 .pill-dot { background: var(--kel-3-active); }
-    .kel-color-3.active { background: var(--kel-3-active); color: #ffffff; border-color: var(--kel-3-active); }
-    .kel-color-3.active .pill-dot { background: #ffffff; }
+    /* Kelurahan color classes (active = vivid) */
 
     /* PPJU color classes */
     .ppju-color-0 { background: var(--ppju-0-bg); color: var(--ppju-0-text); border-color: var(--ppju-0-border); }
@@ -911,6 +914,145 @@
 
     .btn-ghost:hover { background-color: var(--bg-hover); }
 
+    /* Admin Edit Mode controls in Detail view */
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.78rem;
+    }
+
+    .admin-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .admin-hint {
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-admin,
+    .btn-save,
+    .btn-cancel {
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+    }
+
+    .btn-admin {
+      background: var(--card-bg);
+      color: var(--text);
+    }
+
+    .btn-admin:hover,
+    .btn-admin.active {
+      background: var(--sisa-accent);
+      color: #ffffff;
+      border-color: var(--sisa-accent);
+    }
+
+    .btn-save {
+      background: var(--closed-dot);
+      color: #ffffff;
+      border-color: var(--closed-dot);
+    }
+
+    .btn-save:hover { filter: brightness(1.06); }
+
+    .btn-cancel {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-cancel:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .admin-pin-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 0.8rem;
+    }
+
+    .admin-pin-input {
+      width: 110px;
+      padding: 5px 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+    }
+
+    .admin-feedback {
+      font-size: 0.76rem;
+      color: var(--closed-text);
+      margin-bottom: 10px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--closed-bg);
+      border: 1px solid var(--closed-border);
+    }
+
+    .admin-feedback.error {
+      color: var(--habis-badge-text);
+      background: var(--habis-bg);
+      border-color: var(--habis-border);
+    }
+
+    .edit-inline-input,
+    .edit-date-input {
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--sisa-accent);
+      border-radius: 5px;
+      padding: 3px 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .edit-inline-input {
+      width: 84px;
+      text-align: right;
+    }
+
+    .edit-date-input {
+      width: 120px;
+    }
+
     @media (min-width: 640px) {
       .page { padding: 32px 24px 64px; }
       .page-title { font-size: 1.75rem; }
@@ -931,46 +1073,49 @@
   </style>
 </head>
 <body>
+  <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" id="topbarBackBtn" class="topbar-back hidden" aria-label="Kembali">←</button>
-      <div class="breadcrumb">
+      <button type="button" id="topbarBackBtn" class="topbar-back hidden" title="Kembali ke Daftar Lokasi" aria-label="Kembali ke Daftar Lokasi">←</button>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
         <span>Tracker Material</span>
         <span>/</span>
         <span id="breadcrumbCurrent" class="breadcrumb-current">Daftar Lokasi</span>
-      </div>
+      </nav>
     </div>
     <div class="topbar-right">
-      <span class="topbar-status">Read-only</span>
-      <button type="button" id="themeToggleBtn" class="theme-toggle" title="Ganti tema" aria-label="Ganti tema terang atau gelap">🌙</button>
+      <span id="topbarStatus" class="topbar-status">Read-only · Preview</span>
+      <button type="button" id="themeToggleBtn" class="theme-toggle" title="Ganti ke Light Mode" aria-label="Ganti tema">☀️</button>
     </div>
   </header>
 
   <main class="page">
-    <!-- JENDELA 1: DIRECT LOCATION DIRECTORY -->
+    <!-- JENDELA 1: DIREKTORI LOKASI -->
     <section id="session1">
       <div class="page-icon">📋</div>
       <h1 class="page-title">Tracker Material SDA Cempaka Putih</h1>
 
-      <div id="loadingBox" class="callout">
+      <div id="loadingBox" class="callout hidden">
         <span>⏳</span>
         <span>Loading data, Mohon tunggu...</span>
       </div>
 
       <div id="errorBox" class="callout callout-error hidden"></div>
 
-      <div id="directoryContainer" class="hidden">
+      <div id="directoryContainer">
         <div class="controls-panel">
           <div class="source-row">
             <select id="sumberSelect" aria-label="Sumber Data">
-              <option value="">Pilih sumber data...</option>
+              <option value="2026">Data Tahun 2026</option>
             </select>
-            <button type="button" id="refreshBtn" class="btn-refresh" disabled title="Tarik ulang data terbaru" aria-label="Refresh data">
+            <button type="button" id="refreshBtn" class="btn-refresh" title="Tarik ulang data terbaru" aria-label="Refresh data">
               <span class="refresh-icon" aria-hidden="true">↻</span>
               <span class="refresh-text">Refresh</span>
             </button>
           </div>
-          <div id="sourceStatus" class="source-status hidden" aria-live="polite"></div>
+          <div id="sourceStatus" class="source-status" aria-live="polite">
+            Preview data berdasarkan tangkapan layar Anda
+          </div>
 
           <div class="search-wrap">
             <span class="search-icon" aria-hidden="true">🔍</span>
@@ -981,12 +1126,11 @@
               placeholder="Cari alamat lokasi..."
               autocomplete="off"
               enterkeyhint="done"
-              disabled
             />
             <button type="button" id="clearSearchBtn" class="search-clear hidden" aria-label="Hapus pencarian">×</button>
           </div>
 
-          <div id="filterRows" class="filter-rows hidden">
+          <div id="filterRows" class="filter-rows">
             <div class="pill-group" role="group" aria-label="Filter Status Lokasi">
               <span class="pill-group-label">Status</span>
               <button type="button" id="resetStatusBtn" class="pill-reset-icon" title="Reset filter Status" aria-label="Reset filter Status" disabled>↺</button>
@@ -998,13 +1142,13 @@
               </button>
             </div>
 
-            <div id="ppjuFilterGroup" class="pill-group hidden" role="group" aria-label="Filter PPJU">
+            <div id="ppjuFilterGroup" class="pill-group" role="group" aria-label="Filter PPJU">
               <span class="pill-group-label">PPJU</span>
               <button type="button" id="resetPpjuBtn" class="pill-reset-icon" title="Reset filter PPJU" aria-label="Reset filter PPJU" disabled>↺</button>
               <div id="ppjuPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
             </div>
 
-            <div id="kelFilterGroup" class="pill-group hidden" role="group" aria-label="Filter Kelurahan">
+            <div id="kelFilterGroup" class="pill-group" role="group" aria-label="Filter Kelurahan">
               <span class="pill-group-label">Kelurahan</span>
               <button type="button" id="resetKelBtn" class="pill-reset-icon" title="Reset filter Kelurahan" aria-label="Reset filter Kelurahan" disabled>↺</button>
               <div id="kelPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
@@ -1012,7 +1156,7 @@
           </div>
         </div>
 
-        <div id="dirMetaBar" class="dir-meta-bar hidden">
+        <div id="dirMetaBar" class="dir-meta-bar">
           <div id="dirStats" class="dir-stats"></div>
           <button type="button" id="resetFilterBtn" class="reset-link hidden">Reset semua</button>
         </div>
@@ -1040,25 +1184,51 @@
         </div>
         <div class="prop-line-dates">
           <span><span class="prop-date-label">Mulai:</span> <span id="detailMulai" class="prop-date-val">-</span></span>
-          <span><span class="prop-date-label">Selesai:</span> <span id="detailSelesai" class="prop-date-val">-</span></span>
+          <span>
+            <span class="prop-date-label">Selesai:</span>
+            <span id="detailSelesai" class="prop-date-val">-</span>
+            <input type="text" id="detailSelesaiInput" class="edit-date-input hidden" placeholder="dd/mm/yyyy atau -" aria-label="Tanggal Selesai" />
+          </span>
         </div>
       </div>
+
+      <div class="admin-toolbar">
+        <div class="admin-meta">
+          <strong id="adminModeBadge">Mode Baca</strong>
+          <span class="admin-hint">Demo PIN: 1234 · Simpan lokal (Apps Script <code>doPost</code> untuk persistensi)</span>
+        </div>
+        <div class="admin-actions">
+          <button type="button" id="adminToggleBtn" class="btn-admin">🔒 Mode Edit Admin</button>
+          <button type="button" id="adminSaveBtn" class="btn-save hidden">Simpan</button>
+          <button type="button" id="adminCancelBtn" class="btn-cancel hidden">Batal</button>
+        </div>
+      </div>
+
+      <div id="adminPinPanel" class="admin-pin-panel hidden">
+        <label for="adminPinInput">PIN Admin:</label>
+        <input type="password" id="adminPinInput" class="admin-pin-input" maxlength="8" placeholder="••••" autocomplete="off" />
+        <button type="button" id="adminUnlockBtn" class="btn-save">Buka Edit</button>
+        <button type="button" id="adminPinCancelBtn" class="btn-cancel">Tutup</button>
+      </div>
+
+      <div id="adminFeedback" class="admin-feedback hidden" role="status"></div>
 
       <div class="section-header">
         <span class="section-title">Rincian Material</span>
         <span id="rowCount" class="section-count">0 item</span>
       </div>
 
+      <!-- Filter Pills diurutkan: Utuh -> Ada Sisa -> Habis -->
       <div class="filter-bar" role="group" aria-label="Filter status material">
         <button type="button" id="resetMatBtn" class="pill-reset-icon" title="Reset filter status material" aria-label="Reset filter status material" disabled>↺</button>
-        <button type="button" class="pill-btn filter-habis" data-mat-filter="habis">
-          <span class="pill-dot"></span>Habis (<span id="countHabis">0</span>)
+        <button type="button" class="pill-btn filter-utuh" data-mat-filter="utuh">
+          <span class="pill-dot"></span>Utuh ( <span id="countUtuh">0</span> )
         </button>
         <button type="button" class="pill-btn filter-sisa" data-mat-filter="sisa">
-          <span class="pill-dot"></span>Ada Sisa (<span id="countSisa">0</span>)
+          <span class="pill-dot"></span>Ada Sisa ( <span id="countSisa">0</span> )
         </button>
-        <button type="button" class="pill-btn filter-utuh" data-mat-filter="utuh">
-          <span class="pill-dot"></span>Utuh (<span id="countUtuh">0</span>)
+        <button type="button" class="pill-btn filter-habis" data-mat-filter="habis">
+          <span class="pill-dot"></span>Habis ( <span id="countHabis">0</span> )
         </button>
       </div>
 
@@ -1085,51 +1255,90 @@
         Belum ada data material pada lokasi ini.
       </div>
 
-      <button id="backBtn" class="btn-ghost">
+      <button type="button" id="backBtn" class="btn-ghost">
         ← Kembali ke Daftar Lokasi
       </button>
     </section>
   </main>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3MhKN-TbEO3OUDbdBJuRWkAInqpTjnlfQMAb5GPNKKeWvW8TGgJL2IaWnlWFJFcCx/exec';
+    // =========================================================
+    // 1. SAMPLE DATA (PREVIEW DATA DARI TANGKAPAN LAYAR)
+    // =========================================================
+    const stateOrder = { utuh: 0, sisa: 1, habis: 2 };
 
-    const dataCache = {};
-    let sourceList = [];
-    let activeSourceLabel = '';
-    let allData = [];
+    const allData = [
+      // 1. Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04 (Persis sesuai screenshot)
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '1', material: 'Karung Plastik', rab: '1699', take: '1000', sisa: '699', satuan: 'lbr' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '2', material: 'U-Ditch 60×60×120', rab: '93', take: '0', sisa: '93', satuan: 'bh' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '3', material: 'Tutup U-Ditch 60×60 HD', rab: '186', take: '0', sisa: '186', satuan: 'bh' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '4', material: 'Semen (50 kg)', rab: '56', take: '0', sisa: '56', satuan: 'zak' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '5', material: 'Batu Pecah 1/2', rab: '6,5', take: '0', sisa: '6,5', satuan: 'm³' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '6', material: 'Pasir Pasang', rab: '10', take: '0', sisa: '10', satuan: 'm³' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '7', material: 'Pasir Beton', rab: '5', take: '0', sisa: '5', satuan: 'm³' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '8', material: 'Pipa 2"', rab: '3', take: '0', sisa: '3', satuan: 'btg' },
+
+      // 2. Jl. Cempaka Putih Tengah 6, Rw 05 (Campuran Utuh, Ada Sisa, Habis)
+      { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '1', material: 'Semen (50 kg)', rab: '40', take: '40', sisa: '0', satuan: 'zak' },
+      { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '2', material: 'Pasir Pasang', rab: '12', take: '8', sisa: '4', satuan: 'm³' },
+      { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '3', material: 'U-Ditch 40×40×120', rab: '25', take: '0', sisa: '25', satuan: 'bh' },
+      { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '4', material: 'Karung Plastik', rab: '500', take: '500', sisa: '0', satuan: 'lbr' },
+      { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '5', material: 'Batu Kali', rab: '10', take: '6', sisa: '4', satuan: 'm³' },
+      { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '6', material: 'Besi Beton 10mm', rab: '20', take: '0', sisa: '20', satuan: 'btg' },
+
+      // 3. Jl. Gg. Baru, Rw 03 (Campuran Utuh, Ada Sisa, Habis)
+      { ppju: 'Karso', alamat: 'Jl. Gg. Baru, Rw 03', kelurahan: 'Rawasari', mulai: '25/12/2026', selesai: '-', no: '1', material: 'Semen (50 kg)', rab: '30', take: '30', sisa: '0', satuan: 'zak' },
+      { ppju: 'Karso', alamat: 'Jl. Gg. Baru, Rw 03', kelurahan: 'Rawasari', mulai: '25/12/2026', selesai: '-', no: '2', material: 'Pasir Beton', rab: '8', take: '5', sisa: '3', satuan: 'm³' },
+      { ppju: 'Karso', alamat: 'Jl. Gg. Baru, Rw 03', kelurahan: 'Rawasari', mulai: '25/12/2026', selesai: '-', no: '3', material: 'Pipa 4"', rab: '10', take: '0', sisa: '10', satuan: 'btg' },
+
+      // 4. Jl. Cempaka Putih Barat 19, Rt 06 Rw 11
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 19, Rt 06 Rw 11', kelurahan: 'Cempaka Putih Barat', mulai: '07/12/2026', selesai: '-', no: '1', material: 'U-Ditch 60×60×120', rab: '30', take: '15', sisa: '15', satuan: 'bh' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 19, Rt 06 Rw 11', kelurahan: 'Cempaka Putih Barat', mulai: '07/12/2026', selesai: '-', no: '2', material: 'Semen (50 kg)', rab: '20', take: '0', sisa: '20', satuan: 'zak' },
+      { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 19, Rt 06 Rw 11', kelurahan: 'Cempaka Putih Barat', mulai: '07/12/2026', selesai: '-', no: '3', material: 'Karung Plastik', rab: '300', take: '300', sisa: '0', satuan: 'lbr' },
+
+      // 5. Jl. Cempaka Putih Timur 17, Rt 07 & 08, Rw 03
+      { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Timur 17, Rt 07 & 08, Rw 03', kelurahan: 'Cempaka Putih Timur', mulai: '25/11/2026', selesai: '-', no: '1', material: 'Batu Pecah 1/2', rab: '10', take: '4', sisa: '6', satuan: 'm³' },
+      { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Timur 17, Rt 07 & 08, Rw 03', kelurahan: 'Cempaka Putih Timur', mulai: '25/11/2026', selesai: '-', no: '2', material: 'Pasir Pasang', rab: '15', take: '0', sisa: '15', satuan: 'm³' },
+
+      // 6. Jl. Jati Rawasari, Rw 13
+      { ppju: 'Slamet', alamat: 'Jl. Jati Rawasari, Rw 13', kelurahan: 'Cempaka Putih Barat', mulai: '12/11/2026', selesai: '-', no: '1', material: 'Tutup U-Ditch 60×60 HD', rab: '24', take: '10', sisa: '14', satuan: 'bh' },
+      { ppju: 'Slamet', alamat: 'Jl. Jati Rawasari, Rw 13', kelurahan: 'Cempaka Putih Barat', mulai: '12/11/2026', selesai: '-', no: '2', material: 'Semen (50 kg)', rab: '18', take: '18', sisa: '0', satuan: 'zak' },
+
+      // 7. Jl. Rawasari Timur Rw 01 (Selesai - semua Habis / Ada Sisa)
+      { ppju: 'Karso', alamat: 'Jl. Rawasari Timur Rw 01', kelurahan: 'Cempaka Putih Timur', mulai: '20/11/2026', selesai: '07/12/2026', no: '1', material: 'Semen (50 kg)', rab: '50', take: '50', sisa: '0', satuan: 'zak' },
+      { ppju: 'Karso', alamat: 'Jl. Rawasari Timur Rw 01', kelurahan: 'Cempaka Putih Timur', mulai: '20/11/2026', selesai: '07/12/2026', no: '2', material: 'Pasir Pasang', rab: '12', take: '12', sisa: '0', satuan: 'm³' },
+      { ppju: 'Karso', alamat: 'Jl. Rawasari Timur Rw 01', kelurahan: 'Cempaka Putih Timur', mulai: '20/11/2026', selesai: '07/12/2026', no: '3', material: 'Karung Plastik', rab: '400', take: '320', sisa: '80', satuan: 'lbr' }
+    ];
+
+    // =========================================================
+    // 2. STATE & DOM REFERENCES
+    // =========================================================
+    const activeSourceLabel = 'Data Tahun 2026';
     let allLocations = [];
-
-    // Filter single-select per kategori (string kosong = tampilkan semua)
     let filterLocStatus = '';
     let filterPpju = '';
     let filterKel = '';
     let ppjuColorMap = {};
     let kelColorMap = {};
-
     let currentValidRows = [];
     let filterMatStatus = '';
+    let activeLocItem = null;
+    let isAdminUnlocked = false;
+    let isEditingDetail = false;
+    const ADMIN_DEMO_PIN = '1234';
 
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const session1 = document.getElementById('session1');
     const session2 = document.getElementById('session2');
     const topbarBackBtn = document.getElementById('topbarBackBtn');
     const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
-    const loadingBox = document.getElementById('loadingBox');
-    const errorBox = document.getElementById('errorBox');
-    const directoryContainer = document.getElementById('directoryContainer');
-
     const sumberSelect = document.getElementById('sumberSelect');
     const refreshBtn = document.getElementById('refreshBtn');
     const sourceStatus = document.getElementById('sourceStatus');
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const filterRows = document.getElementById('filterRows');
-    const ppjuFilterGroup = document.getElementById('ppjuFilterGroup');
     const ppjuPills = document.getElementById('ppjuPills');
-    const kelFilterGroup = document.getElementById('kelFilterGroup');
     const kelPills = document.getElementById('kelPills');
-    const dirMetaBar = document.getElementById('dirMetaBar');
     const dirStats = document.getElementById('dirStats');
     const resetFilterBtn = document.getElementById('resetFilterBtn');
     const resetStatusBtn = document.getElementById('resetStatusBtn');
@@ -1143,21 +1352,38 @@
     const locStatusButtons = document.querySelectorAll('[data-loc-status]');
     const matFilterButtons = document.querySelectorAll('[data-mat-filter]');
 
-    // Dark / Light Mode
+    const adminToggleBtn = document.getElementById('adminToggleBtn');
+    const adminSaveBtn = document.getElementById('adminSaveBtn');
+    const adminCancelBtn = document.getElementById('adminCancelBtn');
+    const adminModeBadge = document.getElementById('adminModeBadge');
+    const adminPinPanel = document.getElementById('adminPinPanel');
+    const adminPinInput = document.getElementById('adminPinInput');
+    const adminUnlockBtn = document.getElementById('adminUnlockBtn');
+    const adminPinCancelBtn = document.getElementById('adminPinCancelBtn');
+    const adminFeedback = document.getElementById('adminFeedback');
+    const detailSelesaiEl = document.getElementById('detailSelesai');
+    const detailSelesaiInput = document.getElementById('detailSelesaiInput');
+
+    // =========================================================
+    // 3. THEME (DEFAULT DARK MODE)
+    // =========================================================
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       themeToggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
       themeToggleBtn.title = theme === 'dark' ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode';
-      localStorage.setItem('tracker_theme', theme);
     }
 
-    applyTheme(localStorage.getItem('tracker_theme') || 'light');
+    // Inisialisasi default dark mode
+    applyTheme('dark');
 
     themeToggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
+    // =========================================================
+    // 4. HELPERS (EXACT MATCH WITH USER SCRIPT)
+    // =========================================================
     function shortenKelurahan(name) {
       if (!name || name === '-') return '-';
       return String(name).trim().replace(/cempaka\s+putih/gi, 'CP');
@@ -1182,37 +1408,12 @@
     function parseDateToTime(dateStr) {
       if (!dateStr || dateStr === '-') return 0;
       const s = String(dateStr).trim();
-
-      let m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
-      if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
-
-      m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
       if (m) {
         const year = m[3].length === 2 ? 2000 + +m[3] : +m[3];
         return new Date(year, +m[2] - 1, +m[1]).getTime();
       }
-
-      const months = {
-        jan: 0, januari: 0, january: 0,
-        feb: 1, februari: 1, february: 1,
-        mar: 2, maret: 2, march: 2,
-        apr: 3, april: 3,
-        mei: 4, may: 4,
-        jun: 5, juni: 5, june: 5,
-        jul: 6, juli: 6, july: 6,
-        agu: 7, agt: 7, agustus: 7, aug: 7, august: 7,
-        sep: 8, sept: 8, september: 8,
-        okt: 9, oktober: 9, oct: 9, october: 9,
-        nov: 10, november: 10,
-        des: 11, desember: 11, dec: 11, december: 11
-      };
-      m = s.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
-      if (m && months[m[2]] !== undefined) {
-        return new Date(+m[3], months[m[2]], +m[1]).getTime();
-      }
-
-      const fallback = Date.parse(s);
-      return isNaN(fallback) ? 0 : fallback;
+      return 0;
     }
 
     function parseNumber(val) {
@@ -1268,113 +1469,17 @@
       return mat !== '' && mat !== '-';
     }
 
-    function goBackToSession1() {
-      session2.classList.add('hidden');
-      session1.classList.remove('hidden');
-      topbarBackBtn.classList.add('hidden');
-      breadcrumbCurrent.textContent = 'Daftar Lokasi';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    async function loadSources() {
-      try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=sources`);
-        if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script.');
-        const json = await res.json();
-
-        if (json.status !== 'ok') {
-          throw new Error(json.message || 'Gagal membaca daftar sumber data.');
-        }
-
-        sourceList = json.sources || [];
-        sumberSelect.innerHTML = '<option value="">Pilih sumber data...</option>';
-        sourceList.forEach(src => {
-          const opt = document.createElement('option');
-          opt.value = src.key;
-          opt.textContent = src.label;
-          sumberSelect.appendChild(opt);
-        });
-
-        loadingBox.classList.add('hidden');
-        directoryContainer.classList.remove('hidden');
-
-        if (sourceList.length > 0) {
-          sumberSelect.value = sourceList[0].key;
-          loadDataBySource(sourceList[0].key, false);
-        }
-      } catch (err) {
-        loadingBox.classList.add('hidden');
-        errorBox.textContent = 'Terjadi kesalahan: ' + err.message;
-        errorBox.classList.remove('hidden');
-      }
-    }
-
-    async function loadDataBySource(sourceKey, forceRefresh = false) {
-      const srcObj = sourceList.find(s => s.key === sourceKey);
-      activeSourceLabel = srcObj ? srcObj.label : sourceKey;
-
-      allData = [];
-      allLocations = [];
-      filterLocStatus = '';
-      filterPpju = '';
-      filterKel = '';
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      searchInput.disabled = true;
-      filterRows.classList.add('hidden');
-      dirMetaBar.classList.add('hidden');
-      locationList.innerHTML = '';
-      emptyLocationBox.classList.add('hidden');
-
-      if (!forceRefresh && dataCache[sourceKey]) {
-        allData = dataCache[sourceKey];
-        buildDirectory();
-        refreshBtn.disabled = false;
-        sourceStatus.textContent = '';
-        sourceStatus.className = 'source-status hidden';
-        return;
-      }
-
-      refreshBtn.disabled = true;
-      refreshBtn.classList.add('loading');
-      sumberSelect.disabled = true;
-      sourceStatus.textContent = 'Loading data, Mohon tunggu...';
-      sourceStatus.className = 'source-status';
-      sourceStatus.classList.remove('hidden');
-
-      try {
-        const cacheBuster = forceRefresh ? `&t=${Date.now()}` : '';
-        const res = await fetch(`${APPS_SCRIPT_URL}?sumber=${encodeURIComponent(sourceKey)}${cacheBuster}`);
-        if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script.');
-        const json = await res.json();
-
-        if (json.status !== 'ok') {
-          throw new Error(json.message || 'Gagal membaca data spreadsheet.');
-        }
-
-        const filtered = (json.data || []).filter(item => {
-          const ppju = (item.ppju || '').trim();
-          const alamat = (item.alamat || '').trim();
-          return ppju !== '' && ppju !== '-' && alamat !== '' && alamat !== '-';
-        });
-
-        dataCache[sourceKey] = filtered;
-        allData = filtered;
-
-        buildDirectory();
-        sourceStatus.textContent = '';
-        sourceStatus.className = 'source-status hidden';
-      } catch (err) {
-        sourceStatus.textContent = 'Error: ' + err.message;
-        sourceStatus.className = 'source-status error';
-        sourceStatus.classList.remove('hidden');
-      } finally {
-        sumberSelect.disabled = false;
-        refreshBtn.disabled = !sumberSelect.value;
-        refreshBtn.classList.remove('loading');
-      }
-    }
-
+    // =========================================================
+    // 5. BUILD & RENDER DIRECTORY (SESSION 1)
+    // =========================================================
     function buildDirectory() {
       const map = new Map();
 
@@ -1421,68 +1526,53 @@
         return a.alamat.localeCompare(b.alamat);
       });
 
+      // Exact mapping: Karso -> ppju-0 (indigo), Slamet -> ppju-1 (rose)
+      ppjuColorMap = { Karso: 0, Slamet: 1 };
       const uniquePpju = [...new Set(allLocations.map(l => l.ppju).filter(Boolean))].sort();
-      ppjuColorMap = {};
-      uniquePpju.forEach((p, idx) => { ppjuColorMap[p] = idx % 4; });
 
+      // Exact mapping: CP Timur -> kel-0 (teal), CP Barat -> kel-1 (purple), Rawasari -> kel-2 (amber)
+      kelColorMap = {
+        'Cempaka Putih Timur': 0,
+        'Cempaka Putih Barat': 1,
+        'Rawasari': 2
+      };
       const uniqueKel = [...new Set(allLocations.map(l => l.kelurahan).filter(Boolean))].sort();
-      kelColorMap = {};
-      uniqueKel.forEach((k, idx) => {
-        const lower = k.toLowerCase();
-        if (lower.includes('timur')) kelColorMap[k] = 0;
-        else if (lower.includes('barat')) kelColorMap[k] = 1;
-        else if (lower.includes('rawasari')) kelColorMap[k] = 2;
-        else kelColorMap[k] = idx % 4;
-      });
 
       renderFilterPills(uniquePpju, uniqueKel);
-      searchInput.disabled = false;
-      filterRows.classList.remove('hidden');
-      dirMetaBar.classList.remove('hidden');
       renderDirectory();
     }
 
     function renderFilterPills(uniquePpju, uniqueKel) {
       ppjuPills.innerHTML = '';
-      if (uniquePpju.length > 0) {
-        uniquePpju.forEach(p => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.dataset.ppju = p;
-          btn.className = `pill-btn ${getPpjuColorClass(p)}${filterPpju === p ? ' active' : ''}`;
-          btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(p)}`;
-          btn.addEventListener('click', () => {
-            filterPpju = filterPpju === p ? '' : p;
-            syncPpjuButtons();
-            renderDirectory();
-          });
-          ppjuPills.appendChild(btn);
+      uniquePpju.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.ppju = p;
+        btn.className = `pill-btn ${getPpjuColorClass(p)}${filterPpju === p ? ' active' : ''}`;
+        btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(p)}`;
+        btn.addEventListener('click', () => {
+          filterPpju = filterPpju === p ? '' : p;
+          syncPpjuButtons();
+          renderDirectory();
         });
-        ppjuFilterGroup.classList.remove('hidden');
-      } else {
-        ppjuFilterGroup.classList.add('hidden');
-      }
+        ppjuPills.appendChild(btn);
+      });
 
       kelPills.innerHTML = '';
-      if (uniqueKel.length > 0) {
-        uniqueKel.forEach(k => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.dataset.kel = k;
-          btn.className = `pill-btn ${getKelColorClass(k)}${filterKel === k ? ' active' : ''}`;
-          btn.title = k;
-          btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(shortenKelurahan(k))}`;
-          btn.addEventListener('click', () => {
-            filterKel = filterKel === k ? '' : k;
-            syncKelButtons();
-            renderDirectory();
-          });
-          kelPills.appendChild(btn);
+      uniqueKel.forEach(k => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.kel = k;
+        btn.className = `pill-btn ${getKelColorClass(k)}${filterKel === k ? ' active' : ''}`;
+        btn.title = k;
+        btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(shortenKelurahan(k))}`;
+        btn.addEventListener('click', () => {
+          filterKel = filterKel === k ? '' : k;
+          syncKelButtons();
+          renderDirectory();
         });
-        kelFilterGroup.classList.remove('hidden');
-      } else {
-        kelFilterGroup.classList.add('hidden');
-      }
+        kelPills.appendChild(btn);
+      });
 
       syncLocStatusButtons();
       syncPpjuButtons();
@@ -1582,8 +1672,16 @@
       });
     }
 
+    // =========================================================
+    // 6. SESSION 2: DETAIL VIEW (SORTED UTUH -> SISA -> HABIS)
+    // =========================================================
     function openLocationDetail(locItem) {
       searchInput.blur();
+      activeLocItem = locItem;
+      isEditingDetail = false;
+      adminPinPanel.classList.add('hidden');
+      adminFeedback.classList.add('hidden');
+      syncAdminControls();
 
       const filteredAll = allData.filter(
         item => item.ppju === locItem.ppju && item.alamat === locItem.alamat
@@ -1593,7 +1691,8 @@
       document.getElementById('detailAlamat').textContent = locItem.alamat;
       document.getElementById('detailSumber').textContent = activeSourceLabel || '-';
       document.getElementById('detailMulai').textContent = locItem.mulai || '-';
-      document.getElementById('detailSelesai').textContent = locItem.selesai || '-';
+      detailSelesaiEl.textContent = locItem.selesai || '-';
+      detailSelesaiInput.value = locItem.selesai && locItem.selesai !== '-' ? locItem.selesai : '';
       breadcrumbCurrent.textContent = 'Detail';
 
       const kelBadge = document.getElementById('detailKelBadge');
@@ -1622,9 +1721,11 @@
         badge.className = 'tag tag-running';
       }
 
+      // Urutkan: Utuh (0) -> Ada Sisa (1) -> Habis (2)
       currentValidRows = filteredAll
         .filter(isValidMaterial)
-        .map(row => ({ ...row, _state: getMaterialState(row) }));
+        .map(row => ({ ...row, _state: getMaterialState(row) }))
+        .sort((a, b) => stateOrder[a._state.key] - stateOrder[b._state.key]);
 
       updateStatusCounts(currentValidRows);
       filterMatStatus = '';
@@ -1637,13 +1738,52 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function showAdminFeedback(msg, isError = false) {
+      adminFeedback.textContent = msg;
+      adminFeedback.classList.toggle('error', isError);
+      adminFeedback.classList.remove('hidden');
+    }
+
+    function syncAdminControls() {
+      if (isEditingDetail) {
+        adminModeBadge.textContent = 'Mode Edit Admin (Aktif)';
+        adminToggleBtn.classList.add('active');
+        adminToggleBtn.textContent = '✏️ Mengedit';
+        adminSaveBtn.classList.remove('hidden');
+        adminCancelBtn.classList.remove('hidden');
+        detailSelesaiEl.classList.add('hidden');
+        detailSelesaiInput.classList.remove('hidden');
+      } else {
+        adminModeBadge.textContent = isAdminUnlocked ? 'Admin Terbuka' : 'Mode Baca';
+        adminToggleBtn.classList.toggle('active', isAdminUnlocked);
+        adminToggleBtn.textContent = isAdminUnlocked ? '🔓 Edit Data' : '🔒 Mode Edit Admin';
+        adminSaveBtn.classList.add('hidden');
+        adminCancelBtn.classList.add('hidden');
+        detailSelesaiEl.classList.remove('hidden');
+        detailSelesaiInput.classList.add('hidden');
+      }
+    }
+
+    function recalculateEditedRow(row, rawTakeVal) {
+      const rabNum = parseNumber(row.rab);
+      const takeNum = Math.max(0, parseNumber(rawTakeVal));
+      const sisaNum = Math.max(0, rabNum - takeNum);
+      const updated = {
+        ...row,
+        take: String(takeNum),
+        sisa: String(sisaNum).replace('.', ',')
+      };
+      updated._state = getMaterialState(updated);
+      return updated;
+    }
+
     function updateStatusCounts(rows) {
       const counts = { habis: 0, sisa: 0, utuh: 0 };
       rows.forEach(r => { counts[r._state.key] += 1; });
 
-      document.getElementById('countHabis').textContent = counts.habis;
-      document.getElementById('countSisa').textContent = counts.sisa;
       document.getElementById('countUtuh').textContent = counts.utuh;
+      document.getElementById('countSisa').textContent = counts.sisa;
+      document.getElementById('countHabis').textContent = counts.habis;
     }
 
     function syncMatFilterButtons() {
@@ -1670,16 +1810,11 @@
       cardsContainer.innerHTML = '';
       tbody.innerHTML = '';
 
-      if (currentValidRows.length === 0) {
-        emptyBox.textContent = 'Belum ada data material pada lokasi ini.';
-        emptyBox.classList.remove('hidden');
-        desktopTableWrap.style.display = 'none';
-        return;
-      }
-
       if (filteredRows.length === 0) {
-        const labelMap = { habis: 'Habis', sisa: 'Ada Sisa', utuh: 'Utuh' };
-        emptyBox.textContent = `Tidak ada material dengan status: ${labelMap[filterMatStatus] || filterMatStatus}.`;
+        const labelMap = { utuh: 'Utuh', sisa: 'Ada Sisa', habis: 'Habis' };
+        emptyBox.textContent = filterMatStatus
+          ? `Tidak ada material dengan status: ${labelMap[filterMatStatus] || filterMatStatus}.`
+          : 'Belum ada data material pada lokasi ini.';
         emptyBox.classList.remove('hidden');
         desktopTableWrap.style.display = 'none';
         return;
@@ -1690,7 +1825,8 @@
 
       filteredRows.forEach((row, idx) => {
         const state = row._state;
-        const noDisplay = row.no || String(idx + 1);
+        // Re-index NO secara berurutan (1, 2, 3...) setelah pengurutan
+        const noDisplay = String(idx + 1);
         const rabDisplay = row.rab || '-';
         const takeDisplay = row.take || '0';
         const sisaDisplay = row.sisa || '-';
@@ -1717,7 +1853,10 @@
             </div>
             <div class="metric-cell">
               <span class="metric-label">Diambil</span>
-              <span class="metric-value metric-take">${escapeHtml(takeDisplay)}</span>
+              ${isEditingDetail
+                ? `<input type="text" class="edit-inline-input" data-edit-idx="${idx}" value="${escapeHtml(takeDisplay)}" aria-label="Edit Diambil ${escapeHtml(row.material)}" />`
+                : `<span class="metric-value metric-take">${escapeHtml(takeDisplay)}</span>`
+              }
             </div>
             <div class="metric-cell">
               <span class="metric-label">Sisa</span>
@@ -1733,7 +1872,10 @@
           <td class="center">${escapeHtml(noDisplay)}</td>
           <td class="mat-name-cell">${escapeHtml(row.material)}</td>
           <td class="num">${escapeHtml(rabDisplay)}</td>
-          <td class="num">${escapeHtml(takeDisplay)}</td>
+          <td class="num">${isEditingDetail
+            ? `<input type="text" class="edit-inline-input" data-edit-idx="${idx}" value="${escapeHtml(takeDisplay)}" aria-label="Edit Diambil ${escapeHtml(row.material)}" />`
+            : escapeHtml(takeDisplay)
+          }</td>
           <td class="num" style="font-weight:700">${escapeHtml(sisaDisplay)}</td>
           <td class="center"><span class="unit-tag">${escapeHtml(unitDisplay || '-')}</span></td>
           <td class="center">
@@ -1744,29 +1886,155 @@
         `;
         tbody.appendChild(tr);
       });
+
+      if (isEditingDetail) {
+        document.querySelectorAll('.edit-inline-input').forEach(input => {
+          input.addEventListener('input', (e) => {
+            const idx = Number(e.target.dataset.editIdx);
+            const val = e.target.value;
+            const targetRow = currentValidRows[idx];
+            if (!targetRow) return;
+
+            const previewRow = recalculateEditedRow(targetRow, val);
+            targetRow.take = val;
+            targetRow.sisa = previewRow.sisa;
+            targetRow._state = previewRow._state;
+
+            // Keep sibling inputs for same material index in sync (mobile card vs desktop table)
+            document.querySelectorAll(`.edit-inline-input[data-edit-idx="${idx}"]`).forEach(el => {
+              if (el !== e.target) el.value = val;
+            });
+
+            updateStatusCounts(currentValidRows);
+            const cardEl = cardsContainer.children[idx];
+            if (cardEl) {
+              cardEl.className = `mat-card state-${targetRow._state.key}`;
+              cardEl.querySelector('.metric-sisa').textContent = targetRow.sisa;
+              const tagEl = cardEl.querySelector('.tag');
+              tagEl.className = `tag ${targetRow._state.badgeClass}`;
+              tagEl.innerHTML = `<span class="tag-dot"></span>${targetRow._state.label}`;
+            }
+            const trEl = tbody.children[idx];
+            if (trEl) {
+              trEl.className = `state-${targetRow._state.key}`;
+              trEl.children[4].textContent = targetRow.sisa;
+              const tagEl = trEl.children[6].querySelector('.tag');
+              tagEl.className = `tag ${targetRow._state.badgeClass}`;
+              tagEl.innerHTML = `<span class="tag-dot"></span>${targetRow._state.label}`;
+            }
+          });
+        });
+      }
     }
 
-    // Event listeners
-    sumberSelect.addEventListener('change', () => {
-      const sourceKey = sumberSelect.value;
-      if (!sourceKey) {
-        allData = [];
-        allLocations = [];
-        refreshBtn.disabled = true;
-        searchInput.disabled = true;
-        filterRows.classList.add('hidden');
-        dirMetaBar.classList.add('hidden');
-        locationList.innerHTML = '';
-        emptyLocationBox.classList.add('hidden');
+    function goBackToSession1() {
+      isEditingDetail = false;
+      adminPinPanel.classList.add('hidden');
+      syncAdminControls();
+      session2.classList.add('hidden');
+      session1.classList.remove('hidden');
+      topbarBackBtn.classList.add('hidden');
+      breadcrumbCurrent.textContent = 'Daftar Lokasi';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // 7. EVENT LISTENERS
+    // =========================================================
+    adminToggleBtn.addEventListener('click', () => {
+      if (isEditingDetail) return;
+      if (!isAdminUnlocked) {
+        adminPinPanel.classList.remove('hidden');
+        adminPinInput.value = '';
+        adminPinInput.focus();
         return;
       }
-      loadDataBySource(sourceKey, false);
+      isEditingDetail = true;
+      detailSelesaiInput.value = activeLocItem && activeLocItem.selesai && activeLocItem.selesai !== '-'
+        ? activeLocItem.selesai
+        : '';
+      adminFeedback.classList.add('hidden');
+      syncAdminControls();
+      renderMaterialList();
+    });
+
+    adminUnlockBtn.addEventListener('click', () => {
+      if (adminPinInput.value.trim() === ADMIN_DEMO_PIN) {
+        isAdminUnlocked = true;
+        isEditingDetail = true;
+        adminPinPanel.classList.add('hidden');
+        detailSelesaiInput.value = activeLocItem && activeLocItem.selesai && activeLocItem.selesai !== '-'
+          ? activeLocItem.selesai
+          : '';
+        showAdminFeedback('PIN valid. Anda dapat mengubah Diambil dan tanggal Selesai.');
+        syncAdminControls();
+        renderMaterialList();
+      } else {
+        showAdminFeedback('PIN demo salah. Gunakan 1234 untuk preview.', true);
+      }
+    });
+
+    adminPinCancelBtn.addEventListener('click', () => {
+      adminPinPanel.classList.add('hidden');
+      adminPinInput.value = '';
+    });
+
+    adminSaveBtn.addEventListener('click', () => {
+      if (!activeLocItem) return;
+      const selesaiVal = detailSelesaiInput.value.trim() || '-';
+
+      // Commit edited rows back into in-memory allData
+      currentValidRows.forEach(edited => {
+        const recalculated = recalculateEditedRow(edited, edited.take);
+        const match = allData.find(
+          d => d.ppju === activeLocItem.ppju && d.alamat === activeLocItem.alamat && d.material === edited.material
+        );
+        if (match) {
+          match.take = recalculated.take;
+          match.sisa = recalculated.sisa;
+          match.selesai = selesaiVal;
+        }
+      });
+
+      const isClosedNow = selesaiVal !== '-';
+      activeLocItem.selesai = selesaiVal;
+      activeLocItem.isClosed = isClosedNow;
+
+      detailSelesaiEl.textContent = selesaiVal;
+      const badge = document.getElementById('detailStatus');
+      const badgeText = document.getElementById('detailStatusText');
+      badgeText.textContent = isClosedNow ? 'Selesai' : 'Berjalan';
+      badge.className = `tag ${isClosedNow ? 'tag-closed' : 'tag-running'}`;
+
+      isEditingDetail = false;
+      syncAdminControls();
+      buildDirectory();
+      openLocationDetail(activeLocItem);
+      showAdminFeedback('Perubahan disimpan di memori preview. Untuk menyimpan ke Google Sheet, hubungkan ke Apps Script doPost.');
+    });
+
+    adminCancelBtn.addEventListener('click', () => {
+      isEditingDetail = false;
+      adminFeedback.classList.add('hidden');
+      syncAdminControls();
+      if (activeLocItem) {
+        openLocationDetail(activeLocItem);
+      }
     });
 
     refreshBtn.addEventListener('click', () => {
-      const sourceKey = sumberSelect.value;
-      if (!sourceKey) return;
-      loadDataBySource(sourceKey, true);
+      refreshBtn.classList.add('loading');
+      refreshBtn.disabled = true;
+      sourceStatus.textContent = 'Menarik ulang data terbaru...';
+
+      setTimeout(() => {
+        refreshBtn.classList.remove('loading');
+        refreshBtn.disabled = false;
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        sourceStatus.textContent = `Preview data diperbarui pada pukul ${timeStr} WIB`;
+        renderDirectory();
+      }, 600);
     });
 
     searchInput.addEventListener('input', () => {
@@ -1845,15 +2113,8 @@
     backBtn.addEventListener('click', goBackToSession1);
     topbarBackBtn.addEventListener('click', goBackToSession1);
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    loadSources();
+    // Initialize immediately
+    buildDirectory();
   </script>
 </body>
 </html>
