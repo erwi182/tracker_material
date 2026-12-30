@@ -416,8 +416,36 @@
       color: var(--text-light);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-right: 2px;
-      min-width: 56px;
+      min-width: 72px;
+    }
+
+    /* Tombol reset ikon kecil di sebelah kiri pill */
+    .pill-reset-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.12s, color 0.12s, border-color 0.12s, opacity 0.12s;
+    }
+
+    .pill-reset-icon:hover:not(:disabled) {
+      background: var(--bg-hover);
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .pill-reset-icon:disabled {
+      opacity: 0.3;
+      cursor: default;
     }
 
     .pill-btn {
@@ -701,6 +729,7 @@
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
       margin-bottom: 10px;
     }
@@ -960,6 +989,7 @@
           <div id="filterRows" class="filter-rows hidden">
             <div class="pill-group" role="group" aria-label="Filter Status Lokasi">
               <span class="pill-group-label">Status</span>
+              <button type="button" id="resetStatusBtn" class="pill-reset-icon" title="Reset filter Status" aria-label="Reset filter Status" disabled>↺</button>
               <button type="button" class="pill-btn status-running" data-loc-status="running">
                 <span class="pill-dot"></span>Berjalan
               </button>
@@ -970,11 +1000,13 @@
 
             <div id="ppjuFilterGroup" class="pill-group hidden" role="group" aria-label="Filter PPJU">
               <span class="pill-group-label">PPJU</span>
+              <button type="button" id="resetPpjuBtn" class="pill-reset-icon" title="Reset filter PPJU" aria-label="Reset filter PPJU" disabled>↺</button>
               <div id="ppjuPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
             </div>
 
             <div id="kelFilterGroup" class="pill-group hidden" role="group" aria-label="Filter Kelurahan">
-              <span class="pill-group-label">Wilayah</span>
+              <span class="pill-group-label">Kelurahan</span>
+              <button type="button" id="resetKelBtn" class="pill-reset-icon" title="Reset filter Kelurahan" aria-label="Reset filter Kelurahan" disabled>↺</button>
               <div id="kelPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
             </div>
           </div>
@@ -982,7 +1014,7 @@
 
         <div id="dirMetaBar" class="dir-meta-bar hidden">
           <div id="dirStats" class="dir-stats"></div>
-          <button type="button" id="resetFilterBtn" class="reset-link hidden">Reset filter</button>
+          <button type="button" id="resetFilterBtn" class="reset-link hidden">Reset semua</button>
         </div>
 
         <div id="locationList" class="location-list"></div>
@@ -1018,6 +1050,7 @@
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter status material">
+        <button type="button" id="resetMatBtn" class="pill-reset-icon" title="Reset filter status material" aria-label="Reset filter status material" disabled>↺</button>
         <button type="button" class="pill-btn filter-habis" data-mat-filter="habis">
           <span class="pill-dot"></span>Habis (<span id="countHabis">0</span>)
         </button>
@@ -1067,15 +1100,15 @@
     let allData = [];
     let allLocations = [];
 
-    // Filter states (kosong = tampilkan semua)
-    let filterLocStatus = new Set();
-    let filterPpju = new Set();
-    let filterKel = new Set();
+    // Filter single-select per kategori (string kosong = tampilkan semua)
+    let filterLocStatus = '';
+    let filterPpju = '';
+    let filterKel = '';
     let ppjuColorMap = {};
     let kelColorMap = {};
 
     let currentValidRows = [];
-    let filterMatStatus = new Set();
+    let filterMatStatus = '';
 
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const session1 = document.getElementById('session1');
@@ -1099,6 +1132,10 @@
     const dirMetaBar = document.getElementById('dirMetaBar');
     const dirStats = document.getElementById('dirStats');
     const resetFilterBtn = document.getElementById('resetFilterBtn');
+    const resetStatusBtn = document.getElementById('resetStatusBtn');
+    const resetPpjuBtn = document.getElementById('resetPpjuBtn');
+    const resetKelBtn = document.getElementById('resetKelBtn');
+    const resetMatBtn = document.getElementById('resetMatBtn');
     const locationList = document.getElementById('locationList');
     const emptyLocationBox = document.getElementById('emptyLocationBox');
     const backBtn = document.getElementById('backBtn');
@@ -1261,7 +1298,6 @@
         loadingBox.classList.add('hidden');
         directoryContainer.classList.remove('hidden');
 
-        // Otomatis muat sumber data pertama agar lokasi langsung tampil
         if (sourceList.length > 0) {
           sumberSelect.value = sourceList[0].key;
           loadDataBySource(sourceList[0].key, false);
@@ -1279,9 +1315,9 @@
 
       allData = [];
       allLocations = [];
-      filterLocStatus.clear();
-      filterPpju.clear();
-      filterKel.clear();
+      filterLocStatus = '';
+      filterPpju = '';
+      filterKel = '';
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
       searchInput.disabled = true;
@@ -1379,14 +1415,12 @@
         }
       });
 
-      // Prioritas: Berjalan di atas, lalu urut tanggal terbaru
       allLocations = Array.from(map.values()).sort((a, b) => {
         if (a.isClosed !== b.isClosed) return a.isClosed ? 1 : -1;
         if (b.timestamp !== a.timestamp) return b.timestamp - a.timestamp;
         return a.alamat.localeCompare(b.alamat);
       });
 
-      // Map warna unik untuk PPJU & Kelurahan
       const uniquePpju = [...new Set(allLocations.map(l => l.ppju).filter(Boolean))].sort();
       ppjuColorMap = {};
       uniquePpju.forEach((p, idx) => { ppjuColorMap[p] = idx % 4; });
@@ -1414,12 +1448,12 @@
         uniquePpju.forEach(p => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `pill-btn ${getPpjuColorClass(p)}${filterPpju.has(p) ? ' active' : ''}`;
+          btn.dataset.ppju = p;
+          btn.className = `pill-btn ${getPpjuColorClass(p)}${filterPpju === p ? ' active' : ''}`;
           btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(p)}`;
           btn.addEventListener('click', () => {
-            if (filterPpju.has(p)) filterPpju.delete(p);
-            else filterPpju.add(p);
-            btn.classList.toggle('active', filterPpju.has(p));
+            filterPpju = filterPpju === p ? '' : p;
+            syncPpjuButtons();
             renderDirectory();
           });
           ppjuPills.appendChild(btn);
@@ -1434,13 +1468,13 @@
         uniqueKel.forEach(k => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `pill-btn ${getKelColorClass(k)}${filterKel.has(k) ? ' active' : ''}`;
+          btn.dataset.kel = k;
+          btn.className = `pill-btn ${getKelColorClass(k)}${filterKel === k ? ' active' : ''}`;
           btn.title = k;
           btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(shortenKelurahan(k))}`;
           btn.addEventListener('click', () => {
-            if (filterKel.has(k)) filterKel.delete(k);
-            else filterKel.add(k);
-            btn.classList.toggle('active', filterKel.has(k));
+            filterKel = filterKel === k ? '' : k;
+            syncKelButtons();
             renderDirectory();
           });
           kelPills.appendChild(btn);
@@ -1451,19 +1485,34 @@
       }
 
       syncLocStatusButtons();
+      syncPpjuButtons();
+      syncKelButtons();
     }
 
     function syncLocStatusButtons() {
       locStatusButtons.forEach(btn => {
-        const key = btn.dataset.locStatus;
-        btn.classList.toggle('active', filterLocStatus.has(key));
+        btn.classList.toggle('active', filterLocStatus === btn.dataset.locStatus);
       });
+      resetStatusBtn.disabled = !filterLocStatus;
+    }
+
+    function syncPpjuButtons() {
+      ppjuPills.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.classList.toggle('active', filterPpju === btn.dataset.ppju);
+      });
+      resetPpjuBtn.disabled = !filterPpju;
+    }
+
+    function syncKelButtons() {
+      kelPills.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.classList.toggle('active', filterKel === btn.dataset.kel);
+      });
+      resetKelBtn.disabled = !filterKel;
     }
 
     function renderDirectory() {
       const q = searchInput.value.trim().toLowerCase();
-      const hasAnyFilter =
-        q !== '' || filterLocStatus.size > 0 || filterPpju.size > 0 || filterKel.size > 0;
+      const hasAnyFilter = q !== '' || filterLocStatus !== '' || filterPpju !== '' || filterKel !== '';
 
       resetFilterBtn.classList.toggle('hidden', !hasAnyFilter);
 
@@ -1471,12 +1520,12 @@
         if (q && !item.alamat.toLowerCase().includes(q) && !item.ppju.toLowerCase().includes(q)) {
           return false;
         }
-        if (filterLocStatus.size > 0) {
+        if (filterLocStatus) {
           const stKey = item.isClosed ? 'closed' : 'running';
-          if (!filterLocStatus.has(stKey)) return false;
+          if (filterLocStatus !== stKey) return false;
         }
-        if (filterPpju.size > 0 && !filterPpju.has(item.ppju)) return false;
-        if (filterKel.size > 0 && !filterKel.has(item.kelurahan)) return false;
+        if (filterPpju && item.ppju !== filterPpju) return false;
+        if (filterKel && item.kelurahan !== filterKel) return false;
         return true;
       });
 
@@ -1578,7 +1627,7 @@
         .map(row => ({ ...row, _state: getMaterialState(row) }));
 
       updateStatusCounts(currentValidRows);
-      filterMatStatus.clear();
+      filterMatStatus = '';
       syncMatFilterButtons();
       renderMaterialList();
 
@@ -1599,9 +1648,9 @@
 
     function syncMatFilterButtons() {
       matFilterButtons.forEach(btn => {
-        const key = btn.dataset.matFilter;
-        btn.classList.toggle('active', filterMatStatus.has(key));
+        btn.classList.toggle('active', filterMatStatus === btn.dataset.matFilter);
       });
+      resetMatBtn.disabled = !filterMatStatus;
     }
 
     function renderMaterialList() {
@@ -1610,12 +1659,11 @@
       const emptyBox = document.getElementById('emptyMaterialBox');
       const desktopTableWrap = document.getElementById('desktopTableWrap');
 
-      const isAll = filterMatStatus.size === 0;
-      const filteredRows = isAll
+      const filteredRows = !filterMatStatus
         ? currentValidRows
-        : currentValidRows.filter(row => filterMatStatus.has(row._state.key));
+        : currentValidRows.filter(row => row._state.key === filterMatStatus);
 
-      document.getElementById('rowCount').textContent = isAll
+      document.getElementById('rowCount').textContent = !filterMatStatus
         ? `${currentValidRows.length} item`
         : `${filteredRows.length} / ${currentValidRows.length} item`;
 
@@ -1631,8 +1679,7 @@
 
       if (filteredRows.length === 0) {
         const labelMap = { habis: 'Habis', sisa: 'Ada Sisa', utuh: 'Utuh' };
-        const selectedLabels = Array.from(filterMatStatus).map(k => labelMap[k] || k).join(', ');
-        emptyBox.textContent = `Tidak ada material dengan status: ${selectedLabels}.`;
+        emptyBox.textContent = `Tidak ada material dengan status: ${labelMap[filterMatStatus] || filterMatStatus}.`;
         emptyBox.classList.remove('hidden');
         desktopTableWrap.style.display = 'none';
         return;
@@ -1744,33 +1791,55 @@
     locStatusButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.locStatus;
-        if (filterLocStatus.has(key)) filterLocStatus.delete(key);
-        else filterLocStatus.add(key);
+        filterLocStatus = filterLocStatus === key ? '' : key;
         syncLocStatusButtons();
         renderDirectory();
       });
     });
 
+    resetStatusBtn.addEventListener('click', () => {
+      filterLocStatus = '';
+      syncLocStatusButtons();
+      renderDirectory();
+    });
+
+    resetPpjuBtn.addEventListener('click', () => {
+      filterPpju = '';
+      syncPpjuButtons();
+      renderDirectory();
+    });
+
+    resetKelBtn.addEventListener('click', () => {
+      filterKel = '';
+      syncKelButtons();
+      renderDirectory();
+    });
+
     resetFilterBtn.addEventListener('click', () => {
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
-      filterLocStatus.clear();
-      filterPpju.clear();
-      filterKel.clear();
+      filterLocStatus = '';
+      filterPpju = '';
+      filterKel = '';
       syncLocStatusButtons();
-      ppjuPills.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-      kelPills.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      syncPpjuButtons();
+      syncKelButtons();
       renderDirectory();
     });
 
     matFilterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const key = btn.dataset.matFilter;
-        if (filterMatStatus.has(key)) filterMatStatus.delete(key);
-        else filterMatStatus.add(key);
+        filterMatStatus = filterMatStatus === key ? '' : key;
         syncMatFilterButtons();
         renderMaterialList();
       });
+    });
+
+    resetMatBtn.addEventListener('click', () => {
+      filterMatStatus = '';
+      syncMatFilterButtons();
+      renderMaterialList();
     });
 
     backBtn.addEventListener('click', goBackToSession1);
