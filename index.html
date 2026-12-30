@@ -44,28 +44,20 @@
 
       --closed-bg: #e3f3e8;
       --closed-text: #175c32;
+      --closed-border: #b7dfc4;
       --closed-dot: #1e8e3e;
 
-      /* Warna helper filter Kelurahan (Light Mode) */
-      --kel-0-bg: #e6f4f1;
-      --kel-0-text: #0f5f53;
-      --kel-0-border: #b3e0d8;
-      --kel-0-active: #0f766e;
+      /* Warna Kelurahan (Light Mode) */
+      --kel-0-bg: #e6f4f1; --kel-0-text: #0f5f53; --kel-0-border: #b3e0d8; --kel-0-active: #0f766e;
+      --kel-1-bg: #f3e8ff; --kel-1-text: #6b21a8; --kel-1-border: #d8b4fe; --kel-1-active: #7e22ce;
+      --kel-2-bg: #fef3c7; --kel-2-text: #92400e; --kel-2-border: #fcd34d; --kel-2-active: #b45309;
+      --kel-3-bg: #e0f2fe; --kel-3-text: #075985; --kel-3-border: #7dd3fc; --kel-3-active: #0369a1;
 
-      --kel-1-bg: #f3e8ff;
-      --kel-1-text: #6b21a8;
-      --kel-1-border: #d8b4fe;
-      --kel-1-active: #7e22ce;
-
-      --kel-2-bg: #fef3c7;
-      --kel-2-text: #92400e;
-      --kel-2-border: #fcd34d;
-      --kel-2-active: #b45309;
-
-      --kel-3-bg: #e0f2fe;
-      --kel-3-text: #075985;
-      --kel-3-border: #7dd3fc;
-      --kel-3-active: #0369a1;
+      /* Warna PPJU (Light Mode) */
+      --ppju-0-bg: #e0e7ff; --ppju-0-text: #3730a3; --ppju-0-border: #c7d2fe; --ppju-0-active: #4338ca;
+      --ppju-1-bg: #ffe4e6; --ppju-1-text: #9f1239; --ppju-1-border: #fecdd3; --ppju-1-active: #be123c;
+      --ppju-2-bg: #dcfce7; --ppju-2-text: #166534; --ppju-2-border: #bbf7d0; --ppju-2-active: #15803d;
+      --ppju-3-bg: #ffedd5; --ppju-3-text: #9a3412; --ppju-3-border: #fed7aa; --ppju-3-active: #c2410c;
     }
 
     [data-theme="dark"] {
@@ -104,35 +96,23 @@
 
       --closed-bg: #1a2e22;
       --closed-text: #7ee29a;
+      --closed-border: #274f35;
       --closed-dot: #3fb950;
 
-      /* Warna helper filter Kelurahan (Dark Mode) */
-      --kel-0-bg: #162e2c;
-      --kel-0-text: #5eead4;
-      --kel-0-border: #1f4f4b;
-      --kel-0-active: #0d9488;
+      /* Warna Kelurahan (Dark Mode) */
+      --kel-0-bg: #162e2c; --kel-0-text: #5eead4; --kel-0-border: #1f4f4b; --kel-0-active: #0d9488;
+      --kel-1-bg: #2b1d3d; --kel-1-text: #d8b4fe; --kel-1-border: #4c2d73; --kel-1-active: #9333ea;
+      --kel-2-bg: #332711; --kel-2-text: #fcd34d; --kel-2-border: #5c4519; --kel-2-active: #d97706;
+      --kel-3-bg: #162a3a; --kel-3-text: #7dd3fc; --kel-3-border: #1e4b6d; --kel-3-active: #0284c7;
 
-      --kel-1-bg: #2b1d3d;
-      --kel-1-text: #d8b4fe;
-      --kel-1-border: #4c2d73;
-      --kel-1-active: #9333ea;
-
-      --kel-2-bg: #332711;
-      --kel-2-text: #fcd34d;
-      --kel-2-border: #5c4519;
-      --kel-2-active: #d97706;
-
-      --kel-3-bg: #162a3a;
-      --kel-3-text: #7dd3fc;
-      --kel-3-border: #1e4b6d;
-      --kel-3-active: #0284c7;
+      /* Warna PPJU (Dark Mode) */
+      --ppju-0-bg: #1e2347; --ppju-0-text: #a5b4fc; --ppju-0-border: #373f85; --ppju-0-active: #4f46e5;
+      --ppju-1-bg: #3d1822; --ppju-1-text: #fda4af; --ppju-1-border: #6e2638; --ppju-1-active: #e11d48;
+      --ppju-2-bg: #143322; --ppju-2-text: #86efac; --ppju-2-border: #22593a; --ppju-2-active: #16a34a;
+      --ppju-3-bg: #3b2112; --ppju-3-text: #fdba74; --ppju-3-border: #6b381d; --ppju-3-active: #ea580c;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -215,9 +195,7 @@
       transition: background-color 0.15s;
     }
 
-    .topbar-back:hover {
-      background-color: var(--bg-hover);
-    }
+    .topbar-back:hover { background-color: var(--bg-hover); }
 
     .breadcrumb {
       display: flex;
@@ -243,9 +221,7 @@
     }
 
     @media (min-width: 480px) {
-      .topbar-status {
-        display: inline;
-      }
+      .topbar-status { display: inline; }
     }
 
     .page {
@@ -256,7 +232,7 @@
     }
 
     .page-icon {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       line-height: 1;
       margin-bottom: 6px;
       user-select: none;
@@ -268,13 +244,11 @@
       letter-spacing: -0.025em;
       color: var(--text);
       line-height: 1.22;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       word-break: break-word;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     .callout {
       background: var(--bg-sidebar);
@@ -295,96 +269,17 @@
       color: var(--habis-badge-text);
     }
 
-    .form-section {
+    /* Baris Sumber Data + Refresh */
+    .controls-panel {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px 14px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group:last-of-type {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      letter-spacing: 0.01em;
-    }
-
-    /* Baris label Lokasi + pill filter Kelurahan di sampingnya */
-    .label-row {
+      padding: 12px;
+      margin-bottom: 12px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px 8px;
-      margin-bottom: 6px;
+      flex-direction: column;
+      gap: 10px;
     }
-
-    .label-row label {
-      margin-bottom: 0;
-    }
-
-    .kelurahan-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .kel-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: inherit;
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.12s, color 0.12s, border-color 0.12s, transform 0.08s;
-      user-select: none;
-      line-height: 1.4;
-    }
-
-    .kel-pill:active {
-      transform: scale(0.96);
-    }
-
-    .kel-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .kel-color-0 { background: var(--kel-0-bg); color: var(--kel-0-text); border-color: var(--kel-0-border); }
-    .kel-color-0 .kel-dot { background: var(--kel-0-active); }
-    .kel-color-0.active { background: var(--kel-0-active); color: #ffffff; border-color: var(--kel-0-active); }
-    .kel-color-0.active .kel-dot { background: #ffffff; }
-
-    .kel-color-1 { background: var(--kel-1-bg); color: var(--kel-1-text); border-color: var(--kel-1-border); }
-    .kel-color-1 .kel-dot { background: var(--kel-1-active); }
-    .kel-color-1.active { background: var(--kel-1-active); color: #ffffff; border-color: var(--kel-1-active); }
-    .kel-color-1.active .kel-dot { background: #ffffff; }
-
-    .kel-color-2 { background: var(--kel-2-bg); color: var(--kel-2-text); border-color: var(--kel-2-border); }
-    .kel-color-2 .kel-dot { background: var(--kel-2-active); }
-    .kel-color-2.active { background: var(--kel-2-active); color: #ffffff; border-color: var(--kel-2-active); }
-    .kel-color-2.active .kel-dot { background: #ffffff; }
-
-    .kel-color-3 { background: var(--kel-3-bg); color: var(--kel-3-text); border-color: var(--kel-3-border); }
-    .kel-color-3 .kel-dot { background: var(--kel-3-active); }
-    .kel-color-3.active { background: var(--kel-3-active); color: #ffffff; border-color: var(--kel-3-active); }
-    .kel-color-3.active .kel-dot { background: #ffffff; }
 
     .source-row {
       display: flex;
@@ -392,9 +287,39 @@
       gap: 8px;
     }
 
-    .source-row select {
-      flex: 1;
-      min-width: 0;
+    .source-row select { flex: 1; min-width: 0; }
+
+    select,
+    .search-input {
+      width: 100%;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    select:hover:not(:disabled),
+    .search-input:hover:not(:disabled) {
+      background-color: var(--bg-sidebar);
+    }
+
+    select:focus,
+    .search-input:focus {
+      border-color: var(--sisa-accent);
+      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+      background-color: var(--bg);
+    }
+
+    select:disabled,
+    .search-input:disabled {
+      background-color: var(--bg-sidebar);
+      color: var(--text-light);
+      cursor: not-allowed;
     }
 
     .btn-refresh {
@@ -402,7 +327,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      min-width: 42px;
+      min-width: 40px;
       padding: 0 10px;
       font-family: inherit;
       font-size: 0.82rem;
@@ -417,104 +342,41 @@
       transition: background-color 0.15s, opacity 0.15s;
     }
 
-    .refresh-text {
-      display: none;
-    }
-
-    .btn-refresh:hover:not(:disabled) {
-      background-color: var(--bg-hover);
-    }
-
-    .btn-refresh:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .refresh-icon {
-      display: inline-block;
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .btn-refresh.loading .refresh-icon {
-      animation: spin 0.9s linear infinite;
-    }
+    .refresh-text { display: none; }
+    .btn-refresh:hover:not(:disabled) { background-color: var(--bg-hover); }
+    .btn-refresh:disabled { opacity: 0.4; cursor: not-allowed; }
+    .refresh-icon { display: inline-block; font-size: 1rem; line-height: 1; }
+    .btn-refresh.loading .refresh-icon { animation: spin 0.9s linear infinite; }
 
     @keyframes spin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    select,
-    .combo-input {
-      width: 100%;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      color: var(--text);
-      background-color: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      outline: none;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-
-    select:hover:not(:disabled),
-    .combo-input:hover:not(:disabled) {
-      background-color: var(--bg-sidebar);
-    }
-
-    select:focus,
-    .combo-input:focus {
-      border-color: var(--sisa-accent);
-      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
-      background-color: var(--bg);
-    }
-
-    select:disabled,
-    .combo-input:disabled {
-      background-color: var(--bg-sidebar);
-      color: var(--text-light);
-      cursor: not-allowed;
-    }
-
     .source-status {
-      margin-top: 6px;
       font-size: 0.76rem;
       color: var(--text-muted);
+      margin-top: -4px;
     }
 
-    .source-status.error {
-      color: var(--habis-badge-text);
-      font-weight: 500;
-    }
+    .source-status.error { color: var(--habis-badge-text); font-weight: 500; }
 
-    .ppju-summary {
-      margin-top: 8px;
-      padding: 8px 10px;
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 6px;
-      font-variant-numeric: tabular-nums;
-    }
+    .search-wrap { position: relative; }
+    .search-input { padding-left: 32px; padding-right: 32px; }
 
-    .ppju-sum-total { color: var(--text); font-weight: 700; }
-    .ppju-sum-running { color: var(--sisa-badge-text); font-weight: 700; }
-    .ppju-sum-closed { color: var(--closed-text); font-weight: 700; }
-    .ppju-sum-sep { color: var(--text-light); }
-
-    .combo-wrap { position: relative; }
-    .combo-input { padding-right: 36px; }
-
-    .combo-clear {
+    .search-icon {
       position: absolute;
-      right: 8px;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.85rem;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
       top: 50%;
       transform: translateY(-50%);
       width: 24px;
@@ -531,128 +393,245 @@
       justify-content: center;
     }
 
-    .combo-clear:hover {
-      background: var(--bg-hover);
-      color: var(--text);
-    }
+    .search-clear:hover { background: var(--bg-hover); color: var(--text); }
 
-    .combo-dropdown {
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: var(--card-bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(15, 15, 15, 0.16);
-      max-height: 260px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .combo-option {
-      padding: 9px 11px;
-      cursor: pointer;
-      border-bottom: 1px solid var(--border);
+    /* Helper filter pills */
+    .filter-rows {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 2px;
     }
 
-    .combo-option:last-child { border-bottom: none; }
-    .combo-option:hover { background-color: var(--bg-hover); }
-
-    .combo-opt-main { min-width: 0; flex: 1; }
-
-    .combo-opt-name {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--text);
-      font-weight: 500;
-      line-height: 1.3;
-      word-break: break-word;
-    }
-
-    .combo-opt-meta {
+    .pill-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 5px;
-      margin-top: 3px;
     }
 
-    .combo-opt-date {
-      font-size: 0.72rem;
+    .pill-group-label {
+      font-size: 0.68rem;
+      font-weight: 600;
       color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 2px;
+      min-width: 56px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.12s, color 0.12s, border-color 0.12s, transform 0.08s;
+      user-select: none;
+      line-height: 1.35;
       font-variant-numeric: tabular-nums;
     }
 
-    .kel-mini-badge {
-      display: inline-block;
-      font-size: 0.63rem;
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Status lokasi pills */
+    .status-running { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); border-color: var(--sisa-border); }
+    .status-running .pill-dot { background: var(--sisa-accent); }
+    .status-running.active { background: var(--sisa-accent); color: #ffffff; border-color: var(--sisa-accent); }
+    .status-running.active .pill-dot { background: #ffffff; }
+
+    .status-closed { background: var(--closed-bg); color: var(--closed-text); border-color: var(--closed-border); }
+    .status-closed .pill-dot { background: var(--closed-dot); }
+    .status-closed.active { background: var(--closed-dot); color: #ffffff; border-color: var(--closed-dot); }
+    .status-closed.active .pill-dot { background: #ffffff; }
+
+    /* Kelurahan color classes */
+    .kel-color-0 { background: var(--kel-0-bg); color: var(--kel-0-text); border-color: var(--kel-0-border); }
+    .kel-color-0 .pill-dot { background: var(--kel-0-active); }
+    .kel-color-0.active { background: var(--kel-0-active); color: #ffffff; border-color: var(--kel-0-active); }
+    .kel-color-0.active .pill-dot { background: #ffffff; }
+
+    .kel-color-1 { background: var(--kel-1-bg); color: var(--kel-1-text); border-color: var(--kel-1-border); }
+    .kel-color-1 .pill-dot { background: var(--kel-1-active); }
+    .kel-color-1.active { background: var(--kel-1-active); color: #ffffff; border-color: var(--kel-1-active); }
+    .kel-color-1.active .pill-dot { background: #ffffff; }
+
+    .kel-color-2 { background: var(--kel-2-bg); color: var(--kel-2-text); border-color: var(--kel-2-border); }
+    .kel-color-2 .pill-dot { background: var(--kel-2-active); }
+    .kel-color-2.active { background: var(--kel-2-active); color: #ffffff; border-color: var(--kel-2-active); }
+    .kel-color-2.active .pill-dot { background: #ffffff; }
+
+    .kel-color-3 { background: var(--kel-3-bg); color: var(--kel-3-text); border-color: var(--kel-3-border); }
+    .kel-color-3 .pill-dot { background: var(--kel-3-active); }
+    .kel-color-3.active { background: var(--kel-3-active); color: #ffffff; border-color: var(--kel-3-active); }
+    .kel-color-3.active .pill-dot { background: #ffffff; }
+
+    /* PPJU color classes */
+    .ppju-color-0 { background: var(--ppju-0-bg); color: var(--ppju-0-text); border-color: var(--ppju-0-border); }
+    .ppju-color-0 .pill-dot { background: var(--ppju-0-active); }
+    .ppju-color-0.active { background: var(--ppju-0-active); color: #ffffff; border-color: var(--ppju-0-active); }
+    .ppju-color-0.active .pill-dot { background: #ffffff; }
+
+    .ppju-color-1 { background: var(--ppju-1-bg); color: var(--ppju-1-text); border-color: var(--ppju-1-border); }
+    .ppju-color-1 .pill-dot { background: var(--ppju-1-active); }
+    .ppju-color-1.active { background: var(--ppju-1-active); color: #ffffff; border-color: var(--ppju-1-active); }
+    .ppju-color-1.active .pill-dot { background: #ffffff; }
+
+    .ppju-color-2 { background: var(--ppju-2-bg); color: var(--ppju-2-text); border-color: var(--ppju-2-border); }
+    .ppju-color-2 .pill-dot { background: var(--ppju-2-active); }
+    .ppju-color-2.active { background: var(--ppju-2-active); color: #ffffff; border-color: var(--ppju-2-active); }
+    .ppju-color-2.active .pill-dot { background: #ffffff; }
+
+    .ppju-color-3 { background: var(--ppju-3-bg); color: var(--ppju-3-text); border-color: var(--ppju-3-border); }
+    .ppju-color-3 .pill-dot { background: var(--ppju-3-active); }
+    .ppju-color-3.active { background: var(--ppju-3-active); color: #ffffff; border-color: var(--ppju-3-active); }
+    .ppju-color-3.active .pill-dot { background: #ffffff; }
+
+    /* Baris ringkasan + reset filter */
+    .dir-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dir-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+    }
+
+    .stat-total { color: var(--text); font-weight: 700; }
+    .stat-running { color: var(--sisa-badge-text); font-weight: 600; }
+    .stat-closed { color: var(--closed-text); font-weight: 600; }
+    .stat-sep { color: var(--text-light); }
+
+    .reset-link {
+      border: none;
+      background: transparent;
+      color: var(--sisa-accent);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .reset-link:hover { background: var(--bg-hover); }
+
+    /* Daftar Kartu Lokasi (Direct Directory) */
+    .location-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .loc-card {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sisa-accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background-color 0.14s, border-color 0.14s, transform 0.08s;
+      box-shadow: 0 1px 2px rgba(15, 15, 15, 0.03);
+    }
+
+    .loc-card.is-closed { border-left-color: var(--closed-dot); }
+    .loc-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .loc-card:active { transform: scale(0.99); }
+
+    .loc-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .loc-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.32;
+      word-break: break-word;
+    }
+
+    .loc-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.65rem;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 4px;
       border: 1px solid transparent;
-      line-height: 1.3;
+      line-height: 1.35;
+      white-space: nowrap;
     }
 
-    .combo-empty {
-      padding: 12px;
-      font-size: 0.84rem;
+    .loc-date {
+      font-size: 0.72rem;
       color: var(--text-light);
-      text-align: center;
+      font-variant-numeric: tabular-nums;
+      margin-left: auto;
     }
 
-    .helper-hint {
-      font-size: 0.74rem;
-      color: var(--text-light);
-      margin-top: 4px;
-    }
-
-    .btn {
+    /* Tag status umum */
+    .tag {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.15s, opacity 0.15s;
-      border: 1px solid transparent;
-      width: 100%;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .btn-primary {
-      background-color: var(--btn-dark);
-      color: var(--bg);
-    }
+    .tag-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .tag-running { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
+    .tag-running .tag-dot { background-color: var(--sisa-accent); }
+    .tag-closed { background-color: var(--closed-bg); color: var(--closed-text); }
+    .tag-closed .tag-dot { background-color: var(--closed-dot); }
+    .tag-habis { background-color: var(--habis-badge-bg); color: var(--habis-badge-text); }
+    .tag-habis .tag-dot { background-color: var(--habis-accent); }
+    .tag-sisa { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
+    .tag-sisa .tag-dot { background-color: var(--sisa-accent); }
+    .tag-utuh { background-color: var(--utuh-badge-bg); color: var(--utuh-badge-text); }
+    .tag-utuh .tag-dot { background-color: var(--utuh-accent); }
 
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--btn-dark-hover);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .btn-ghost {
-      background-color: var(--card-bg);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      margin-top: 16px;
-    }
-
-    .btn-ghost:hover {
-      background-color: var(--bg-hover);
-    }
-
+    /* JENDELA 2: DETAIL */
     .detail-head {
       display: flex;
       align-items: flex-start;
@@ -661,91 +640,41 @@
       margin-bottom: 10px;
     }
 
-    .detail-head .page-title {
-      margin-bottom: 0;
-    }
+    .detail-head .page-title { margin-bottom: 0; }
 
-    /* Kotak properti ringkas 2 baris */
     .properties-compact {
-      padding: 9px 11px;
+      padding: 10px 12px;
       margin-bottom: 12px;
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       font-size: 0.82rem;
     }
 
     .prop-line-primary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
       color: var(--text);
       font-weight: 600;
-      line-height: 1.3;
-      word-break: break-word;
-    }
-
-    .prop-sep {
-      color: var(--text-light);
-      margin: 0 6px;
-      font-weight: 400;
     }
 
     .prop-line-dates {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 4px 10px;
+      gap: 4px 12px;
       color: var(--text-muted);
       font-size: 0.78rem;
       font-variant-numeric: tabular-nums;
     }
 
-    .prop-date-label {
-      color: var(--text-light);
-      font-weight: 500;
-    }
-
-    .prop-date-val {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      line-height: 1.35;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .tag-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .tag-running { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
-    .tag-running .tag-dot { background-color: var(--sisa-accent); }
-
-    .tag-closed { background-color: var(--closed-bg); color: var(--closed-text); }
-    .tag-closed .tag-dot { background-color: var(--closed-dot); }
-
-    .tag-habis { background-color: var(--habis-badge-bg); color: var(--habis-badge-text); }
-    .tag-habis .tag-dot { background-color: var(--habis-accent); }
-
-    .tag-sisa { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
-    .tag-sisa .tag-dot { background-color: var(--sisa-accent); }
-
-    .tag-utuh { background-color: var(--utuh-badge-bg); color: var(--utuh-badge-text); }
-    .tag-utuh .tag-dot { background-color: var(--utuh-accent); }
+    .prop-date-label { color: var(--text-light); font-weight: 500; }
+    .prop-date-val { color: var(--text); font-weight: 600; }
 
     .section-header {
       display: flex;
@@ -776,44 +705,22 @@
       margin-bottom: 10px;
     }
 
-    .filter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.08s, background-color 0.12s, border-color 0.12s;
-      font-variant-numeric: tabular-nums;
-      user-select: none;
-    }
-
-    .filter-btn:active { transform: scale(0.97); }
-    .filter-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-
-    .filter-all { background: var(--bg-sidebar); color: var(--text-body); border-color: var(--border-strong); }
-    .filter-all.active { background: var(--btn-dark); color: var(--bg); border-color: var(--btn-dark); }
-
     .filter-habis { background: var(--habis-badge-bg); color: var(--habis-badge-text); border-color: var(--habis-border); }
-    .filter-habis .filter-dot { background: var(--habis-accent); }
+    .filter-habis .pill-dot { background: var(--habis-accent); }
     .filter-habis.active { background: var(--habis-accent); color: #ffffff; border-color: var(--habis-accent); }
-    .filter-habis.active .filter-dot { background: #ffffff; }
+    .filter-habis.active .pill-dot { background: #ffffff; }
 
     .filter-sisa { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); border-color: var(--sisa-border); }
-    .filter-sisa .filter-dot { background: var(--sisa-accent); }
+    .filter-sisa .pill-dot { background: var(--sisa-accent); }
     .filter-sisa.active { background: var(--sisa-accent); color: #ffffff; border-color: var(--sisa-accent); }
-    .filter-sisa.active .filter-dot { background: #ffffff; }
+    .filter-sisa.active .pill-dot { background: #ffffff; }
 
     .filter-utuh { background: var(--utuh-badge-bg); color: var(--utuh-badge-text); border-color: var(--utuh-border); }
-    .filter-utuh .filter-dot { background: var(--utuh-accent); }
+    .filter-utuh .pill-dot { background: var(--utuh-accent); }
     .filter-utuh.active { background: var(--utuh-accent); color: #ffffff; border-color: var(--utuh-accent); }
-    .filter-utuh.active .filter-dot { background: #ffffff; }
+    .filter-utuh.active .pill-dot { background: #ffffff; }
 
-    /* OPSI A: KARTU BERSIH (PUTIH/GELAP + GARIS KIRI BERWARNA) */
+    /* OPSI A: KARTU BERSIH MATERIAL */
     .material-cards {
       display: flex;
       flex-direction: column;
@@ -862,11 +769,7 @@
       gap: 6px;
     }
 
-    .metric-cell {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .metric-cell { min-width: 0; display: flex; flex-direction: column; }
 
     .metric-label {
       font-size: 0.64rem;
@@ -929,10 +832,8 @@
 
     tbody tr.state-habis { background-color: var(--habis-bg); }
     tbody tr.state-habis td:first-child { box-shadow: inset 4px 0 0 var(--habis-accent); }
-
     tbody tr.state-sisa { background-color: var(--sisa-bg); }
     tbody tr.state-sisa td:first-child { box-shadow: inset 4px 0 0 var(--sisa-accent); }
-
     tbody tr.state-utuh { background-color: var(--utuh-bg); }
     tbody tr.state-utuh td:first-child { box-shadow: inset 4px 0 0 var(--utuh-accent); }
 
@@ -950,20 +851,41 @@
       font-weight: 500;
     }
 
-    .empty-material {
+    .empty-box {
       border: 1px dashed var(--border-strong);
       border-radius: 6px;
-      padding: 18px;
+      padding: 20px;
       text-align: center;
       font-size: 0.85rem;
       color: var(--text-muted);
       background: var(--bg-sidebar);
     }
 
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      background-color: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      margin-top: 16px;
+      transition: background-color 0.15s;
+    }
+
+    .btn-ghost:hover { background-color: var(--bg-hover); }
+
     @media (min-width: 640px) {
-      .page { padding: 36px 28px 64px; }
-      .page-title { font-size: 1.85rem; }
-      .form-section { padding: 24px; }
+      .page { padding: 32px 24px 64px; }
+      .page-title { font-size: 1.75rem; }
+      .controls-panel { padding: 16px; }
       .refresh-text { display: inline; }
       .btn-refresh { padding: 0 12px; }
       .properties-compact {
@@ -973,7 +895,7 @@
         padding: 12px 16px;
         font-size: 0.86rem;
       }
-      .btn { width: auto; min-width: 210px; }
+      .btn-ghost { width: auto; min-width: 210px; }
       .material-cards { display: none; }
       .table-wrap { display: block; }
     }
@@ -986,7 +908,7 @@
       <div class="breadcrumb">
         <span>Tracker Material</span>
         <span>/</span>
-        <span id="breadcrumbCurrent" class="breadcrumb-current">Pilih Lokasi</span>
+        <span id="breadcrumbCurrent" class="breadcrumb-current">Daftar Lokasi</span>
       </div>
     </div>
     <div class="topbar-right">
@@ -996,7 +918,7 @@
   </header>
 
   <main class="page">
-    <!-- JENDELA 1: PILIH SUMBER, PPJU & LOKASI -->
+    <!-- JENDELA 1: DIRECT LOCATION DIRECTORY -->
     <section id="session1">
       <div class="page-icon">📋</div>
       <h1 class="page-title">Tracker Material SDA Cempaka Putih</h1>
@@ -1008,11 +930,10 @@
 
       <div id="errorBox" class="callout callout-error hidden"></div>
 
-      <div id="selectorForm" class="form-section hidden">
-        <div class="form-group">
-          <label for="sumberSelect">Sumber Data</label>
+      <div id="directoryContainer" class="hidden">
+        <div class="controls-panel">
           <div class="source-row">
-            <select id="sumberSelect">
+            <select id="sumberSelect" aria-label="Sumber Data">
               <option value="">Pilih sumber data...</option>
             </select>
             <button type="button" id="refreshBtn" class="btn-refresh" disabled title="Tarik ulang data terbaru" aria-label="Refresh data">
@@ -1021,40 +942,51 @@
             </button>
           </div>
           <div id="sourceStatus" class="source-status hidden" aria-live="polite"></div>
-        </div>
 
-        <div class="form-group">
-          <label for="ppjuSelect">PPJU</label>
-          <select id="ppjuSelect" disabled>
-            <option value="">Pilih sumber data terlebih dahulu...</option>
-          </select>
-          <div id="ppjuSummary" class="ppju-summary hidden" aria-live="polite"></div>
-        </div>
-
-        <div class="form-group">
-          <div class="label-row">
-            <label for="lokasiInput">Lokasi (Alamat)</label>
-            <div id="kelurahanPills" class="kelurahan-pills hidden" role="group" aria-label="Filter Kelurahan"></div>
-          </div>
-          <div class="combo-wrap">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
             <input
               type="text"
-              id="lokasiInput"
-              class="combo-input"
-              placeholder="Pilih PPJU terlebih dahulu..."
+              id="searchInput"
+              class="search-input"
+              placeholder="Cari alamat lokasi..."
               autocomplete="off"
               enterkeyhint="done"
               disabled
             />
-            <button type="button" id="clearLokasiBtn" class="combo-clear hidden" aria-label="Hapus lokasi">×</button>
-            <div id="lokasiDropdown" class="combo-dropdown hidden"></div>
+            <button type="button" id="clearSearchBtn" class="search-clear hidden" aria-label="Hapus pencarian">×</button>
           </div>
-          <div id="lokasiHint" class="helper-hint hidden">Ketik kata kunci alamat atau pilih dari daftar.</div>
+
+          <div id="filterRows" class="filter-rows hidden">
+            <div class="pill-group" role="group" aria-label="Filter Status Lokasi">
+              <span class="pill-group-label">Status</span>
+              <button type="button" class="pill-btn status-running" data-loc-status="running">
+                <span class="pill-dot"></span>Berjalan
+              </button>
+              <button type="button" class="pill-btn status-closed" data-loc-status="closed">
+                <span class="pill-dot"></span>Selesai
+              </button>
+            </div>
+
+            <div id="ppjuFilterGroup" class="pill-group hidden" role="group" aria-label="Filter PPJU">
+              <span class="pill-group-label">PPJU</span>
+              <div id="ppjuPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+            </div>
+
+            <div id="kelFilterGroup" class="pill-group hidden" role="group" aria-label="Filter Kelurahan">
+              <span class="pill-group-label">Wilayah</span>
+              <div id="kelPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+            </div>
+          </div>
         </div>
 
-        <button id="confirmBtn" class="btn btn-primary" disabled>
-          Konfirmasi &amp; Lihat Material
-        </button>
+        <div id="dirMetaBar" class="dir-meta-bar hidden">
+          <div id="dirStats" class="dir-stats"></div>
+          <button type="button" id="resetFilterBtn" class="reset-link hidden">Reset filter</button>
+        </div>
+
+        <div id="locationList" class="location-list"></div>
+        <div id="emptyLocationBox" class="empty-box hidden">Tidak ada lokasi yang cocok dengan filter atau pencarian.</div>
       </div>
     </section>
 
@@ -1070,7 +1002,9 @@
 
       <div class="properties-compact">
         <div class="prop-line-primary">
-          <span id="detailSumber">-</span><span class="prop-sep">·</span><span id="detailKelurahan">-</span><span class="prop-sep">·</span><span id="detailPpju">-</span>
+          <span id="detailSumber">-</span>
+          <span id="detailKelBadge" class="mini-badge kel-color-0 hidden">-</span>
+          <span id="detailPpjuBadge" class="mini-badge ppju-color-0 hidden">-</span>
         </div>
         <div class="prop-line-dates">
           <span><span class="prop-date-label">Mulai:</span> <span id="detailMulai" class="prop-date-val">-</span></span>
@@ -1084,17 +1018,14 @@
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter status material">
-        <button type="button" class="filter-btn filter-all active" data-filter="all">
-          Semua (<span id="countAll">0</span>)
+        <button type="button" class="pill-btn filter-habis" data-mat-filter="habis">
+          <span class="pill-dot"></span>Habis (<span id="countHabis">0</span>)
         </button>
-        <button type="button" class="filter-btn filter-habis" data-filter="habis">
-          <span class="filter-dot"></span>Habis (<span id="countHabis">0</span>)
+        <button type="button" class="pill-btn filter-sisa" data-mat-filter="sisa">
+          <span class="pill-dot"></span>Ada Sisa (<span id="countSisa">0</span>)
         </button>
-        <button type="button" class="filter-btn filter-sisa" data-filter="sisa">
-          <span class="filter-dot"></span>Ada Sisa (<span id="countSisa">0</span>)
-        </button>
-        <button type="button" class="filter-btn filter-utuh" data-filter="utuh">
-          <span class="filter-dot"></span>Utuh (<span id="countUtuh">0</span>)
+        <button type="button" class="pill-btn filter-utuh" data-mat-filter="utuh">
+          <span class="pill-dot"></span>Utuh (<span id="countUtuh">0</span>)
         </button>
       </div>
 
@@ -1117,12 +1048,12 @@
         </table>
       </div>
 
-      <div id="emptyMaterialBox" class="empty-material hidden">
+      <div id="emptyMaterialBox" class="empty-box hidden">
         Belum ada data material pada lokasi ini.
       </div>
 
-      <button id="backBtn" class="btn btn-ghost">
-        ← Kembali ke Pencarian Awal
+      <button id="backBtn" class="btn-ghost">
+        ← Kembali ke Daftar Lokasi
       </button>
     </section>
   </main>
@@ -1134,12 +1065,17 @@
     let sourceList = [];
     let activeSourceLabel = '';
     let allData = [];
-    let currentLokasiList = [];
-    let selectedKelurahanSet = new Set();
-    let kelurahanColorMap = {};
-    let selectedLokasiValue = '';
+    let allLocations = [];
+
+    // Filter states (kosong = tampilkan semua)
+    let filterLocStatus = new Set();
+    let filterPpju = new Set();
+    let filterKel = new Set();
+    let ppjuColorMap = {};
+    let kelColorMap = {};
+
     let currentValidRows = [];
-    let activeFilters = new Set();
+    let filterMatStatus = new Set();
 
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const session1 = document.getElementById('session1');
@@ -1147,22 +1083,28 @@
     const topbarBackBtn = document.getElementById('topbarBackBtn');
     const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
     const loadingBox = document.getElementById('loadingBox');
-    const selectorForm = document.getElementById('selectorForm');
     const errorBox = document.getElementById('errorBox');
+    const directoryContainer = document.getElementById('directoryContainer');
 
     const sumberSelect = document.getElementById('sumberSelect');
     const refreshBtn = document.getElementById('refreshBtn');
     const sourceStatus = document.getElementById('sourceStatus');
-    const ppjuSelect = document.getElementById('ppjuSelect');
-    const ppjuSummary = document.getElementById('ppjuSummary');
-    const kelurahanPills = document.getElementById('kelurahanPills');
-    const lokasiInput = document.getElementById('lokasiInput');
-    const lokasiDropdown = document.getElementById('lokasiDropdown');
-    const clearLokasiBtn = document.getElementById('clearLokasiBtn');
-    const lokasiHint = document.getElementById('lokasiHint');
-    const confirmBtn = document.getElementById('confirmBtn');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const filterRows = document.getElementById('filterRows');
+    const ppjuFilterGroup = document.getElementById('ppjuFilterGroup');
+    const ppjuPills = document.getElementById('ppjuPills');
+    const kelFilterGroup = document.getElementById('kelFilterGroup');
+    const kelPills = document.getElementById('kelPills');
+    const dirMetaBar = document.getElementById('dirMetaBar');
+    const dirStats = document.getElementById('dirStats');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+    const locationList = document.getElementById('locationList');
+    const emptyLocationBox = document.getElementById('emptyLocationBox');
     const backBtn = document.getElementById('backBtn');
-    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    const locStatusButtons = document.querySelectorAll('[data-loc-status]');
+    const matFilterButtons = document.querySelectorAll('[data-mat-filter]');
 
     // Dark / Light Mode
     function applyTheme(theme) {
@@ -1172,30 +1114,32 @@
       localStorage.setItem('tracker_theme', theme);
     }
 
-    const savedTheme = localStorage.getItem('tracker_theme') || 'light';
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem('tracker_theme') || 'light');
 
     themeToggleBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') || 'light';
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    // Singkatan Kelurahan: Cempaka Putih -> CP
     function shortenKelurahan(name) {
       if (!name || name === '-') return '-';
       return String(name).trim().replace(/cempaka\s+putih/gi, 'CP');
     }
 
-    function getKelurahanColorClass(name) {
+    function getKelColorClass(name) {
       if (!name) return 'kel-color-0';
-      if (kelurahanColorMap[name] !== undefined) {
-        return `kel-color-${kelurahanColorMap[name]}`;
-      }
+      if (kelColorMap[name] !== undefined) return `kel-color-${kelColorMap[name]}`;
       const lower = name.toLowerCase();
       if (lower.includes('timur')) return 'kel-color-0';
       if (lower.includes('barat')) return 'kel-color-1';
       if (lower.includes('rawasari')) return 'kel-color-2';
       return 'kel-color-3';
+    }
+
+    function getPpjuColorClass(name) {
+      if (!name) return 'ppju-color-0';
+      if (ppjuColorMap[name] !== undefined) return `ppju-color-${ppjuColorMap[name]}`;
+      return 'ppju-color-0';
     }
 
     function parseDateToTime(dateStr) {
@@ -1274,12 +1218,12 @@
       const sisaNum = hasSisaValue ? parseNumber(row.sisa) : (rabNum - takeNum);
 
       if (takeNum <= 0) {
-        return { key: 'utuh', label: 'Utuh', badgeClass: 'tag-utuh', desktopLabel: 'Utuh' };
+        return { key: 'utuh', label: 'Utuh', badgeClass: 'tag-utuh' };
       }
       if (sisaNum <= 0) {
-        return { key: 'habis', label: 'Habis', badgeClass: 'tag-habis', desktopLabel: 'Habis' };
+        return { key: 'habis', label: 'Habis', badgeClass: 'tag-habis' };
       }
-      return { key: 'sisa', label: 'Ada Sisa', badgeClass: 'tag-sisa', desktopLabel: 'Ada Sisa' };
+      return { key: 'sisa', label: 'Ada Sisa', badgeClass: 'tag-sisa' };
     }
 
     function isValidMaterial(row) {
@@ -1291,7 +1235,7 @@
       session2.classList.add('hidden');
       session1.classList.remove('hidden');
       topbarBackBtn.classList.add('hidden');
-      breadcrumbCurrent.textContent = 'Pilih Lokasi';
+      breadcrumbCurrent.textContent = 'Daftar Lokasi';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1315,7 +1259,13 @@
         });
 
         loadingBox.classList.add('hidden');
-        selectorForm.classList.remove('hidden');
+        directoryContainer.classList.remove('hidden');
+
+        // Otomatis muat sumber data pertama agar lokasi langsung tampil
+        if (sourceList.length > 0) {
+          sumberSelect.value = sourceList[0].key;
+          loadDataBySource(sourceList[0].key, false);
+        }
       } catch (err) {
         loadingBox.classList.add('hidden');
         errorBox.textContent = 'Terjadi kesalahan: ' + err.message;
@@ -1328,17 +1278,21 @@
       activeSourceLabel = srcObj ? srcObj.label : sourceKey;
 
       allData = [];
-      currentLokasiList = [];
-      selectedKelurahanSet.clear();
-      renderKelurahanPills();
-      updatePpjuSummary([]);
-      resetLokasiInput(true);
-      ppjuSelect.disabled = true;
+      allLocations = [];
+      filterLocStatus.clear();
+      filterPpju.clear();
+      filterKel.clear();
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.disabled = true;
+      filterRows.classList.add('hidden');
+      dirMetaBar.classList.add('hidden');
+      locationList.innerHTML = '';
+      emptyLocationBox.classList.add('hidden');
 
       if (!forceRefresh && dataCache[sourceKey]) {
         allData = dataCache[sourceKey];
-        populatePpjuOptions();
-        ppjuSelect.disabled = false;
+        buildDirectory();
         refreshBtn.disabled = false;
         sourceStatus.textContent = '';
         sourceStatus.className = 'source-status hidden';
@@ -1348,7 +1302,6 @@
       refreshBtn.disabled = true;
       refreshBtn.classList.add('loading');
       sumberSelect.disabled = true;
-      ppjuSelect.innerHTML = '<option value="">Menunggu sumber data...</option>';
       sourceStatus.textContent = 'Loading data, Mohon tunggu...';
       sourceStatus.className = 'source-status';
       sourceStatus.classList.remove('hidden');
@@ -1372,12 +1325,10 @@
         dataCache[sourceKey] = filtered;
         allData = filtered;
 
-        populatePpjuOptions();
-        ppjuSelect.disabled = false;
+        buildDirectory();
         sourceStatus.textContent = '';
         sourceStatus.className = 'source-status hidden';
       } catch (err) {
-        ppjuSelect.innerHTML = '<option value="">Gagal memuat data</option>';
         sourceStatus.textContent = 'Error: ' + err.message;
         sourceStatus.className = 'source-status error';
         sourceStatus.classList.remove('hidden');
@@ -1388,242 +1339,269 @@
       }
     }
 
-    function populatePpjuOptions() {
-      const uniquePpju = [...new Set(allData.map(item => item.ppju).filter(Boolean))].sort();
-      ppjuSelect.innerHTML = '<option value="">Pilih PPJU...</option>';
-
-      uniquePpju.forEach(ppju => {
-        const opt = document.createElement('option');
-        opt.value = ppju;
-        opt.textContent = ppju;
-        ppjuSelect.appendChild(opt);
-      });
-    }
-
-    function buildLokasiListForPpju(selectedPpju) {
+    function buildDirectory() {
       const map = new Map();
 
       allData.forEach(item => {
-        if (item.ppju !== selectedPpju || !item.alamat) return;
+        const ppju = (item.ppju || '').trim();
+        const alamat = (item.alamat || '').trim();
+        const kel = (item.kelurahan || '').trim();
+        const key = `${ppju}|||${alamat}`;
         const ts = parseDateToTime(item.mulai) || parseDateToTime(item.selesai);
         const displayDate = item.mulai && item.mulai !== '-' ? item.mulai : '';
         const hasSelesai = (item.selesai || '').trim() !== '' && (item.selesai || '').trim() !== '-';
-        const kel = (item.kelurahan || '').trim();
 
-        if (!map.has(item.alamat)) {
-          map.set(item.alamat, {
-            alamat: item.alamat,
+        if (!map.has(key)) {
+          map.set(key, {
+            ppju,
+            alamat,
             kelurahan: kel && kel !== '-' ? kel : '',
+            mulai: item.mulai || '-',
+            selesai: item.selesai || '-',
             dateStr: displayDate,
             timestamp: ts,
             isClosed: hasSelesai
           });
         } else {
-          const existing = map.get(item.alamat);
+          const existing = map.get(key);
           if (ts > existing.timestamp) {
             existing.timestamp = ts;
-            if (displayDate) existing.dateStr = displayDate;
+            if (displayDate) {
+              existing.dateStr = displayDate;
+              existing.mulai = item.mulai || existing.mulai;
+            }
           }
-          if (!existing.kelurahan && kel && kel !== '-') {
-            existing.kelurahan = kel;
+          if (!existing.kelurahan && kel && kel !== '-') existing.kelurahan = kel;
+          if (hasSelesai) {
+            existing.isClosed = true;
+            if (item.selesai && item.selesai !== '-') existing.selesai = item.selesai;
           }
-          if (hasSelesai) existing.isClosed = true;
         }
       });
 
-      // Prioritas utama: status Berjalan selalu di atas, baru urut tanggal terbaru
-      return Array.from(map.values()).sort((a, b) => {
-        const aDone = Boolean(a.isClosed);
-        const bDone = Boolean(b.isClosed);
-        if (aDone !== bDone) return aDone ? 1 : -1;
+      // Prioritas: Berjalan di atas, lalu urut tanggal terbaru
+      allLocations = Array.from(map.values()).sort((a, b) => {
+        if (a.isClosed !== b.isClosed) return a.isClosed ? 1 : -1;
         if (b.timestamp !== a.timestamp) return b.timestamp - a.timestamp;
         return a.alamat.localeCompare(b.alamat);
       });
-    }
 
-    function renderKelurahanPills() {
-      const uniqueKel = [...new Set(
-        currentLokasiList.map(item => item.kelurahan).filter(Boolean)
-      )].sort();
+      // Map warna unik untuk PPJU & Kelurahan
+      const uniquePpju = [...new Set(allLocations.map(l => l.ppju).filter(Boolean))].sort();
+      ppjuColorMap = {};
+      uniquePpju.forEach((p, idx) => { ppjuColorMap[p] = idx % 4; });
 
-      kelurahanPills.innerHTML = '';
-
-      if (uniqueKel.length === 0) {
-        kelurahanPills.classList.add('hidden');
-        return;
-      }
-
-      kelurahanColorMap = {};
-      uniqueKel.forEach((kel, idx) => {
-        const lower = kel.toLowerCase();
-        if (lower.includes('timur')) kelurahanColorMap[kel] = 0;
-        else if (lower.includes('barat')) kelurahanColorMap[kel] = 1;
-        else if (lower.includes('rawasari')) kelurahanColorMap[kel] = 2;
-        else kelurahanColorMap[kel] = idx % 4;
+      const uniqueKel = [...new Set(allLocations.map(l => l.kelurahan).filter(Boolean))].sort();
+      kelColorMap = {};
+      uniqueKel.forEach((k, idx) => {
+        const lower = k.toLowerCase();
+        if (lower.includes('timur')) kelColorMap[k] = 0;
+        else if (lower.includes('barat')) kelColorMap[k] = 1;
+        else if (lower.includes('rawasari')) kelColorMap[k] = 2;
+        else kelColorMap[k] = idx % 4;
       });
 
-      uniqueKel.forEach(kel => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const colorCls = getKelurahanColorClass(kel);
-        const isActive = selectedKelurahanSet.has(kel);
-        btn.className = `kel-pill ${colorCls}${isActive ? ' active' : ''}`;
-        btn.innerHTML = `<span class="kel-dot"></span>${escapeHtml(shortenKelurahan(kel))}`;
-        btn.title = kel;
-        btn.addEventListener('click', () => {
-          if (selectedKelurahanSet.has(kel)) {
-            selectedKelurahanSet.delete(kel);
-          } else {
-            selectedKelurahanSet.add(kel);
-          }
-          // Jika lokasi terpilih tidak masuk filter kelurahan baru, reset pilihan lokasi
-          if (selectedLokasiValue) {
-            const locObj = currentLokasiList.find(l => l.alamat === selectedLokasiValue);
-            if (locObj && selectedKelurahanSet.size > 0 && !selectedKelurahanSet.has(locObj.kelurahan)) {
-              selectedLokasiValue = '';
-              lokasiInput.value = '';
-              clearLokasiBtn.classList.add('hidden');
-              confirmBtn.disabled = true;
-            }
-          }
-          renderKelurahanPills();
-          updatePpjuSummary(getFilteredLokasiList());
-          if (!lokasiDropdown.classList.contains('hidden')) {
-            renderLokasiDropdown(lokasiInput.value);
-          }
+      renderFilterPills(uniquePpju, uniqueKel);
+      searchInput.disabled = false;
+      filterRows.classList.remove('hidden');
+      dirMetaBar.classList.remove('hidden');
+      renderDirectory();
+    }
+
+    function renderFilterPills(uniquePpju, uniqueKel) {
+      ppjuPills.innerHTML = '';
+      if (uniquePpju.length > 0) {
+        uniquePpju.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pill-btn ${getPpjuColorClass(p)}${filterPpju.has(p) ? ' active' : ''}`;
+          btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(p)}`;
+          btn.addEventListener('click', () => {
+            if (filterPpju.has(p)) filterPpju.delete(p);
+            else filterPpju.add(p);
+            btn.classList.toggle('active', filterPpju.has(p));
+            renderDirectory();
+          });
+          ppjuPills.appendChild(btn);
         });
-        kelurahanPills.appendChild(btn);
+        ppjuFilterGroup.classList.remove('hidden');
+      } else {
+        ppjuFilterGroup.classList.add('hidden');
+      }
+
+      kelPills.innerHTML = '';
+      if (uniqueKel.length > 0) {
+        uniqueKel.forEach(k => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pill-btn ${getKelColorClass(k)}${filterKel.has(k) ? ' active' : ''}`;
+          btn.title = k;
+          btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(shortenKelurahan(k))}`;
+          btn.addEventListener('click', () => {
+            if (filterKel.has(k)) filterKel.delete(k);
+            else filterKel.add(k);
+            btn.classList.toggle('active', filterKel.has(k));
+            renderDirectory();
+          });
+          kelPills.appendChild(btn);
+        });
+        kelFilterGroup.classList.remove('hidden');
+      } else {
+        kelFilterGroup.classList.add('hidden');
+      }
+
+      syncLocStatusButtons();
+    }
+
+    function syncLocStatusButtons() {
+      locStatusButtons.forEach(btn => {
+        const key = btn.dataset.locStatus;
+        btn.classList.toggle('active', filterLocStatus.has(key));
+      });
+    }
+
+    function renderDirectory() {
+      const q = searchInput.value.trim().toLowerCase();
+      const hasAnyFilter =
+        q !== '' || filterLocStatus.size > 0 || filterPpju.size > 0 || filterKel.size > 0;
+
+      resetFilterBtn.classList.toggle('hidden', !hasAnyFilter);
+
+      const filtered = allLocations.filter(item => {
+        if (q && !item.alamat.toLowerCase().includes(q) && !item.ppju.toLowerCase().includes(q)) {
+          return false;
+        }
+        if (filterLocStatus.size > 0) {
+          const stKey = item.isClosed ? 'closed' : 'running';
+          if (!filterLocStatus.has(stKey)) return false;
+        }
+        if (filterPpju.size > 0 && !filterPpju.has(item.ppju)) return false;
+        if (filterKel.size > 0 && !filterKel.has(item.kelurahan)) return false;
+        return true;
       });
 
-      kelurahanPills.classList.remove('hidden');
-    }
+      const selesaiCount = filtered.filter(i => i.isClosed).length;
+      const berjalanCount = filtered.length - selesaiCount;
 
-    function getFilteredLokasiList() {
-      if (selectedKelurahanSet.size === 0) return currentLokasiList;
-      return currentLokasiList.filter(item => selectedKelurahanSet.has(item.kelurahan));
-    }
+      dirStats.innerHTML = `
+        <span class="stat-total">${filtered.length} Lokasi</span>
+        <span class="stat-sep">·</span>
+        <span class="stat-running">${berjalanCount} Berjalan</span>
+        <span class="stat-sep">·</span>
+        <span class="stat-closed">${selesaiCount} Selesai</span>
+      `;
 
-    function updatePpjuSummary(list) {
-      if (!list || list.length === 0) {
-        ppjuSummary.classList.add('hidden');
-        ppjuSummary.innerHTML = '';
+      locationList.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyLocationBox.classList.remove('hidden');
         return;
       }
 
-      const total = list.length;
-      const selesai = list.filter(item => item.isClosed).length;
-      const berjalan = total - selesai;
+      emptyLocationBox.classList.add('hidden');
 
-      ppjuSummary.innerHTML = `
-        <span class="ppju-sum-total">${total} Lokasi</span>
-        <span class="ppju-sum-sep">·</span>
-        <span class="ppju-sum-running">${berjalan} Berjalan</span>
-        <span class="ppju-sum-sep">·</span>
-        <span class="ppju-sum-closed">${selesai} Selesai</span>
-      `;
-      ppjuSummary.classList.remove('hidden');
-    }
+      filtered.forEach(item => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `loc-card${item.isClosed ? ' is-closed' : ''}`;
 
-    function renderLokasiDropdown(filterText = '') {
-      const q = filterText.trim().toLowerCase();
-      const baseList = getFilteredLokasiList();
-      const matches = q
-        ? baseList.filter(item => item.alamat.toLowerCase().includes(q))
-        : baseList;
+        const statusClass = item.isClosed ? 'tag-closed' : 'tag-running';
+        const statusText = item.isClosed ? 'Selesai' : 'Berjalan';
+        const kelBadge = item.kelurahan
+          ? `<span class="mini-badge ${getKelColorClass(item.kelurahan)}">${escapeHtml(shortenKelurahan(item.kelurahan))}</span>`
+          : '';
+        const ppjuBadge = item.ppju
+          ? `<span class="mini-badge ${getPpjuColorClass(item.ppju)}">${escapeHtml(item.ppju)}</span>`
+          : '';
 
-      lokasiDropdown.innerHTML = '';
-
-      if (matches.length === 0) {
-        lokasiDropdown.innerHTML = '<div class="combo-empty">Lokasi tidak ditemukan.</div>';
-      } else {
-        matches.forEach(item => {
-          const div = document.createElement('div');
-          div.className = 'combo-option';
-          const statusClass = item.isClosed ? 'tag-closed' : 'tag-running';
-          const statusText = item.isClosed ? 'Selesai' : 'Berjalan';
-          const kelColorCls = getKelurahanColorClass(item.kelurahan);
-          const kelBadge = item.kelurahan
-            ? `<span class="kel-mini-badge ${kelColorCls}">${escapeHtml(shortenKelurahan(item.kelurahan))}</span>`
-            : '';
-
-          div.innerHTML = `
-            <div class="combo-opt-main">
-              <span class="combo-opt-name">${escapeHtml(item.alamat)}</span>
-              <div class="combo-opt-meta">
-                ${kelBadge}
-                ${item.dateStr ? `<span class="combo-opt-date">${escapeHtml(item.dateStr)}</span>` : ''}
-              </div>
-            </div>
+        card.innerHTML = `
+          <div class="loc-card-top">
+            <span class="loc-card-title">${escapeHtml(item.alamat)}</span>
             <span class="tag ${statusClass}">
               <span class="tag-dot"></span>${statusText}
             </span>
-          `;
-          div.addEventListener('mousedown', (e) => {
-            e.preventDefault();
-            selectLokasi(item.alamat);
-          });
-          lokasiDropdown.appendChild(div);
-        });
+          </div>
+          <div class="loc-card-meta">
+            ${kelBadge}
+            ${ppjuBadge}
+            ${item.dateStr ? `<span class="loc-date">${escapeHtml(item.dateStr)}</span>` : ''}
+          </div>
+        `;
+
+        card.addEventListener('click', () => openLocationDetail(item));
+        locationList.appendChild(card);
+      });
+    }
+
+    function openLocationDetail(locItem) {
+      searchInput.blur();
+
+      const filteredAll = allData.filter(
+        item => item.ppju === locItem.ppju && item.alamat === locItem.alamat
+      );
+      if (filteredAll.length === 0) return;
+
+      document.getElementById('detailAlamat').textContent = locItem.alamat;
+      document.getElementById('detailSumber').textContent = activeSourceLabel || '-';
+      document.getElementById('detailMulai').textContent = locItem.mulai || '-';
+      document.getElementById('detailSelesai').textContent = locItem.selesai || '-';
+      breadcrumbCurrent.textContent = 'Detail';
+
+      const kelBadge = document.getElementById('detailKelBadge');
+      if (locItem.kelurahan) {
+        kelBadge.textContent = shortenKelurahan(locItem.kelurahan);
+        kelBadge.className = `mini-badge ${getKelColorClass(locItem.kelurahan)}`;
+      } else {
+        kelBadge.className = 'mini-badge hidden';
       }
 
-      lokasiDropdown.classList.remove('hidden');
-    }
+      const ppjuBadge = document.getElementById('detailPpjuBadge');
+      if (locItem.ppju) {
+        ppjuBadge.textContent = locItem.ppju;
+        ppjuBadge.className = `mini-badge ${getPpjuColorClass(locItem.ppju)}`;
+      } else {
+        ppjuBadge.className = 'mini-badge hidden';
+      }
 
-    function selectLokasi(alamat) {
-      selectedLokasiValue = alamat;
-      lokasiInput.value = alamat;
-      clearLokasiBtn.classList.remove('hidden');
-      lokasiDropdown.classList.add('hidden');
-      confirmBtn.disabled = false;
-      lokasiInput.blur(); // Tutup keyboard HP otomatis
-    }
+      const badge = document.getElementById('detailStatus');
+      const badgeText = document.getElementById('detailStatusText');
+      if (locItem.isClosed) {
+        badgeText.textContent = 'Selesai';
+        badge.className = 'tag tag-closed';
+      } else {
+        badgeText.textContent = 'Berjalan';
+        badge.className = 'tag tag-running';
+      }
 
-    function resetLokasiInput(isDisabled) {
-      selectedLokasiValue = '';
-      lokasiInput.value = '';
-      lokasiInput.disabled = isDisabled;
-      lokasiInput.placeholder = isDisabled
-        ? 'Pilih PPJU terlebih dahulu...'
-        : 'Ketik atau pilih lokasi...';
-      clearLokasiBtn.classList.add('hidden');
-      lokasiDropdown.classList.add('hidden');
-      lokasiHint.classList.toggle('hidden', isDisabled);
-      confirmBtn.disabled = true;
+      currentValidRows = filteredAll
+        .filter(isValidMaterial)
+        .map(row => ({ ...row, _state: getMaterialState(row) }));
+
+      updateStatusCounts(currentValidRows);
+      filterMatStatus.clear();
+      syncMatFilterButtons();
+      renderMaterialList();
+
+      session1.classList.add('hidden');
+      session2.classList.remove('hidden');
+      topbarBackBtn.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function updateStatusCounts(rows) {
       const counts = { habis: 0, sisa: 0, utuh: 0 };
       rows.forEach(r => { counts[r._state.key] += 1; });
 
-      document.getElementById('countAll').textContent = rows.length;
       document.getElementById('countHabis').textContent = counts.habis;
       document.getElementById('countSisa').textContent = counts.sisa;
       document.getElementById('countUtuh').textContent = counts.utuh;
     }
 
-    function syncFilterButtons() {
-      const isAll = activeFilters.size === 0;
-      filterButtons.forEach(btn => {
-        const key = btn.dataset.filter;
-        btn.classList.toggle('active', key === 'all' ? isAll : activeFilters.has(key));
+    function syncMatFilterButtons() {
+      matFilterButtons.forEach(btn => {
+        const key = btn.dataset.matFilter;
+        btn.classList.toggle('active', filterMatStatus.has(key));
       });
-    }
-
-    function toggleFilter(filterKey) {
-      if (filterKey === 'all') {
-        activeFilters.clear();
-      } else {
-        if (activeFilters.has(filterKey)) {
-          activeFilters.delete(filterKey);
-        } else {
-          activeFilters.add(filterKey);
-        }
-        if (activeFilters.size === 3) {
-          activeFilters.clear();
-        }
-      }
-      syncFilterButtons();
-      renderMaterialList();
     }
 
     function renderMaterialList() {
@@ -1632,10 +1610,10 @@
       const emptyBox = document.getElementById('emptyMaterialBox');
       const desktopTableWrap = document.getElementById('desktopTableWrap');
 
-      const isAll = activeFilters.size === 0;
+      const isAll = filterMatStatus.size === 0;
       const filteredRows = isAll
         ? currentValidRows
-        : currentValidRows.filter(row => activeFilters.has(row._state.key));
+        : currentValidRows.filter(row => filterMatStatus.has(row._state.key));
 
       document.getElementById('rowCount').textContent = isAll
         ? `${currentValidRows.length} item`
@@ -1653,7 +1631,7 @@
 
       if (filteredRows.length === 0) {
         const labelMap = { habis: 'Habis', sisa: 'Ada Sisa', utuh: 'Utuh' };
-        const selectedLabels = Array.from(activeFilters).map(k => labelMap[k] || k).join(', ');
+        const selectedLabels = Array.from(filterMatStatus).map(k => labelMap[k] || k).join(', ');
         emptyBox.textContent = `Tidak ada material dengan status: ${selectedLabels}.`;
         emptyBox.classList.remove('hidden');
         desktopTableWrap.style.display = 'none';
@@ -1713,7 +1691,7 @@
           <td class="center"><span class="unit-tag">${escapeHtml(unitDisplay || '-')}</span></td>
           <td class="center">
             <span class="tag ${state.badgeClass}">
-              <span class="tag-dot"></span>${state.desktopLabel}
+              <span class="tag-dot"></span>${state.label}
             </span>
           </td>
         `;
@@ -1721,23 +1699,18 @@
       });
     }
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => toggleFilter(btn.dataset.filter));
-    });
-
+    // Event listeners
     sumberSelect.addEventListener('change', () => {
       const sourceKey = sumberSelect.value;
       if (!sourceKey) {
         allData = [];
-        activeSourceLabel = '';
+        allLocations = [];
         refreshBtn.disabled = true;
-        sourceStatus.classList.add('hidden');
-        ppjuSelect.disabled = true;
-        ppjuSelect.innerHTML = '<option value="">Pilih sumber data terlebih dahulu...</option>';
-        selectedKelurahanSet.clear();
-        renderKelurahanPills();
-        updatePpjuSummary([]);
-        resetLokasiInput(true);
+        searchInput.disabled = true;
+        filterRows.classList.add('hidden');
+        dirMetaBar.classList.add('hidden');
+        locationList.innerHTML = '';
+        emptyLocationBox.classList.add('hidden');
         return;
       }
       loadDataBySource(sourceKey, false);
@@ -1749,102 +1722,55 @@
       loadDataBySource(sourceKey, true);
     });
 
-    ppjuSelect.addEventListener('change', () => {
-      const selectedPpju = ppjuSelect.value;
-      selectedKelurahanSet.clear();
-      if (!selectedPpju) {
-        currentLokasiList = [];
-        renderKelurahanPills();
-        updatePpjuSummary([]);
-        resetLokasiInput(true);
-        return;
-      }
-      currentLokasiList = buildLokasiListForPpju(selectedPpju);
-      renderKelurahanPills();
-      updatePpjuSummary(currentLokasiList);
-      resetLokasiInput(false);
+    searchInput.addEventListener('input', () => {
+      clearSearchBtn.classList.toggle('hidden', searchInput.value.length === 0);
+      renderDirectory();
     });
 
-    lokasiInput.addEventListener('focus', () => {
-      if (!lokasiInput.disabled) renderLokasiDropdown(lokasiInput.value);
-    });
-
-    lokasiInput.addEventListener('input', () => {
-      const val = lokasiInput.value;
-      clearLokasiBtn.classList.toggle('hidden', val.length === 0);
-
-      const exactMatch = getFilteredLokasiList().find(
-        item => item.alamat.toLowerCase() === val.trim().toLowerCase()
-      );
-      selectedLokasiValue = exactMatch ? exactMatch.alamat : '';
-      confirmBtn.disabled = !selectedLokasiValue;
-
-      renderLokasiDropdown(val);
-    });
-
-    lokasiInput.addEventListener('blur', () => {
-      setTimeout(() => lokasiDropdown.classList.add('hidden'), 150);
-    });
-
-    lokasiInput.addEventListener('keydown', (e) => {
+    searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        lokasiInput.blur();
+        searchInput.blur();
       }
     });
 
-    clearLokasiBtn.addEventListener('click', () => {
-      selectedLokasiValue = '';
-      lokasiInput.value = '';
-      clearLokasiBtn.classList.add('hidden');
-      confirmBtn.disabled = true;
-      lokasiDropdown.classList.add('hidden');
-      lokasiInput.blur(); // Biarkan keyboard HP turun
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.blur();
+      renderDirectory();
     });
 
-    confirmBtn.addEventListener('click', () => {
-      const selectedPpju = ppjuSelect.value;
-      const selectedLokasi = selectedLokasiValue;
+    locStatusButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.locStatus;
+        if (filterLocStatus.has(key)) filterLocStatus.delete(key);
+        else filterLocStatus.add(key);
+        syncLocStatusButtons();
+        renderDirectory();
+      });
+    });
 
-      const filteredAll = allData.filter(
-        item => item.ppju === selectedPpju && item.alamat === selectedLokasi
-      );
-      if (filteredAll.length === 0) return;
+    resetFilterBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      filterLocStatus.clear();
+      filterPpju.clear();
+      filterKel.clear();
+      syncLocStatusButtons();
+      ppjuPills.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      kelPills.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      renderDirectory();
+    });
 
-      const info = filteredAll[0];
-      const hasSelesai = (info.selesai || '').trim() !== '' && (info.selesai || '').trim() !== '-';
-
-      document.getElementById('detailAlamat').textContent = selectedLokasi;
-      document.getElementById('detailSumber').textContent = activeSourceLabel || '-';
-      document.getElementById('detailKelurahan').textContent = info.kelurahan ? shortenKelurahan(info.kelurahan) : '-';
-      document.getElementById('detailPpju').textContent = selectedPpju;
-      document.getElementById('detailMulai').textContent = info.mulai || '-';
-      document.getElementById('detailSelesai').textContent = info.selesai || '-';
-      breadcrumbCurrent.textContent = 'Detail';
-
-      const badge = document.getElementById('detailStatus');
-      const badgeText = document.getElementById('detailStatusText');
-      if (hasSelesai) {
-        badgeText.textContent = 'Selesai';
-        badge.className = 'tag tag-closed';
-      } else {
-        badgeText.textContent = 'Berjalan';
-        badge.className = 'tag tag-running';
-      }
-
-      currentValidRows = filteredAll
-        .filter(isValidMaterial)
-        .map(row => ({ ...row, _state: getMaterialState(row) }));
-
-      updateStatusCounts(currentValidRows);
-      activeFilters.clear();
-      syncFilterButtons();
-      renderMaterialList();
-
-      session1.classList.add('hidden');
-      session2.classList.remove('hidden');
-      topbarBackBtn.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    matFilterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.matFilter;
+        if (filterMatStatus.has(key)) filterMatStatus.delete(key);
+        else filterMatStatus.add(key);
+        syncMatFilterButtons();
+        renderMaterialList();
+      });
     });
 
     backBtn.addEventListener('click', goBackToSession1);
