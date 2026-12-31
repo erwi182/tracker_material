@@ -1228,7 +1228,6 @@
     <div class="mini-modal take-batch-modal">
       <div class="mini-modal-head">
         <span id="takeModalTitle" class="mini-modal-title">Ambil Material</span>
-        <button type="button" id="closeTakeModal" class="icon-btn" title="Tutup">×</button>
       </div>
       <div class="mini-field">
         <input type="text" id="takeDateInput" class="mini-input" placeholder="Tanggal Pengambilan" />
@@ -1332,7 +1331,6 @@
     const confirmLoginBtn = document.getElementById('confirmLoginBtn');
 
     const takeModal = document.getElementById('takeModal');
-    const closeTakeModal = document.getElementById('closeTakeModal');
     const cancelTakeBtn = document.getElementById('cancelTakeBtn');
     const takeModalTitle = document.getElementById('takeModalTitle');
     const takeDateInput = document.getElementById('takeDateInput');
@@ -2098,7 +2096,6 @@
 
     // Take Modal Events
     openBatchTakeBtn.addEventListener('click', () => openTakeModal(null));
-    closeTakeModal.addEventListener('click', () => takeModal.classList.add('hidden'));
     cancelTakeBtn.addEventListener('click', () => takeModal.classList.add('hidden'));
     takeDateInput.addEventListener('focus', () => {
       if (takeDateInput.type !== 'date') {
