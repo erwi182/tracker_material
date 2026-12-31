@@ -915,7 +915,6 @@
 
         <div id="filterRows" class="filter-rows hidden">
           <div id="ppjuFilterGroup" class="pill-group hidden" role="group" aria-label="Filter PPJU">
-            <span class="pill-group-label">PPJU</span>
             <div id="ppjuPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
           </div>
         </div>
@@ -949,12 +948,14 @@
             <button type="button" id="nextLocBtn" class="nav-loc-btn">Berikutnya ›</button>
           </div>
           <div class="nav-right">
-            <span id="detailStatus" class="tag tag-running"><span class="tag-dot"></span><span id="detailStatusText">Berjalan</span></span>
             <button type="button" id="closeDetailBtn" class="icon-btn" title="Tutup" aria-label="Tutup">×</button>
           </div>
         </div>
 
-        <h2 id="detailAlamat" class="detail-title">-</h2>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h2 id="detailAlamat" class="detail-title" style="margin-bottom:0;">-</h2>
+          <span id="detailStatus" class="tag tag-running"><span class="tag-dot"></span><span id="detailStatusText">Berjalan</span></span>
+        </div>
 
         <div class="properties-compact">
           <div class="prop-line-primary">
