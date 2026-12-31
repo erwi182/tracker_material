@@ -6,26 +6,21 @@
   <title>Tracker Material SDA Cempaka Putih</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
-      --bg-sidebar: #f7f6f3;
-      --bg-hover: #efefef;
+      --bg-sidebar: #f7f7f5;
+      --bg-hover: #f1f1ef;
       --card-bg: #ffffff;
-      --text: #1f1f1f;
+      --text: #1f1e1b;
       --text-body: #37352f;
-      --text-muted: #6b6b6b;
+      --text-muted: #6f6e69;
       --text-light: #9b9a97;
-      --border: #e9e9e7;
-      --border-strong: #d3d3d0;
-      --btn-dark: #1f1f1f;
-      --btn-dark-hover: #37352f;
-      --topbar-bg: rgba(255, 255, 255, 0.95);
-      --tag-bg-subtle: rgba(0, 0, 0, 0.04);
+      --border: #e6e5e2;
+      --border-strong: #cfcdc7;
+      --topbar-bg: rgba(255, 255, 255, 0.96);
+      --tag-bg-subtle: rgba(255, 255, 255, 0.8);
 
       --habis-accent: #d93025;
       --habis-bg: #fff3f2;
@@ -50,13 +45,6 @@
       --closed-border: #b7dfc4;
       --closed-dot: #1e8e3e;
 
-      /* Warna Kelurahan (Light Mode) */
-      --kel-0-bg: #e6f4f1; --kel-0-text: #0f5f53; --kel-0-border: #b3e0d8; --kel-0-active: #0f766e;
-      --kel-1-bg: #f3e8ff; --kel-1-text: #6b21a8; --kel-1-border: #d8b4fe; --kel-1-active: #7e22ce;
-      --kel-2-bg: #fef3c7; --kel-2-text: #92400e; --kel-2-border: #fcd34d; --kel-2-active: #b45309;
-      --kel-3-bg: #e0f2fe; --kel-3-text: #075985; --kel-3-border: #7dd3fc; --kel-3-active: #0369a1;
-
-      /* Warna PPJU (Light Mode) */
       --ppju-0-bg: #e0e7ff; --ppju-0-text: #3730a3; --ppju-0-border: #c7d2fe; --ppju-0-active: #4338ca;
       --ppju-1-bg: #ffe4e6; --ppju-1-text: #9f1239; --ppju-1-border: #fecdd3; --ppju-1-active: #be123c;
       --ppju-2-bg: #dcfce7; --ppju-2-text: #166534; --ppju-2-border: #bbf7d0; --ppju-2-active: #15803d;
@@ -74,8 +62,6 @@
       --text-light: #6f6e69;
       --border: #2f2f2f;
       --border-strong: #404040;
-      --btn-dark: #ededed;
-      --btn-dark-hover: #ffffff;
       --topbar-bg: rgba(25, 25, 25, 0.95);
       --tag-bg-subtle: rgba(255, 255, 255, 0.08);
 
@@ -102,13 +88,6 @@
       --closed-border: #274f35;
       --closed-dot: #3fb950;
 
-      /* Warna Kelurahan (Dark Mode) */
-      --kel-0-bg: #162e2c; --kel-0-text: #5eead4; --kel-0-border: #1f4f4b; --kel-0-active: #0d9488;
-      --kel-1-bg: #2b1d3d; --kel-1-text: #d8b4fe; --kel-1-border: #4c2d73; --kel-1-active: #9333ea;
-      --kel-2-bg: #332711; --kel-2-text: #fcd34d; --kel-2-border: #5c4519; --kel-2-active: #d97706;
-      --kel-3-bg: #162a3a; --kel-3-text: #7dd3fc; --kel-3-border: #1e4b6d; --kel-3-active: #0284c7;
-
-      /* Warna PPJU (Dark Mode) */
       --ppju-0-bg: #1e2347; --ppju-0-text: #a5b4fc; --ppju-0-border: #373f85; --ppju-0-active: #4f46e5;
       --ppju-1-bg: #3d1822; --ppju-1-text: #fda4af; --ppju-1-border: #6e2638; --ppju-1-active: #e11d48;
       --ppju-2-bg: #143322; --ppju-2-text: #86efac; --ppju-2-border: #22593a; --ppju-2-active: #16a34a;
@@ -143,21 +122,8 @@
       color: var(--text-muted);
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-      margin-left: 8px;
-    }
+    .topbar-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-left: 8px; }
 
     .theme-toggle {
       display: inline-flex;
@@ -171,13 +137,6 @@
       border-radius: 6px;
       cursor: pointer;
       font-size: 0.92rem;
-      line-height: 1;
-      transition: background-color 0.15s, border-color 0.15s;
-    }
-
-    .theme-toggle:hover {
-      background: var(--bg-hover);
-      border-color: var(--border-strong);
     }
 
     .topbar-back {
@@ -186,71 +145,21 @@
       justify-content: center;
       width: 28px;
       height: 28px;
-      margin-left: -4px;
       border: none;
       background: transparent;
       color: var(--text);
       font-size: 1.15rem;
-      line-height: 1;
       border-radius: 6px;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.15s;
     }
 
-    .topbar-back:hover { background-color: var(--bg-hover); }
+    .breadcrumb { display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .breadcrumb-current { color: var(--text); font-weight: 600; }
+    .topbar-status { font-size: 0.72rem; color: var(--text-light); }
 
-    .breadcrumb {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
-    }
-
-    .breadcrumb-current {
-      color: var(--text);
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .topbar-status {
-      font-size: 0.72rem;
-      color: var(--text-light);
-      display: none;
-    }
-
-    @media (min-width: 480px) {
-      .topbar-status { display: inline; }
-    }
-
-    .page {
-      width: 100%;
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 16px 12px 44px;
-    }
-
-    .page-icon {
-      font-size: 1.5rem;
-      line-height: 1;
-      margin-bottom: 6px;
-      user-select: none;
-    }
-
-    .page-title {
-      font-size: 1.28rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      line-height: 1.22;
-      margin-bottom: 12px;
-      word-break: break-word;
-    }
-
+    .page { width: 100%; max-width: 880px; margin: 0 auto; padding: 16px 12px 44px; }
+    .page-icon { font-size: 1.5rem; line-height: 1; margin-bottom: 6px; }
+    .page-title { font-size: 1.28rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text); line-height: 1.22; margin-bottom: 12px; word-break: break-word; }
     .hidden { display: none !important; }
 
     .callout {
@@ -266,13 +175,8 @@
       margin-bottom: 12px;
     }
 
-    .callout-error {
-      background: var(--habis-bg);
-      border-color: var(--habis-border);
-      color: var(--habis-badge-text);
-    }
+    .callout-error { background: var(--habis-bg); border-color: var(--habis-border); color: var(--habis-badge-text); }
 
-    /* Baris Sumber Data + Refresh */
     .controls-panel {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -284,16 +188,10 @@
       gap: 10px;
     }
 
-    .source-row {
-      display: flex;
-      align-items: stretch;
-      gap: 8px;
-    }
-
+    .source-row { display: flex; align-items: stretch; gap: 8px; }
     .source-row select { flex: 1; min-width: 0; }
 
-    select,
-    .search-input {
+    select, .search-input {
       width: 100%;
       padding: 9px 11px;
       font-size: 0.88rem;
@@ -303,26 +201,6 @@
       border: 1px solid var(--border-strong);
       border-radius: 6px;
       outline: none;
-      transition: border-color 0.15s, background-color 0.15s;
-    }
-
-    select:hover:not(:disabled),
-    .search-input:hover:not(:disabled) {
-      background-color: var(--bg-sidebar);
-    }
-
-    select:focus,
-    .search-input:focus {
-      border-color: var(--sisa-accent);
-      box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
-      background-color: var(--bg);
-    }
-
-    select:disabled,
-    .search-input:disabled {
-      background-color: var(--bg-sidebar);
-      color: var(--text-light);
-      cursor: not-allowed;
     }
 
     .btn-refresh {
@@ -331,7 +209,7 @@
       justify-content: center;
       gap: 5px;
       min-width: 40px;
-      padding: 0 10px;
+      padding: 0 12px;
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 600;
@@ -340,711 +218,199 @@
       border: 1px solid var(--border-strong);
       border-radius: 6px;
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.15s, opacity 0.15s;
     }
-
-    .refresh-text { display: none; }
     .btn-refresh:hover:not(:disabled) { background-color: var(--bg-hover); }
     .btn-refresh:disabled { opacity: 0.4; cursor: not-allowed; }
-    .refresh-icon { display: inline-block; font-size: 1rem; line-height: 1; }
     .btn-refresh.loading .refresh-icon { animation: spin 0.9s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .source-status {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: -4px;
-    }
-
+    .source-status { font-size: 0.76rem; color: var(--text-muted); margin-top: -4px; }
     .source-status.error { color: var(--habis-badge-text); font-weight: 500; }
 
     .search-wrap { position: relative; }
     .search-input { padding-left: 32px; padding-right: 32px; }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; color: var(--text-light); pointer-events: none; }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border: none; background: transparent; color: var(--text-light); cursor: pointer; }
 
-    .search-icon {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.85rem;
-      color: var(--text-light);
-      pointer-events: none;
-    }
+    .filter-rows { display: flex; flex-direction: column; gap: 7px; }
+    .pill-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .pill-group-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); min-width: 58px; }
 
-    .search-clear {
-      position: absolute;
-      right: 6px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
-      border: none;
-      background: transparent;
-      color: var(--text-light);
-      font-size: 1.05rem;
-      line-height: 1;
-      border-radius: 4px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .search-clear:hover { background: var(--bg-hover); color: var(--text); }
-
-    /* Helper filter pills */
-    .filter-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-top: 2px;
-    }
-
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .pill-group-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0.01em;
-      min-width: 60px;
-    }
-
-    /* Tombol reset ikon kecil di sebelah kiri pill */
     .pill-reset-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-sidebar);
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.12s, color 0.12s, border-color 0.12s, opacity 0.12s;
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--bg-sidebar);
+      color: var(--text-muted); font-size: 0.78rem; cursor: pointer;
     }
-
-    .pill-reset-icon:hover:not(:disabled) {
-      background: var(--bg-hover);
-      color: var(--text);
-      border-color: var(--text-muted);
-    }
-
-    .pill-reset-icon:disabled {
-      opacity: 0.3;
-      cursor: default;
-    }
-
-    .loc-card-title-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .loc-card-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.32;
-      word-break: break-word;
-    }
-
-    .loc-item-note {
-      font-size: 0.68rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      opacity: 0.72;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
+    .pill-reset-icon:disabled { opacity: 0.3; cursor: default; }
 
     .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.12s, color 0.12s, border-color 0.12s, transform 0.08s;
-      user-select: none;
-      line-height: 1.35;
-      font-variant-numeric: tabular-nums;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: inherit; font-size: 0.72rem; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+      cursor: pointer; user-select: none; line-height: 1.35;
+      background: var(--bg-sidebar); color: var(--text-muted);
     }
+    .pill-btn:hover { background: var(--bg-hover); color: var(--text); border-color: var(--border-strong); }
+    .pill-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: currentColor; opacity: 0.65; }
 
-    .pill-btn:active { transform: scale(0.96); }
-    .pill-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .status-running.active { background: var(--sisa-accent); color: #fff; border-color: var(--sisa-accent); }
+    .status-closed.active { background: var(--closed-dot); color: #fff; border-color: var(--closed-dot); }
+    .ppju-color-0.active { background: var(--ppju-0-active); color: #fff; border-color: var(--ppju-0-active); }
+    .ppju-color-1.active { background: var(--ppju-1-active); color: #fff; border-color: var(--ppju-1-active); }
+    .ppju-color-2.active { background: var(--ppju-2-active); color: #fff; border-color: var(--ppju-2-active); }
+    .ppju-color-3.active { background: var(--ppju-3-active); color: #fff; border-color: var(--ppju-3-active); }
+    .filter-habis.active { background: var(--habis-accent); color: #fff; border-color: var(--habis-accent); }
+    .filter-sisa.active { background: var(--sisa-accent); color: #fff; border-color: var(--sisa-accent); }
+    .filter-utuh.active { background: var(--utuh-accent); color: #fff; border-color: var(--utuh-accent); }
+    .pill-btn.active .pill-dot { background: #fff; opacity: 1; }
 
-    /* Muted inactive filter pills so they are calm/neutral before being clicked */
-    .pill-btn:not(.active) {
-      background: var(--bg-sidebar);
-      color: var(--text-muted);
-      border-color: var(--border);
-    }
-
-    .pill-btn:not(.active):hover {
-      background: var(--bg-hover);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .pill-btn:not(.active) .pill-dot {
-      background: var(--text-light);
-    }
-
-    /* Status lokasi pills */
-    .status-running { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); border-color: var(--sisa-border); }
-    .status-running .pill-dot { background: var(--sisa-accent); }
-    .status-running.active { background: var(--sisa-accent); color: #ffffff; border-color: var(--sisa-accent); }
-    .status-running.active .pill-dot { background: #ffffff; }
-
-    .status-closed { background: var(--closed-bg); color: var(--closed-text); border-color: var(--closed-border); }
-    .status-closed .pill-dot { background: var(--closed-dot); }
-    .status-closed.active { background: var(--closed-dot); color: #ffffff; border-color: var(--closed-dot); }
-    .status-closed.active .pill-dot { background: #ffffff; }
-
-    /* Kelurahan color classes */
-    .kel-color-0 { background: var(--kel-0-bg); color: var(--kel-0-text); border-color: var(--kel-0-border); }
-    .kel-color-0 .pill-dot { background: var(--kel-0-active); }
-    .kel-color-0.active { background: var(--kel-0-active); color: #ffffff; border-color: var(--kel-0-active); }
-    .kel-color-0.active .pill-dot { background: #ffffff; }
-
-    .kel-color-1 { background: var(--kel-1-bg); color: var(--kel-1-text); border-color: var(--kel-1-border); }
-    .kel-color-1 .pill-dot { background: var(--kel-1-active); }
-    .kel-color-1.active { background: var(--kel-1-active); color: #ffffff; border-color: var(--kel-1-active); }
-    .kel-color-1.active .pill-dot { background: #ffffff; }
-
-    .kel-color-2 { background: var(--kel-2-bg); color: var(--kel-2-text); border-color: var(--kel-2-border); }
-    .kel-color-2 .pill-dot { background: var(--kel-2-active); }
-    .kel-color-2.active { background: var(--kel-2-active); color: #ffffff; border-color: var(--kel-2-active); }
-    .kel-color-2.active .pill-dot { background: #ffffff; }
-
-    .kel-color-3 { background: var(--kel-3-bg); color: var(--kel-3-text); border-color: var(--kel-3-border); }
-    .kel-color-3 .pill-dot { background: var(--kel-3-active); }
-    .kel-color-3.active { background: var(--kel-3-active); color: #ffffff; border-color: var(--kel-3-active); }
-    .kel-color-3.active .pill-dot { background: #ffffff; }
-
-    /* PPJU color classes */
-    .ppju-color-0 { background: var(--ppju-0-bg); color: var(--ppju-0-text); border-color: var(--ppju-0-border); }
-    .ppju-color-0 .pill-dot { background: var(--ppju-0-active); }
-    .ppju-color-0.active { background: var(--ppju-0-active); color: #ffffff; border-color: var(--ppju-0-active); }
-    .ppju-color-0.active .pill-dot { background: #ffffff; }
-
-    .ppju-color-1 { background: var(--ppju-1-bg); color: var(--ppju-1-text); border-color: var(--ppju-1-border); }
-    .ppju-color-1 .pill-dot { background: var(--ppju-1-active); }
-    .ppju-color-1.active { background: var(--ppju-1-active); color: #ffffff; border-color: var(--ppju-1-active); }
-    .ppju-color-1.active .pill-dot { background: #ffffff; }
-
-    .ppju-color-2 { background: var(--ppju-2-bg); color: var(--ppju-2-text); border-color: var(--ppju-2-border); }
-    .ppju-color-2 .pill-dot { background: var(--ppju-2-active); }
-    .ppju-color-2.active { background: var(--ppju-2-active); color: #ffffff; border-color: var(--ppju-2-active); }
-    .ppju-color-2.active .pill-dot { background: #ffffff; }
-
-    .ppju-color-3 { background: var(--ppju-3-bg); color: var(--ppju-3-text); border-color: var(--ppju-3-border); }
-    .ppju-color-3 .pill-dot { background: var(--ppju-3-active); }
-    .ppju-color-3.active { background: var(--ppju-3-active); color: #ffffff; border-color: var(--ppju-3-active); }
-    .ppju-color-3.active .pill-dot { background: #ffffff; }
-
-    /* Baris ringkasan + reset filter */
-    .dir-meta-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .dir-stats {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 6px;
-    }
-
+    .dir-meta-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 0.78rem; color: var(--text-muted); }
+    .dir-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
     .stat-total { color: var(--text); font-weight: 700; }
     .stat-running { color: var(--sisa-badge-text); font-weight: 600; }
     .stat-closed { color: var(--closed-text); font-weight: 600; }
-    .stat-sep { color: var(--text-light); }
+    .reset-link { border: none; background: transparent; color: var(--sisa-accent); font-weight: 600; cursor: pointer; }
 
-    .reset-link {
-      border: none;
-      background: transparent;
-      color: var(--sisa-accent);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      padding: 2px 4px;
-      border-radius: 4px;
-    }
-
-    .reset-link:hover { background: var(--bg-hover); }
-
-    /* Daftar Kartu Lokasi (Direct Directory) */
-    .location-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .location-list { display: flex; flex-direction: column; gap: 8px; }
     .loc-card {
-      width: 100%;
-      text-align: left;
-      font-family: inherit;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--sisa-accent);
-      border-radius: 8px;
-      padding: 10px 12px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: background-color 0.14s, border-color 0.14s, transform 0.08s;
-      box-shadow: 0 1px 2px rgba(15, 15, 15, 0.03);
+      width: 100%; text-align: left; font-family: inherit;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-left: 4px solid var(--sisa-accent); border-radius: 8px;
+      padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
     }
-
     .loc-card.is-closed { border-left-color: var(--closed-dot); }
     .loc-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
-    .loc-card:active { transform: scale(0.99); }
+    .loc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .loc-card-title { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .loc-item-count { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); opacity: 0.72; margin-left: 4px; }
+    .loc-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-muted); }
+    .loc-date { margin-left: auto; color: var(--text-light); }
 
-    .loc-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .mini-badge { font-size: 0.65rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; border: 1px solid transparent; }
+    .ppju-color-0 { background: var(--ppju-0-bg); color: var(--ppju-0-text); border-color: var(--ppju-0-border); }
+    .ppju-color-1 { background: var(--ppju-1-bg); color: var(--ppju-1-text); border-color: var(--ppju-1-border); }
+    .ppju-color-2 { background: var(--ppju-2-bg); color: var(--ppju-2-text); border-color: var(--ppju-2-border); }
+    .ppju-color-3 { background: var(--ppju-3-bg); color: var(--ppju-3-text); border-color: var(--ppju-3-border); }
 
-    .loc-card-title {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.32;
-      word-break: break-word;
-    }
+    .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 4px; font-size: 0.69rem; font-weight: 700; white-space: nowrap; }
+    .tag-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .tag-running { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
+    .tag-running .tag-dot { background: var(--sisa-accent); }
+    .tag-closed { background: var(--closed-bg); color: var(--closed-text); }
+    .tag-closed .tag-dot { background: var(--closed-dot); }
+    .tag-habis { background: var(--habis-badge-bg); color: var(--habis-badge-text); }
+    .tag-habis .tag-dot { background: var(--habis-accent); }
+    .tag-sisa { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
+    .tag-sisa .tag-dot { background: var(--sisa-accent); }
+    .tag-utuh { background: var(--utuh-badge-bg); color: var(--utuh-badge-text); }
+    .tag-utuh .tag-dot { background: var(--utuh-accent); }
 
-    .loc-card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
+    .empty-box { border: 1px dashed var(--border-strong); border-radius: 6px; padding: 20px; text-align: center; font-size: 0.85rem; color: var(--text-muted); background: var(--bg-sidebar); }
 
-    .mini-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-
-    .loc-date {
-      font-size: 0.72rem;
-      color: var(--text-light);
-      font-variant-numeric: tabular-nums;
-      margin-left: auto;
-    }
-
-    /* Tag status umum */
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-size: 0.69rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      line-height: 1.35;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .tag-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-    .tag-running { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
-    .tag-running .tag-dot { background-color: var(--sisa-accent); }
-    .tag-closed { background-color: var(--closed-bg); color: var(--closed-text); }
-    .tag-closed .tag-dot { background-color: var(--closed-dot); }
-    .tag-habis { background-color: var(--habis-badge-bg); color: var(--habis-badge-text); }
-    .tag-habis .tag-dot { background-color: var(--habis-accent); }
-    .tag-sisa { background-color: var(--sisa-badge-bg); color: var(--sisa-badge-text); }
-    .tag-sisa .tag-dot { background-color: var(--sisa-accent); }
-    .tag-utuh { background-color: var(--utuh-badge-bg); color: var(--utuh-badge-text); }
-    .tag-utuh .tag-dot { background-color: var(--utuh-accent); }
-
-    /* JENDELA 2: DETAIL (Small-session overlay / framed sub-session) */
+    /* Overlay Jendela 2 (Small Session) */
     .detail-overlay {
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(3px);
       display: flex;
+      align-items: center;
       justify-content: center;
-      align-items: flex-start;
       padding: 12px;
-      overflow-y: auto;
     }
 
     .detail-sheet {
       width: 100%;
-      max-width: 860px;
-      max-height: calc(100vh - 24px);
+      max-width: 880px;
+      max-height: 92vh;
       background: var(--bg);
       border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
     }
 
-    .detail-sticky-header {
-      position: sticky;
-      top: 0;
-      z-index: 15;
-      background: var(--topbar-bg);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .detail-sticky-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .detail-nav-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .detail-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 500;
-      cursor: pointer;
-      min-width: 0;
-      max-width: 48%;
-      transition: background-color 0.14s, color 0.14s, border-color 0.14s, opacity 0.14s;
-    }
-
-    .detail-nav-btn:hover:not(:disabled) {
-      background: var(--bg-hover);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .detail-nav-btn:disabled {
-      opacity: 0.3;
-      cursor: default;
-    }
-
-    .detail-nav-arrow {
-      font-size: 0.9rem;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .detail-nav-label {
-      opacity: 0.7;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .detail-close-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-sidebar);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.14s, border-color 0.14s;
-    }
-
-    .detail-close-btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--text-muted);
-    }
-
-    .detail-sticky-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .detail-scroll-body {
-      padding: 14px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .detail-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .detail-head .page-title { margin-bottom: 0; }
-
-    .properties-compact {
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
-    }
-
-    .prop-line-primary {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .prop-line-dates {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 12px;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .prop-date-label { color: var(--text-light); font-weight: 500; }
-    .prop-date-val { color: var(--text); font-weight: 600; }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .section-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
-
-    .section-count {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-body);
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border);
-      padding: 1px 8px;
-      border-radius: 999px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .filter-habis { background: var(--habis-badge-bg); color: var(--habis-badge-text); border-color: var(--habis-border); }
-    .filter-habis .pill-dot { background: var(--habis-accent); }
-    .filter-habis.active { background: var(--habis-accent); color: #ffffff; border-color: var(--habis-accent); }
-    .filter-habis.active .pill-dot { background: #ffffff; }
-
-    .filter-sisa { background: var(--sisa-badge-bg); color: var(--sisa-badge-text); border-color: var(--sisa-border); }
-    .filter-sisa .pill-dot { background: var(--sisa-accent); }
-    .filter-sisa.active { background: var(--sisa-accent); color: #ffffff; border-color: var(--sisa-accent); }
-    .filter-sisa.active .pill-dot { background: #ffffff; }
-
-    .filter-utuh { background: var(--utuh-badge-bg); color: var(--utuh-badge-text); border-color: var(--utuh-border); }
-    .filter-utuh .pill-dot { background: var(--utuh-accent); }
-    .filter-utuh.active { background: var(--utuh-accent); color: #ffffff; border-color: var(--utuh-accent); }
-    .filter-utuh.active .pill-dot { background: #ffffff; }
-
-    /* OPSI A: KARTU BERSIH MATERIAL */
-    .material-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .mat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--utuh-accent);
-      border-radius: 7px;
-      overflow: hidden;
-      box-shadow: 0 1px 2px rgba(15, 15, 15, 0.04);
-    }
-
-    .mat-card.state-habis { border-left-color: var(--habis-accent); }
-    .mat-card.state-sisa { border-left-color: var(--sisa-accent); }
-    .mat-card.state-utuh { border-left-color: var(--utuh-accent); }
-
-    .mat-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 8px 10px 6px;
-    }
-
-    .mat-card-title {
-      font-size: 0.87rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.3;
-      word-break: break-word;
-    }
-
-    .mat-unit-inline {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .mat-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 2px 10px 8px;
-      gap: 6px;
-    }
-
-    .metric-cell { min-width: 0; display: flex; flex-direction: column; }
-
-    .metric-label {
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text-light);
-      line-height: 1.2;
-    }
-
-    .metric-value {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.25;
-    }
-
-    .mat-card.state-habis .metric-sisa { color: var(--habis-badge-text); }
-    .mat-card.state-sisa .metric-sisa { color: var(--sisa-badge-text); }
-    .mat-card.state-utuh .metric-take { color: var(--text-light); }
-
-    /* TABEL DESKTOP */
-    .table-wrap {
-      display: none;
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: auto;
-      max-height: 52vh;
-    }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-
-    thead th {
+    .detail-sticky-top {
       position: sticky;
       top: 0;
       z-index: 5;
-      background-color: var(--bg-sidebar);
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      text-align: left;
-      padding: 9px 11px;
-      border-bottom: 1px solid var(--border-strong);
-      border-right: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    thead th:last-child { border-right: none; }
-
-    tbody td {
-      padding: 9px 11px;
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      vertical-align: middle;
-      color: var(--text);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
+    .sheet-nav { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .loc-nav-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-sidebar); color: var(--text); font-family: inherit;
+      font-size: 0.74rem; font-weight: 600; cursor: pointer; max-width: 48%; min-width: 0;
+    }
+    .loc-nav-btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
+    .loc-nav-btn:disabled { opacity: 0.32; cursor: default; }
+    .loc-nav-label { opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .sheet-top-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .sheet-close-btn {
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1px solid var(--border-strong); background: var(--bg-sidebar);
+      color: var(--text); font-size: 1rem; line-height: 1; cursor: pointer;
+    }
+    .sheet-close-btn:hover { background: var(--bg-hover); }
+
+    .detail-scroll-body { overflow-y: auto; padding: 14px 12px 18px; }
+    .detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .detail-head .page-title { margin-bottom: 0; font-size: 1.2rem; }
+
+    .properties-compact {
+      padding: 10px 12px; margin-bottom: 12px;
+      background: var(--bg-sidebar); border: 1px solid var(--border);
+      border-radius: 7px; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem;
+    }
+    .prop-line-primary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
+    .prop-line-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: 0.78rem; }
+    .prop-date-label { color: var(--text-light); font-weight: 500; }
+    .prop-date-val { color: var(--text); font-weight: 600; }
+
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .section-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .section-count { font-size: 0.72rem; font-weight: 600; color: var(--text-body); background: var(--bg-sidebar); border: 1px solid var(--border); padding: 1px 8px; border-radius: 999px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+
+    .material-cards { display: flex; flex-direction: column; gap: 7px; }
+    .mat-card { background: var(--card-bg); border: 1px solid var(--border); border-left: 4px solid var(--utuh-accent); border-radius: 7px; overflow: hidden; }
+    .mat-card.state-habis { border-left-color: var(--habis-accent); }
+    .mat-card.state-sisa { border-left-color: var(--sisa-accent); }
+    .mat-card.state-utuh { border-left-color: var(--utuh-accent); }
+    .mat-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 10px 6px; }
+    .mat-card-title { font-size: 0.87rem; font-weight: 600; color: var(--text); line-height: 1.3; word-break: break-word; }
+    .mat-unit-inline { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+    .mat-metrics { display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px 10px 8px; gap: 6px; }
+    .metric-cell { min-width: 0; display: flex; flex-direction: column; }
+    .metric-label { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .metric-value { font-size: 0.98rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+
+    .table-wrap { display: none; width: 100%; border: 1px solid var(--border); border-radius: 6px; overflow: auto; max-height: 55vh; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    thead th {
+      position: sticky; top: 0; z-index: 2;
+      background-color: var(--bg-sidebar); color: var(--text-muted);
+      font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em;
+      text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); white-space: nowrap;
+    }
+    thead th:last-child { border-right: none; }
+    tbody td { padding: 9px 11px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); vertical-align: middle; color: var(--text); }
     tbody td:last-child { border-right: none; }
     tbody tr:last-child td { border-bottom: none; }
-
     tbody tr.state-habis { background-color: var(--habis-bg); }
     tbody tr.state-habis td:first-child { box-shadow: inset 4px 0 0 var(--habis-accent); }
     tbody tr.state-sisa { background-color: var(--sisa-bg); }
@@ -1055,62 +421,21 @@
     .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .center { text-align: center; white-space: nowrap; }
     .mat-name-cell { font-weight: 600; color: var(--text); }
-
-    .unit-tag {
-      background-color: var(--tag-bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-body);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 0.74rem;
-      font-weight: 500;
-    }
-
-    .empty-box {
-      border: 1px dashed var(--border-strong);
-      border-radius: 6px;
-      padding: 20px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      background: var(--bg-sidebar);
-    }
+    .unit-tag { background-color: var(--tag-bg-subtle); border: 1px solid var(--border); color: var(--text-body); padding: 1px 6px; border-radius: 4px; font-size: 0.74rem; font-weight: 500; }
 
     .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-      width: 100%;
-      background-color: var(--card-bg);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      margin-top: 16px;
-      transition: background-color 0.15s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: inherit; font-size: 0.86rem; font-weight: 600; padding: 9px 14px;
+      border-radius: 6px; cursor: pointer; background-color: var(--card-bg);
+      color: var(--text); border: 1px solid var(--border-strong); margin-top: 14px;
     }
-
     .btn-ghost:hover { background-color: var(--bg-hover); }
 
     @media (min-width: 640px) {
       .page { padding: 32px 24px 64px; }
       .page-title { font-size: 1.75rem; }
       .controls-panel { padding: 16px; }
-      .refresh-text { display: inline; }
-      .btn-refresh { padding: 0 12px; }
-      .properties-compact {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 16px;
-        font-size: 0.86rem;
-      }
-      .btn-ghost { width: auto; min-width: 210px; }
+      .detail-scroll-body { padding: 16px 20px 22px; }
       .material-cards { display: none; }
       .table-wrap { display: block; }
     }
@@ -1119,16 +444,16 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" id="topbarBackBtn" class="topbar-back hidden" title="Kembali ke Daftar Lokasi" aria-label="Kembali ke Daftar Lokasi">←</button>
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <button type="button" id="topbarBackBtn" class="topbar-back hidden" aria-label="Kembali">←</button>
+      <div class="breadcrumb">
         <span>Tracker Material</span>
         <span>/</span>
         <span id="breadcrumbCurrent" class="breadcrumb-current">Daftar Lokasi</span>
-      </nav>
+      </div>
     </div>
     <div class="topbar-right">
-      <span class="topbar-status">Read-only · Preview</span>
-      <button type="button" id="themeToggleBtn" class="theme-toggle" title="Ganti ke Light Mode" aria-label="Ganti tema">☀️</button>
+      <span class="topbar-status">SDA Cempaka Putih</span>
+      <button type="button" id="themeToggleBtn" class="theme-toggle" title="Ganti ke Light Mode" aria-label="Toggle tema">☀️</button>
     </div>
   </header>
 
@@ -1138,30 +463,27 @@
       <div class="page-icon">📋</div>
       <h1 class="page-title">Tracker Material SDA Cempaka Putih</h1>
 
-      <div id="loadingBox" class="callout hidden">
+      <div id="loadingBox" class="callout">
         <span>⏳</span>
         <span>Loading data, Mohon tunggu...</span>
       </div>
 
       <div id="errorBox" class="callout callout-error hidden"></div>
 
-      <div id="directoryContainer">
+      <div id="directoryContainer" class="hidden">
         <div class="controls-panel">
           <div class="source-row">
             <select id="sumberSelect" aria-label="Sumber Data">
-              <option value="2026">Data Tahun 2026</option>
-              <option value="2027">Data Tahun 2027</option>
+              <option value="">Pilih sumber data...</option>
             </select>
-            <button type="button" id="refreshBtn" class="btn-refresh" title="Tarik ulang data terbaru" aria-label="Refresh data">
+            <button type="button" id="refreshBtn" class="btn-refresh" disabled title="Tarik ulang data terbaru" aria-label="Refresh data">
               <span class="refresh-icon" aria-hidden="true">↻</span>
               <span class="refresh-text">Refresh</span>
             </button>
           </div>
-          <div id="sourceStatus" class="source-status" aria-live="polite">
-            Preview lokal: Data Tahun 2026 &amp; 2027 tersedia di dropdown
-          </div>
+          <div id="sourceStatus" class="source-status hidden" aria-live="polite"></div>
 
-          <div id="filterRows" class="filter-rows">
+          <div id="filterRows" class="filter-rows hidden">
             <div class="pill-group" role="group" aria-label="Filter Status Lokasi">
               <span class="pill-group-label">Status</span>
               <button type="button" id="resetStatusBtn" class="pill-reset-icon" title="Reset filter Status" aria-label="Reset filter Status" disabled>↺</button>
@@ -1173,7 +495,7 @@
               </button>
             </div>
 
-            <div id="ppjuFilterGroup" class="pill-group" role="group" aria-label="Filter PPJU">
+            <div id="ppjuFilterGroup" class="pill-group hidden" role="group" aria-label="Filter PPJU">
               <span class="pill-group-label">PPJU</span>
               <button type="button" id="resetPpjuBtn" class="pill-reset-icon" title="Reset filter PPJU" aria-label="Reset filter PPJU" disabled>↺</button>
               <div id="ppjuPills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
@@ -1189,12 +511,13 @@
               placeholder="Ketik alamat...."
               autocomplete="off"
               enterkeyhint="done"
+              disabled
             />
             <button type="button" id="clearSearchBtn" class="search-clear hidden" aria-label="Hapus pencarian">×</button>
           </div>
         </div>
 
-        <div id="dirMetaBar" class="dir-meta-bar">
+        <div id="dirMetaBar" class="dir-meta-bar hidden">
           <div id="dirStats" class="dir-stats"></div>
           <button type="button" id="resetFilterBtn" class="reset-link hidden">Reset semua</button>
         </div>
@@ -1203,170 +526,102 @@
         <div id="emptyLocationBox" class="empty-box hidden">Tidak ada lokasi yang cocok dengan filter atau pencarian.</div>
       </div>
     </section>
+  </main>
 
-    <!-- JENDELA 2: DETAIL STATUS & MATERIAL (Small Session Overlay) -->
-    <section id="session2" class="detail-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detailAlamat">
-      <div class="detail-sheet">
-        <div class="detail-sticky-header">
-          <div class="detail-sticky-left">
-            <div class="detail-nav-group">
-              <button type="button" id="prevLocBtn" class="detail-nav-btn" aria-label="Lokasi sebelumnya">
-                <span class="detail-nav-arrow">‹</span>
-                <span id="prevLocLabel" class="detail-nav-label">-</span>
-              </button>
-              <button type="button" id="nextLocBtn" class="detail-nav-btn" aria-label="Lokasi berikutnya">
-                <span id="nextLocLabel" class="detail-nav-label">-</span>
-                <span class="detail-nav-arrow">›</span>
-              </button>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <span id="detailStatus" class="tag tag-running">
-              <span class="tag-dot"></span>
-              <span id="detailStatusText">Berjalan</span>
-            </span>
-            <button type="button" id="sheetCloseIconBtn" class="detail-close-btn" title="Tutup" aria-label="Tutup detail">×</button>
-          </div>
-        </div>
-
-        <div class="detail-scroll-body">
-          <div class="detail-head">
-            <h1 id="detailAlamat" class="page-title">-</h1>
-          </div>
-
-          <div class="properties-compact">
-            <div class="prop-line-primary">
-              <span id="detailSumber">-</span>
-              <span id="detailPpjuBadge" class="mini-badge ppju-color-0 hidden">-</span>
-            </div>
-            <div class="prop-line-dates">
-              <span><span class="prop-date-label">Mulai:</span> <span id="detailMulai" class="prop-date-val">-</span></span>
-              <span><span class="prop-date-label">Selesai:</span> <span id="detailSelesai" class="prop-date-val">-</span></span>
-            </div>
-          </div>
-
-          <div class="section-header">
-            <span class="section-title">Rincian Material</span>
-            <span id="rowCount" class="section-count">0 item</span>
-          </div>
-
-          <!-- Filter pill diurutkan: Utuh -> Ada Sisa -> Habis -->
-          <div class="filter-bar" role="group" aria-label="Filter status material">
-            <button type="button" id="resetMatBtn" class="pill-reset-icon" title="Reset filter status material" aria-label="Reset filter status material" disabled>↺</button>
-            <button type="button" class="pill-btn filter-utuh" data-mat-filter="utuh">
-              <span class="pill-dot"></span>Utuh (<span id="countUtuh">0</span>)
-            </button>
-            <button type="button" class="pill-btn filter-sisa" data-mat-filter="sisa">
-              <span class="pill-dot"></span>Ada Sisa (<span id="countSisa">0</span>)
-            </button>
-            <button type="button" class="pill-btn filter-habis" data-mat-filter="habis">
-              <span class="pill-dot"></span>Habis (<span id="countHabis">0</span>)
-            </button>
-          </div>
-
-          <div id="materialCards" class="material-cards"></div>
-
-          <div id="desktopTableWrap" class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th class="center">No</th>
-                  <th>Material</th>
-                  <th class="num">RAB</th>
-                  <th class="num">Diambil</th>
-                  <th class="num">Sisa</th>
-                  <th class="center">Satuan</th>
-                  <th class="center">Status</th>
-                </tr>
-              </thead>
-              <tbody id="materialTableBody"></tbody>
-            </table>
-          </div>
-
-          <div id="emptyMaterialBox" class="empty-box hidden">
-            Belum ada data material pada lokasi ini.
-          </div>
-
-          <button type="button" id="backBtn" class="btn-ghost">
-            ← Kembali ke Daftar Lokasi
+  <!-- JENDELA 2: OVERLAY DETAIL STATUS & MATERIAL -->
+  <div id="session2" class="detail-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detailAlamat">
+    <div class="detail-sheet">
+      <div class="detail-sticky-top">
+        <div class="sheet-nav">
+          <button type="button" id="prevLocBtn" class="loc-nav-btn" title="Lokasi sebelumnya">
+            <span>‹</span>
+            <span id="prevLocLabel" class="loc-nav-label">Sebelumnya</span>
+          </button>
+          <button type="button" id="nextLocBtn" class="loc-nav-btn" title="Lokasi berikutnya">
+            <span id="nextLocLabel" class="loc-nav-label">Berikutnya</span>
+            <span>›</span>
           </button>
         </div>
+        <div class="sheet-top-right">
+          <span id="detailStatus" class="tag tag-running">
+            <span class="tag-dot"></span>
+            <span id="detailStatusText">Berjalan</span>
+          </span>
+          <button type="button" id="sheetCloseIconBtn" class="sheet-close-btn" title="Tutup" aria-label="Tutup">×</button>
+        </div>
       </div>
-    </section>
-  </main>
+
+      <div class="detail-scroll-body">
+        <div class="detail-head">
+          <h1 id="detailAlamat" class="page-title">-</h1>
+        </div>
+
+        <div class="properties-compact">
+          <div class="prop-line-primary">
+            <span id="detailSumber">-</span>
+            <span id="detailPpjuBadge" class="mini-badge ppju-color-0 hidden">-</span>
+          </div>
+          <div class="prop-line-dates">
+            <span><span class="prop-date-label">Mulai:</span> <span id="detailMulai" class="prop-date-val">-</span></span>
+            <span><span class="prop-date-label">Selesai:</span> <span id="detailSelesai" class="prop-date-val">-</span></span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="section-title">Rincian Material</span>
+          <span id="rowCount" class="section-count">0 item</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter status material">
+          <button type="button" id="resetMatBtn" class="pill-reset-icon" title="Reset filter status material" aria-label="Reset filter status material" disabled>↺</button>
+          <button type="button" class="pill-btn filter-utuh" data-mat-filter="utuh">
+            <span class="pill-dot"></span>Utuh (<span id="countUtuh">0</span>)
+          </button>
+          <button type="button" class="pill-btn filter-sisa" data-mat-filter="sisa">
+            <span class="pill-dot"></span>Ada Sisa (<span id="countSisa">0</span>)
+          </button>
+          <button type="button" class="pill-btn filter-habis" data-mat-filter="habis">
+            <span class="pill-dot"></span>Habis (<span id="countHabis">0</span>)
+          </button>
+        </div>
+
+        <div id="materialCards" class="material-cards"></div>
+
+        <div id="desktopTableWrap" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">No</th>
+                <th>Material</th>
+                <th class="num">RAB</th>
+                <th class="num">Diambil</th>
+                <th class="num">Sisa</th>
+                <th class="center">Satuan</th>
+                <th class="center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="materialTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyMaterialBox" class="empty-box hidden">
+          Belum ada data material pada lokasi ini.
+        </div>
+
+        <button type="button" id="backBtn" class="btn-ghost">← Tutup &amp; Kembali</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     // Urutan prioritas status material: Utuh -> Ada Sisa -> Habis
     const stateOrder = { utuh: 0, sisa: 1, habis: 2 };
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw3MhKN-TbEO3OUDbdBJuRWkAInqpTjnlfQMAb5GPNKKeWvW8TGgJL2IaWnlWFJFcCx/exec';
 
-    // Daftar sumber data (2026 & 2027)
-    let sourceList = [
-      { key: '2026', label: 'Data Tahun 2026' },
-      { key: '2027', label: 'Data Tahun 2027' }
-    ];
-
-    // Data sampel untuk masing-masing tahun
-    const sampleDataBySource = {
-      '2026': [
-        // 1. Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04 (1 Ada Sisa + 7 Utuh)
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '1', material: 'Karung Plastik', rab: '1699', take: '1000', sisa: '699', satuan: 'lbr' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '2', material: 'U-Ditch 60×60×120', rab: '93', take: '0', sisa: '93', satuan: 'bh' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '3', material: 'Tutup U-Ditch 60×60 HD', rab: '186', take: '0', sisa: '186', satuan: 'bh' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '4', material: 'Semen (50 kg)', rab: '56', take: '0', sisa: '56', satuan: 'zak' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '5', material: 'Batu Pecah 1/2', rab: '6,5', take: '0', sisa: '6,5', satuan: 'm³' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '6', material: 'Pasir Pasang', rab: '10', take: '0', sisa: '10', satuan: 'm³' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '7', material: 'Pasir Beton', rab: '5', take: '0', sisa: '5', satuan: 'm³' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 11, Rt 08,13 Rw 04', kelurahan: 'Cempaka Putih Barat', mulai: '28/12/2026', selesai: '-', no: '8', material: 'Pipa 2"', rab: '3', take: '0', sisa: '3', satuan: 'btg' },
-
-        // 2. Jl. Cempaka Putih Tengah 6, Rw 05
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '1', material: 'Semen (50 kg)', rab: '40', take: '40', sisa: '0', satuan: 'zak' },
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '2', material: 'Pasir Pasang', rab: '12', take: '8', sisa: '4', satuan: 'm³' },
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '3', material: 'U-Ditch 40×40×120', rab: '25', take: '0', sisa: '25', satuan: 'bh' },
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Tengah 6, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '27/12/2026', selesai: '-', no: '4', material: 'Karung Plastik', rab: '500', take: '500', sisa: '0', satuan: 'lbr' },
-
-        // 3. Jl. Gg. Baru, Rw 03
-        { ppju: 'Karso', alamat: 'Jl. Gg. Baru, Rw 03', kelurahan: 'Rawasari', mulai: '25/12/2026', selesai: '-', no: '1', material: 'Semen (50 kg)', rab: '30', take: '30', sisa: '0', satuan: 'zak' },
-        { ppju: 'Karso', alamat: 'Jl. Gg. Baru, Rw 03', kelurahan: 'Rawasari', mulai: '25/12/2026', selesai: '-', no: '2', material: 'Pasir Beton', rab: '8', take: '5', sisa: '3', satuan: 'm³' },
-        { ppju: 'Karso', alamat: 'Jl. Gg. Baru, Rw 03', kelurahan: 'Rawasari', mulai: '25/12/2026', selesai: '-', no: '3', material: 'Pipa 4"', rab: '10', take: '0', sisa: '10', satuan: 'btg' },
-
-        // 4. Jl. Cempaka Putih Barat 19, Rt 06 Rw 11
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 19, Rt 06 Rw 11', kelurahan: 'Cempaka Putih Barat', mulai: '07/12/2026', selesai: '-', no: '1', material: 'U-Ditch 60×60×120', rab: '30', take: '15', sisa: '15', satuan: 'bh' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 19, Rt 06 Rw 11', kelurahan: 'Cempaka Putih Barat', mulai: '07/12/2026', selesai: '-', no: '2', material: 'Semen (50 kg)', rab: '20', take: '0', sisa: '20', satuan: 'zak' },
-        { ppju: 'Slamet', alamat: 'Jl. Cempaka Putih Barat 19, Rt 06 Rw 11', kelurahan: 'Cempaka Putih Barat', mulai: '07/12/2026', selesai: '-', no: '3', material: 'Karung Plastik', rab: '300', take: '300', sisa: '0', satuan: 'lbr' },
-
-        // 5. Jl. Cempaka Putih Timur 17, Rt 07 & 08, Rw 03
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Timur 17, Rt 07 & 08, Rw 03', kelurahan: 'Cempaka Putih Timur', mulai: '25/11/2026', selesai: '-', no: '1', material: 'Batu Pecah 1/2', rab: '10', take: '4', sisa: '6', satuan: 'm³' },
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Timur 17, Rt 07 & 08, Rw 03', kelurahan: 'Cempaka Putih Timur', mulai: '25/11/2026', selesai: '-', no: '2', material: 'Pasir Pasang', rab: '15', take: '0', sisa: '15', satuan: 'm³' },
-
-        // 6. Jl. Jati Rawasari, Rw 13
-        { ppju: 'Slamet', alamat: 'Jl. Jati Rawasari, Rw 13', kelurahan: 'Cempaka Putih Barat', mulai: '12/11/2026', selesai: '-', no: '1', material: 'Tutup U-Ditch 60×60 HD', rab: '24', take: '10', sisa: '14', satuan: 'bh' },
-        { ppju: 'Slamet', alamat: 'Jl. Jati Rawasari, Rw 13', kelurahan: 'Cempaka Putih Barat', mulai: '12/11/2026', selesai: '-', no: '2', material: 'Semen (50 kg)', rab: '18', take: '18', sisa: '0', satuan: 'zak' },
-
-        // 7. Jl. Rawasari Timur Rw 01 (Selesai)
-        { ppju: 'Karso', alamat: 'Jl. Rawasari Timur Rw 01', kelurahan: 'Cempaka Putih Timur', mulai: '20/11/2026', selesai: '07/12/2026', no: '1', material: 'Semen (50 kg)', rab: '50', take: '50', sisa: '0', satuan: 'zak' },
-        { ppju: 'Karso', alamat: 'Jl. Rawasari Timur Rw 01', kelurahan: 'Cempaka Putih Timur', mulai: '20/11/2026', selesai: '07/12/2026', no: '2', material: 'Pasir Pasang', rab: '12', take: '12', sisa: '0', satuan: 'm³' },
-        { ppju: 'Karso', alamat: 'Jl. Rawasari Timur Rw 01', kelurahan: 'Cempaka Putih Timur', mulai: '20/11/2026', selesai: '07/12/2026', no: '3', material: 'Karung Plastik', rab: '400', take: '320', sisa: '80', satuan: 'lbr' }
-      ],
-      '2027': [
-        // 1. Jl. Percetakan Negara II, Rw 02
-        { ppju: 'Slamet', alamat: 'Jl. Percetakan Negara II, Rw 02', kelurahan: 'Rawasari', mulai: '12/01/2027', selesai: '-', no: '1', material: 'U-Ditch 60×60×120', rab: '60', take: '0', sisa: '60', satuan: 'bh' },
-        { ppju: 'Slamet', alamat: 'Jl. Percetakan Negara II, Rw 02', kelurahan: 'Rawasari', mulai: '12/01/2027', selesai: '-', no: '2', material: 'Tutup U-Ditch 60×60 HD', rab: '120', take: '30', sisa: '90', satuan: 'bh' },
-        { ppju: 'Slamet', alamat: 'Jl. Percetakan Negara II, Rw 02', kelurahan: 'Rawasari', mulai: '12/01/2027', selesai: '-', no: '3', material: 'Semen (50 kg)', rab: '40', take: '40', sisa: '0', satuan: 'zak' },
-
-        // 2. Jl. Cempaka Putih Raya, Rw 05
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Raya, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '08/01/2027', selesai: '-', no: '1', material: 'Pasir Pasang', rab: '18', take: '6', sisa: '12', satuan: 'm³' },
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Raya, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '08/01/2027', selesai: '-', no: '2', material: 'Batu Pecah 1/2', rab: '10', take: '0', sisa: '10', satuan: 'm³' },
-        { ppju: 'Karso', alamat: 'Jl. Cempaka Putih Raya, Rw 05', kelurahan: 'Cempaka Putih Timur', mulai: '08/01/2027', selesai: '-', no: '3', material: 'Karung Plastik', rab: '800', take: '800', sisa: '0', satuan: 'lbr' },
-
-        // 3. Jl. Rawasari Selatan, Rw 09 (Selesai)
-        { ppju: 'Slamet', alamat: 'Jl. Rawasari Selatan, Rw 09', kelurahan: 'Cempaka Putih Barat', mulai: '03/01/2027', selesai: '18/01/2027', no: '1', material: 'Semen (50 kg)', rab: '25', take: '25', sisa: '0', satuan: 'zak' },
-        { ppju: 'Slamet', alamat: 'Jl. Rawasari Selatan, Rw 09', kelurahan: 'Cempaka Putih Barat', mulai: '03/01/2027', selesai: '18/01/2027', no: '2', material: 'Pipa 4"', rab: '8', take: '5', sisa: '3', satuan: 'btg' }
-      ]
-    };
-
-    let activeSourceKey = '2026';
-    let activeSourceLabel = 'Data Tahun 2026';
+    const dataCache = {};
+    let sourceList = [];
+    let activeSourceKey = '';
+    let activeSourceLabel = '';
     let allData = [];
     let allLocations = [];
     let currentFilteredLocations = [];
@@ -1384,12 +639,18 @@
     const session2 = document.getElementById('session2');
     const topbarBackBtn = document.getElementById('topbarBackBtn');
     const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+    const loadingBox = document.getElementById('loadingBox');
+    const errorBox = document.getElementById('errorBox');
+    const directoryContainer = document.getElementById('directoryContainer');
     const sumberSelect = document.getElementById('sumberSelect');
     const refreshBtn = document.getElementById('refreshBtn');
     const sourceStatus = document.getElementById('sourceStatus');
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const filterRows = document.getElementById('filterRows');
+    const ppjuFilterGroup = document.getElementById('ppjuFilterGroup');
     const ppjuPills = document.getElementById('ppjuPills');
+    const dirMetaBar = document.getElementById('dirMetaBar');
     const dirStats = document.getElementById('dirStats');
     const resetFilterBtn = document.getElementById('resetFilterBtn');
     const resetStatusBtn = document.getElementById('resetStatusBtn');
@@ -1407,63 +668,51 @@
     const locStatusButtons = document.querySelectorAll('[data-loc-status]');
     const matFilterButtons = document.querySelectorAll('[data-mat-filter]');
 
-    // Dark / Light Mode — DEFAULT DARK MODE
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      themeToggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
-      themeToggleBtn.title = theme === 'dark' ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode';
-      try {
-        localStorage.setItem('tracker_theme', theme);
-      } catch (e) {
-        // Ignore storage errors in sandboxed iframes
-      }
-    }
-
-    let savedTheme = 'dark';
-    try {
-      savedTheme = localStorage.getItem('tracker_theme') || 'dark';
-    } catch (e) {
-      savedTheme = 'dark';
-    }
-    applyTheme(savedTheme);
-
-    themeToggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-    });
-
-    function shortenKelurahan(name) {
-      if (!name || name === '-') return '-';
-      return String(name).trim().replace(/cempaka\s+putih/gi, 'CP');
-    }
-
-    function getKelColorClass(name) {
-      if (!name) return 'kel-color-0';
-      if (kelColorMap[name] !== undefined) return `kel-color-${kelColorMap[name]}`;
-      const lower = name.toLowerCase();
-      if (lower.includes('timur')) return 'kel-color-0';
-      if (lower.includes('barat')) return 'kel-color-1';
-      if (lower.includes('rawasari')) return 'kel-color-2';
-      return 'kel-color-3';
-    }
-
+    // Helper warna PPJU
     function getPpjuColorClass(name) {
       if (!name) return 'ppju-color-0';
       if (ppjuColorMap[name] !== undefined) return `ppju-color-${ppjuColorMap[name]}`;
       return 'ppju-color-0';
     }
 
+    // Helper konversi teks tanggal ke timestamp
     function parseDateToTime(dateStr) {
       if (!dateStr || dateStr === '-') return 0;
       const s = String(dateStr).trim();
-      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+
+      let m = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+      if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+
+      m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
       if (m) {
         const year = m[3].length === 2 ? 2000 + +m[3] : +m[3];
         return new Date(year, +m[2] - 1, +m[1]).getTime();
       }
-      return 0;
+
+      const months = {
+        jan: 0, januari: 0, january: 0,
+        feb: 1, februari: 1, february: 1,
+        mar: 2, maret: 2, march: 2,
+        apr: 3, april: 3,
+        mei: 4, may: 4,
+        jun: 5, juni: 5, june: 5,
+        jul: 6, juli: 6, july: 6,
+        agu: 7, agt: 7, agustus: 7, aug: 7, august: 7,
+        sep: 8, sept: 8, september: 8,
+        okt: 9, oktober: 9, oct: 9, october: 9,
+        nov: 10, november: 10,
+        des: 11, desember: 11, dec: 11, december: 11
+      };
+      m = s.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+      if (m && months[m[2]] !== undefined) {
+        return new Date(+m[3], months[m[2]], +m[1]).getTime();
+      }
+
+      const fallback = Date.parse(s);
+      return isNaN(fallback) ? 0 : fallback;
     }
 
+    // Helper konversi format angka Indonesia / Internasional
     function parseNumber(val) {
       if (val === null || val === undefined) return 0;
       let s = String(val).trim();
@@ -1497,6 +746,7 @@
       return isNaN(num) ? 0 : num;
     }
 
+    // Helper penentuan status material (Utuh / Ada Sisa / Habis)
     function getMaterialState(row) {
       const takeNum = parseNumber(row.take);
       const rabNum = parseNumber(row.rab);
@@ -1512,32 +762,119 @@
       return { key: 'sisa', label: 'Ada Sisa', badgeClass: 'tag-sisa' };
     }
 
+    // Helper validasi nama material
     function isValidMaterial(row) {
       const mat = (row.material || '').trim();
       return mat !== '' && mat !== '-';
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function goBackToSession1() {
+      if (session2) session2.classList.add('hidden');
+      if (session1) session1.classList.remove('hidden');
+      if (topbarBackBtn) topbarBackBtn.classList.add('hidden');
+      if (breadcrumbCurrent) breadcrumbCurrent.textContent = 'Daftar Lokasi';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function loadSourceData(sourceKey) {
-      const srcObj = sourceList.find(s => s.key === sourceKey) || sourceList[0];
-      activeSourceKey = srcObj.key;
-      activeSourceLabel = srcObj.label;
+    async function loadSources() {
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=sources`);
+        if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script.');
+        const json = await res.json();
 
-      allData = sampleDataBySource[activeSourceKey] || [];
+        if (json.status !== 'ok') {
+          throw new Error(json.message || 'Gagal membaca daftar sumber data.');
+        }
+
+        sourceList = json.sources || [];
+        sumberSelect.innerHTML = '<option value="">Pilih sumber data...</option>';
+        sourceList.forEach(src => {
+          const opt = document.createElement('option');
+          opt.value = src.key;
+          opt.textContent = src.label;
+          sumberSelect.appendChild(opt);
+        });
+
+        loadingBox.classList.add('hidden');
+        directoryContainer.classList.remove('hidden');
+
+        if (sourceList.length > 0) {
+          sumberSelect.value = sourceList[0].key;
+          loadDataBySource(sourceList[0].key, false);
+        }
+      } catch (err) {
+        loadingBox.classList.add('hidden');
+        errorBox.textContent = 'Terjadi kesalahan: ' + err.message;
+        errorBox.classList.remove('hidden');
+      }
+    }
+
+    async function loadDataBySource(sourceKey, forceRefresh = false) {
+      const srcObj = sourceList.find(s => s.key === sourceKey);
+      activeSourceKey = sourceKey;
+      activeSourceLabel = srcObj ? srcObj.label : sourceKey;
+
+      allData = [];
+      allLocations = [];
+      currentFilteredLocations = [];
+      currentLocationIndex = -1;
       filterLocStatus = '';
       filterPpju = '';
       searchInput.value = '';
       clearSearchBtn.classList.add('hidden');
+      searchInput.disabled = true;
+      filterRows.classList.add('hidden');
+      dirMetaBar.classList.add('hidden');
+      locationList.innerHTML = '';
+      emptyLocationBox.classList.add('hidden');
 
-      buildDirectory();
-      sourceStatus.textContent = `Menampilkan: ${activeSourceLabel} (fallback preview bila CORS diblokir)`;
+      if (!forceRefresh && dataCache[sourceKey]) {
+        allData = dataCache[sourceKey];
+        buildDirectory();
+        refreshBtn.disabled = false;
+        sourceStatus.textContent = '';
+        sourceStatus.className = 'source-status hidden';
+        return;
+      }
+
+      refreshBtn.disabled = true;
+      refreshBtn.classList.add('loading');
+      sumberSelect.disabled = true;
+      sourceStatus.textContent = 'Loading data, Mohon tunggu...';
+      sourceStatus.className = 'source-status';
+      sourceStatus.classList.remove('hidden');
+
+      try {
+        const cacheBuster = forceRefresh ? `&t=${Date.now()}` : '';
+        const res = await fetch(`${APPS_SCRIPT_URL}?sumber=${encodeURIComponent(sourceKey)}${cacheBuster}`);
+        if (!res.ok) throw new Error('Gagal terhubung ke server Apps Script.');
+        const json = await res.json();
+
+        if (json.status !== 'ok') {
+          throw new Error(json.message || 'Gagal membaca data spreadsheet.');
+        }
+
+        const filtered = (json.data || []).filter(item => {
+          const ppju = (item.ppju || '').trim();
+          const alamat = (item.alamat || '').trim();
+          return ppju !== '' && ppju !== '-' && alamat !== '' && alamat !== '-';
+        });
+
+        dataCache[sourceKey] = filtered;
+        allData = filtered;
+
+        buildDirectory();
+        sourceStatus.textContent = '';
+        sourceStatus.className = 'source-status hidden';
+      } catch (err) {
+        sourceStatus.textContent = 'Error: ' + err.message;
+        sourceStatus.className = 'source-status error';
+        sourceStatus.classList.remove('hidden');
+      } finally {
+        sumberSelect.disabled = false;
+        refreshBtn.disabled = !sumberSelect.value;
+        refreshBtn.classList.remove('loading');
+      }
     }
 
     function buildDirectory() {
@@ -1546,25 +883,26 @@
       allData.forEach(item => {
         const ppju = (item.ppju || '').trim();
         const alamat = (item.alamat || '').trim();
-        const kel = (item.kelurahan || '').trim();
         const key = `${ppju}|||${alamat}`;
         const ts = parseDateToTime(item.mulai) || parseDateToTime(item.selesai);
         const displayDate = item.mulai && item.mulai !== '-' ? item.mulai : '';
         const hasSelesai = (item.selesai || '').trim() !== '' && (item.selesai || '').trim() !== '-';
+        const validMat = isValidMaterial(item);
 
         if (!map.has(key)) {
           map.set(key, {
             ppju,
             alamat,
-            kelurahan: kel && kel !== '-' ? kel : '',
             mulai: item.mulai || '-',
             selesai: item.selesai || '-',
             dateStr: displayDate,
             timestamp: ts,
-            isClosed: hasSelesai
+            isClosed: hasSelesai,
+            itemCount: validMat ? 1 : 0
           });
         } else {
           const existing = map.get(key);
+          if (validMat) existing.itemCount += 1;
           if (ts > existing.timestamp) {
             existing.timestamp = ts;
             if (displayDate) {
@@ -1572,7 +910,6 @@
               existing.mulai = item.mulai || existing.mulai;
             }
           }
-          if (!existing.kelurahan && kel && kel !== '-') existing.kelurahan = kel;
           if (hasSelesai) {
             existing.isClosed = true;
             if (item.selesai && item.selesai !== '-') existing.selesai = item.selesai;
@@ -1591,48 +928,76 @@
       uniquePpju.forEach((p, idx) => { ppjuColorMap[p] = idx % 4; });
 
       renderFilterPills(uniquePpju);
+      searchInput.disabled = false;
+      filterRows.classList.remove('hidden');
+      dirMetaBar.classList.remove('hidden');
       renderDirectory();
     }
 
     function renderFilterPills(uniquePpju) {
       ppjuPills.innerHTML = '';
-      uniquePpju.forEach(p => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.ppju = p;
-        btn.className = `pill-btn ${getPpjuColorClass(p)}${filterPpju === p ? ' active' : ''}`;
-        btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(p)}`;
-        btn.addEventListener('click', () => {
-          filterPpju = filterPpju === p ? '' : p;
-          syncPpjuButtons();
-          renderDirectory();
+      if (uniquePpju.length > 0) {
+        uniquePpju.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.ppju = p;
+          btn.className = `pill-btn ${getPpjuColorClass(p)}${filterPpju === p ? ' active' : ''}`;
+          btn.innerHTML = `<span class="pill-dot"></span>${escapeHtml(p)}`;
+          btn.addEventListener('click', () => {
+            filterPpju = filterPpju === p ? '' : p;
+            syncPpjuButtons();
+            renderDirectory();
+          });
+          ppjuPills.appendChild(btn);
         });
-        ppjuPills.appendChild(btn);
-      });
+        ppjuFilterGroup.classList.remove('hidden');
+      } else {
+        ppjuFilterGroup.classList.add('hidden');
+      }
 
       syncLocStatusButtons();
       syncPpjuButtons();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggleBtn) {
+        themeToggleBtn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        themeToggleBtn.title = theme === 'dark' ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode';
+      }
+      localStorage.setItem('tracker_theme', theme);
+    }
+
+    applyTheme(localStorage.getItem('tracker_theme') || 'dark');
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
     }
 
     function syncLocStatusButtons() {
       locStatusButtons.forEach(btn => {
         btn.classList.toggle('active', filterLocStatus === btn.dataset.locStatus);
       });
-      resetStatusBtn.disabled = !filterLocStatus;
+      if (resetStatusBtn) resetStatusBtn.disabled = !filterLocStatus;
     }
 
     function syncPpjuButtons() {
-      ppjuPills.querySelectorAll('.pill-btn').forEach(btn => {
-        btn.classList.toggle('active', filterPpju === btn.dataset.ppju);
-      });
-      resetPpjuBtn.disabled = !filterPpju;
+      if (ppjuPills) {
+        ppjuPills.querySelectorAll('.pill-btn').forEach(btn => {
+          btn.classList.toggle('active', filterPpju === btn.dataset.ppju);
+        });
+      }
+      if (resetPpjuBtn) resetPpjuBtn.disabled = !filterPpju;
     }
 
     function renderDirectory() {
-      const q = searchInput.value.trim().toLowerCase();
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
       const hasAnyFilter = q !== '' || filterLocStatus !== '' || filterPpju !== '';
 
-      resetFilterBtn.classList.toggle('hidden', !hasAnyFilter);
+      if (resetFilterBtn) resetFilterBtn.classList.toggle('hidden', !hasAnyFilter);
 
       const filtered = allLocations.filter(item => {
         if (q && !item.alamat.toLowerCase().includes(q) && !item.ppju.toLowerCase().includes(q)) {
@@ -1651,24 +1016,27 @@
       const selesaiCount = filtered.filter(i => i.isClosed).length;
       const berjalanCount = filtered.length - selesaiCount;
 
-      dirStats.innerHTML = `
-        <span class="stat-total">${filtered.length} Lokasi</span>
-        <span class="stat-sep">·</span>
-        <span class="stat-running">${berjalanCount} Berjalan</span>
-        <span class="stat-sep">·</span>
-        <span class="stat-closed">${selesaiCount} Selesai</span>
-      `;
+      if (dirStats) {
+        dirStats.innerHTML = `
+          <span class="stat-total">${filtered.length} Lokasi</span>
+          <span class="stat-sep">·</span>
+          <span class="stat-running">${berjalanCount} Berjalan</span>
+          <span class="stat-sep">·</span>
+          <span class="stat-closed">${selesaiCount} Selesai</span>
+        `;
+      }
 
+      if (!locationList) return;
       locationList.innerHTML = '';
 
       if (filtered.length === 0) {
-        emptyLocationBox.classList.remove('hidden');
+        if (emptyLocationBox) emptyLocationBox.classList.remove('hidden');
         return;
       }
 
-      emptyLocationBox.classList.add('hidden');
+      if (emptyLocationBox) emptyLocationBox.classList.add('hidden');
 
-      filtered.forEach(item => {
+      filtered.forEach((item, idx) => {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = `loc-card${item.isClosed ? ' is-closed' : ''}`;
@@ -1678,17 +1046,11 @@
         const ppjuBadge = item.ppju
           ? `<span class="mini-badge ${getPpjuColorClass(item.ppju)}">${escapeHtml(item.ppju)}</span>`
           : '';
-        const itemCount = allData.filter(
-          row => row.ppju === item.ppju && row.alamat === item.alamat && isValidMaterial(row)
-        ).length;
+        const countNote = `<span class="loc-item-count">(${item.itemCount} item)</span>`;
 
-        // Swapped: PPJU on right of top row; Status + date below in meta row
         card.innerHTML = `
           <div class="loc-card-top">
-            <div class="loc-card-title-wrap">
-              <span class="loc-card-title">${escapeHtml(item.alamat)}</span>
-              <span class="loc-item-note">(${itemCount} item)</span>
-            </div>
+            <span class="loc-card-title">${escapeHtml(item.alamat)} ${countNote}</span>
             ${ppjuBadge}
           </div>
           <div class="loc-card-meta">
@@ -1699,51 +1061,51 @@
           </div>
         `;
 
-        card.addEventListener('click', () => openLocationDetail(item));
+        card.addEventListener('click', () => openLocationDetail(item, idx));
         locationList.appendChild(card);
       });
     }
 
     function updateLocNavButtons() {
-      const prevItem = currentLocationIndex > 0 ? currentFilteredLocations[currentLocationIndex - 1] : null;
-      const nextItem = (currentLocationIndex >= 0 && currentLocationIndex < currentFilteredLocations.length - 1)
-        ? currentFilteredLocations[currentLocationIndex + 1]
-        : null;
+      const hasPrev = currentLocationIndex > 0;
+      const hasNext = currentLocationIndex >= 0 && currentLocationIndex < currentFilteredLocations.length - 1;
 
-      prevLocBtn.disabled = !prevItem;
-      prevLocLabel.textContent = prevItem ? prevItem.alamat : 'Awal daftar';
-      prevLocBtn.title = prevItem ? `Sebelumnya: ${prevItem.alamat}` : 'Tidak ada lokasi sebelumnya';
-
-      nextLocBtn.disabled = !nextItem;
-      nextLocLabel.textContent = nextItem ? nextItem.alamat : 'Akhir daftar';
-      nextLocBtn.title = nextItem ? `Berikutnya: ${nextItem.alamat}` : 'Tidak ada lokasi berikutnya';
+      if (prevLocBtn) prevLocBtn.disabled = !hasPrev;
+      if (nextLocBtn) nextLocBtn.disabled = !hasNext;
+      if (prevLocLabel) {
+        prevLocLabel.textContent = hasPrev ? currentFilteredLocations[currentLocationIndex - 1].alamat : 'Sebelumnya';
+      }
+      if (nextLocLabel) {
+        nextLocLabel.textContent = hasNext ? currentFilteredLocations[currentLocationIndex + 1].alamat : 'Berikutnya';
+      }
     }
 
-    function openLocationDetail(locItem) {
-      searchInput.blur();
+    function openLocationDetail(locItem, indexInList = -1) {
+      if (searchInput) searchInput.blur();
+
+      currentLocationIndex = indexInList >= 0
+        ? indexInList
+        : currentFilteredLocations.findIndex(x => x.ppju === locItem.ppju && x.alamat === locItem.alamat);
 
       const filteredAll = allData.filter(
         item => item.ppju === locItem.ppju && item.alamat === locItem.alamat
       );
       if (filteredAll.length === 0) return;
 
-      currentLocationIndex = currentFilteredLocations.findIndex(
-        item => item.ppju === locItem.ppju && item.alamat === locItem.alamat
-      );
-      updateLocNavButtons();
-
       document.getElementById('detailAlamat').textContent = locItem.alamat;
       document.getElementById('detailSumber').textContent = activeSourceLabel || '-';
       document.getElementById('detailMulai').textContent = locItem.mulai || '-';
       document.getElementById('detailSelesai').textContent = locItem.selesai || '-';
-      breadcrumbCurrent.textContent = 'Detail';
+      if (breadcrumbCurrent) breadcrumbCurrent.textContent = 'Detail';
 
       const ppjuBadge = document.getElementById('detailPpjuBadge');
-      if (locItem.ppju) {
-        ppjuBadge.textContent = locItem.ppju;
-        ppjuBadge.className = `mini-badge ${getPpjuColorClass(locItem.ppju)}`;
-      } else {
-        ppjuBadge.className = 'mini-badge hidden';
+      if (ppjuBadge) {
+        if (locItem.ppju) {
+          ppjuBadge.textContent = locItem.ppju;
+          ppjuBadge.className = `mini-badge ${getPpjuColorClass(locItem.ppju)}`;
+        } else {
+          ppjuBadge.className = 'mini-badge hidden';
+        }
       }
 
       const badge = document.getElementById('detailStatus');
@@ -1756,7 +1118,6 @@
         badge.className = 'tag tag-running';
       }
 
-      // Urutkan: Utuh (0) -> Ada Sisa (1) -> Habis (2)
       currentValidRows = filteredAll
         .filter(isValidMaterial)
         .map(row => ({ ...row, _state: getMaterialState(row) }))
@@ -1766,27 +1127,26 @@
       filterMatStatus = '';
       syncMatFilterButtons();
       renderMaterialList();
+      updateLocNavButtons();
 
-      session2.classList.remove('hidden');
-      topbarBackBtn.classList.remove('hidden');
-      const scrollBody = session2.querySelector('.detail-scroll-body');
-      if (scrollBody) scrollBody.scrollTop = 0;
+      if (session2) session2.classList.remove('hidden');
+      if (topbarBackBtn) topbarBackBtn.classList.remove('hidden');
     }
 
     function updateStatusCounts(rows) {
       const counts = { habis: 0, sisa: 0, utuh: 0 };
       rows.forEach(r => { counts[r._state.key] += 1; });
 
-      document.getElementById('countUtuh').textContent = counts.utuh;
-      document.getElementById('countSisa').textContent = counts.sisa;
       document.getElementById('countHabis').textContent = counts.habis;
+      document.getElementById('countSisa').textContent = counts.sisa;
+      document.getElementById('countUtuh').textContent = counts.utuh;
     }
 
     function syncMatFilterButtons() {
       matFilterButtons.forEach(btn => {
         btn.classList.toggle('active', filterMatStatus === btn.dataset.matFilter);
       });
-      resetMatBtn.disabled = !filterMatStatus;
+      if (resetMatBtn) resetMatBtn.disabled = !filterMatStatus;
     }
 
     function renderMaterialList() {
@@ -1806,11 +1166,16 @@
       cardsContainer.innerHTML = '';
       tbody.innerHTML = '';
 
+      if (currentValidRows.length === 0) {
+        emptyBox.textContent = 'Belum ada data material pada lokasi ini.';
+        emptyBox.classList.remove('hidden');
+        desktopTableWrap.style.display = 'none';
+        return;
+      }
+
       if (filteredRows.length === 0) {
-        const labelMap = { utuh: 'Utuh', sisa: 'Ada Sisa', habis: 'Habis' };
-        emptyBox.textContent = filterMatStatus
-          ? `Tidak ada material dengan status: ${labelMap[filterMatStatus] || filterMatStatus}.`
-          : 'Belum ada data material pada lokasi ini.';
+        const labelMap = { habis: 'Habis', sisa: 'Ada Sisa', utuh: 'Utuh' };
+        emptyBox.textContent = `Tidak ada material dengan status: ${labelMap[filterMatStatus] || filterMatStatus}.`;
         emptyBox.classList.remove('hidden');
         desktopTableWrap.style.display = 'none';
         return;
@@ -1821,7 +1186,6 @@
 
       filteredRows.forEach((row, idx) => {
         const state = row._state;
-        // Re-index NO secara berurutan (1, 2, 3...)
         const noDisplay = String(idx + 1);
         const rabDisplay = row.rab || '-';
         const takeDisplay = row.take || '0';
@@ -1835,26 +1199,13 @@
         card.className = `mat-card state-${state.key}`;
         card.innerHTML = `
           <div class="mat-card-top">
-            <div class="mat-card-title">
-              ${escapeHtml(row.material)}${unitInline}
-            </div>
-            <span class="tag ${state.badgeClass}">
-              <span class="tag-dot"></span>${state.label}
-            </span>
+            <div class="mat-card-title">${escapeHtml(row.material)}${unitInline}</div>
+            <span class="tag ${state.badgeClass}"><span class="tag-dot"></span>${state.label}</span>
           </div>
           <div class="mat-metrics">
-            <div class="metric-cell">
-              <span class="metric-label">RAB</span>
-              <span class="metric-value">${escapeHtml(rabDisplay)}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-label">Diambil</span>
-              <span class="metric-value metric-take">${escapeHtml(takeDisplay)}</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-label">Sisa</span>
-              <span class="metric-value metric-sisa">${escapeHtml(sisaDisplay)}</span>
-            </div>
+            <div class="metric-cell"><span class="metric-label">RAB</span><span class="metric-value">${escapeHtml(rabDisplay)}</span></div>
+            <div class="metric-cell"><span class="metric-label">Diambil</span><span class="metric-value metric-take">${escapeHtml(takeDisplay)}</span></div>
+            <div class="metric-cell"><span class="metric-label">Sisa</span><span class="metric-value metric-sisa">${escapeHtml(sisaDisplay)}</span></div>
           </div>
         `;
         cardsContainer.appendChild(card);
@@ -1868,62 +1219,80 @@
           <td class="num">${escapeHtml(takeDisplay)}</td>
           <td class="num" style="font-weight:700">${escapeHtml(sisaDisplay)}</td>
           <td class="center"><span class="unit-tag">${escapeHtml(unitDisplay || '-')}</span></td>
-          <td class="center">
-            <span class="tag ${state.badgeClass}">
-              <span class="tag-dot"></span>${state.label}
-            </span>
-          </td>
+          <td class="center"><span class="tag ${state.badgeClass}"><span class="tag-dot"></span>${state.label}</span></td>
         `;
         tbody.appendChild(tr);
       });
     }
 
-    function goBackToSession1() {
-      session2.classList.add('hidden');
-      session1.classList.remove('hidden');
-      topbarBackBtn.classList.add('hidden');
-      breadcrumbCurrent.textContent = 'Daftar Lokasi';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (prevLocBtn) {
+      prevLocBtn.addEventListener('click', () => {
+        if (currentLocationIndex > 0) {
+          const prevItem = currentFilteredLocations[currentLocationIndex - 1];
+          openLocationDetail(prevItem, currentLocationIndex - 1);
+        }
+      });
     }
 
+    if (nextLocBtn) {
+      nextLocBtn.addEventListener('click', () => {
+        if (currentLocationIndex >= 0 && currentLocationIndex < currentFilteredLocations.length - 1) {
+          const nextItem = currentFilteredLocations[currentLocationIndex + 1];
+          openLocationDetail(nextItem, currentLocationIndex + 1);
+        }
+      });
+    }
     // Event listeners
-    sumberSelect.addEventListener('change', () => {
-      loadSourceData(sumberSelect.value);
-    });
+    if (sumberSelect) {
+      sumberSelect.addEventListener('change', () => {
+        const sourceKey = sumberSelect.value;
+        if (!sourceKey) {
+          allData = [];
+          allLocations = [];
+          if (refreshBtn) refreshBtn.disabled = true;
+          if (searchInput) searchInput.disabled = true;
+          if (filterRows) filterRows.classList.add('hidden');
+          if (dirMetaBar) dirMetaBar.classList.add('hidden');
+          if (locationList) locationList.innerHTML = '';
+          if (emptyLocationBox) emptyLocationBox.classList.add('hidden');
+          return;
+        }
+        loadDataBySource(sourceKey, false);
+      });
+    }
 
-    refreshBtn.addEventListener('click', () => {
-      refreshBtn.classList.add('loading');
-      refreshBtn.disabled = true;
-      sourceStatus.textContent = 'Menarik ulang data terbaru...';
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        const sourceKey = sumberSelect ? sumberSelect.value : '';
+        if (!sourceKey) return;
+        loadDataBySource(sourceKey, true);
+      });
+    }
 
-      setTimeout(() => {
-        refreshBtn.classList.remove('loading');
-        refreshBtn.disabled = false;
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        sourceStatus.textContent = `Preview ${activeSourceLabel} diperbarui pukul ${timeStr} WIB`;
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        if (clearSearchBtn) clearSearchBtn.classList.toggle('hidden', searchInput.value.length === 0);
         renderDirectory();
-      }, 450);
-    });
+      });
 
-    searchInput.addEventListener('input', () => {
-      clearSearchBtn.classList.toggle('hidden', searchInput.value.length === 0);
-      renderDirectory();
-    });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchInput.blur();
+        }
+      });
+    }
 
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        searchInput.blur();
-      }
-    });
-
-    clearSearchBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      searchInput.blur();
-      renderDirectory();
-    });
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        if (searchInput) {
+          searchInput.value = '';
+          searchInput.blur();
+        }
+        clearSearchBtn.classList.add('hidden');
+        renderDirectory();
+      });
+    }
 
     locStatusButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1934,27 +1303,33 @@
       });
     });
 
-    resetStatusBtn.addEventListener('click', () => {
-      filterLocStatus = '';
-      syncLocStatusButtons();
-      renderDirectory();
-    });
+    if (resetStatusBtn) {
+      resetStatusBtn.addEventListener('click', () => {
+        filterLocStatus = '';
+        syncLocStatusButtons();
+        renderDirectory();
+      });
+    }
 
-    resetPpjuBtn.addEventListener('click', () => {
-      filterPpju = '';
-      syncPpjuButtons();
-      renderDirectory();
-    });
+    if (resetPpjuBtn) {
+      resetPpjuBtn.addEventListener('click', () => {
+        filterPpju = '';
+        syncPpjuButtons();
+        renderDirectory();
+      });
+    }
 
-    resetFilterBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      filterLocStatus = '';
-      filterPpju = '';
-      syncLocStatusButtons();
-      syncPpjuButtons();
-      renderDirectory();
-    });
+    if (resetFilterBtn) {
+      resetFilterBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+        filterLocStatus = '';
+        filterPpju = '';
+        syncLocStatusButtons();
+        syncPpjuButtons();
+        renderDirectory();
+      });
+    }
 
     matFilterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1965,38 +1340,28 @@
       });
     });
 
-    resetMatBtn.addEventListener('click', () => {
-      filterMatStatus = '';
-      syncMatFilterButtons();
-      renderMaterialList();
-    });
+    if (resetMatBtn) {
+      resetMatBtn.addEventListener('click', () => {
+        filterMatStatus = '';
+        syncMatFilterButtons();
+        renderMaterialList();
+      });
+    }
 
-    backBtn.addEventListener('click', goBackToSession1);
-    prevLocBtn.addEventListener('click', () => {
-      if (currentLocationIndex > 0) {
-        openLocationDetail(currentFilteredLocations[currentLocationIndex - 1]);
-      }
-    });
-    nextLocBtn.addEventListener('click', () => {
-      if (currentLocationIndex >= 0 && currentLocationIndex < currentFilteredLocations.length - 1) {
-        openLocationDetail(currentFilteredLocations[currentLocationIndex + 1]);
-      }
-    });
-    sheetCloseIconBtn.addEventListener('click', goBackToSession1);
-    topbarBackBtn.addEventListener('click', goBackToSession1);
+    if (backBtn) backBtn.addEventListener('click', goBackToSession1);
+    if (topbarBackBtn) topbarBackBtn.addEventListener('click', goBackToSession1);
+    if (sheetCloseIconBtn) sheetCloseIconBtn.addEventListener('click', goBackToSession1);
 
-    session2.addEventListener('click', (e) => {
-      if (e.target === session2) goBackToSession1();
-    });
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !session2.classList.contains('hidden')) {
-        goBackToSession1();
-      }
-    });
-
-    // Muat data awal (2026)
-    loadSourceData('2026');
+    // Muat daftar sumber data langsung dari Apps Script
+    loadSources();
   </script>
 </body>
 </html>
