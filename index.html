@@ -6,89 +6,92 @@
   <title>Tracker Material SDA Cempaka Putih</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --bg-sidebar: #f7f7f5;
-      --bg-hover: #efefec;
-      --card-bg: #ffffff;
-      --text: #1f1f1d;
-      --text-body: #37352f;
-      --text-muted: #6f6e69;
-      --text-light: #9b9a97;
-      --border: #e9e9e7;
-      --border-strong: #d6d5d1;
-      --topbar-bg: rgba(255, 255, 255, 0.94);
-      --tag-bg-subtle: rgba(15, 15, 15, 0.05);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --habis-accent: #c85a53;
-      --habis-bg: #fdf2f2;
-      --habis-badge-bg: #f8dfdf;
-      --habis-badge-text: #8c2f29;
-      --habis-border: #ecc8c6;
+      /* Light Mode: Warm Paper / GitHub × Notion */
+      --bg: #e9e7e0;
+      --bg-sidebar: #dedcd4;
+      --bg-hover: #d5d3ca;
+      --card-bg: #f4f3ee;
+      --text: #24292f;
+      --text-body: #32383f;
+      --text-muted: #57606a;
+      --text-light: #6e7781;
+      --border: #c9c7bd;
+      --border-strong: #b4b2a7;
+      --topbar-bg: rgba(233, 231, 224, 0.94);
+      --tag-bg-subtle: rgba(31, 35, 40, 0.06);
 
-      --sisa-accent: #3d75b5;
-      --sisa-bg: #f1f6fc;
-      --sisa-badge-bg: #dbe8f8;
-      --sisa-badge-text: #1f4f85;
-      --sisa-border: #c5dbf2;
+      --habis-accent: #cf222e;
+      --habis-bg: #ffebe9;
+      --habis-badge-bg: #ffdce0;
+      --habis-badge-text: #82071e;
+      --habis-border: #ff818266;
 
-      --utuh-accent: #b88435;
-      --utuh-bg: #fcf8f0;
-      --utuh-badge-bg: #f3e6cf;
-      --utuh-badge-text: #7a541a;
-      --utuh-border: #e8d2ac;
+      --sisa-accent: #0969da;
+      --sisa-bg: #ddf4ff;
+      --sisa-badge-bg: #cbe6ff;
+      --sisa-badge-text: #0550ae;
+      --sisa-border: #54aeff66;
 
-      --closed-bg: #ebf5ee;
-      --closed-text: #276740;
-      --closed-border: #c4e2ce;
-      --closed-dot: #3a8f5c;
+      --utuh-accent: #9a6700;
+      --utuh-bg: #fff8c5;
+      --utuh-badge-bg: #f7eab0;
+      --utuh-badge-text: #633c01;
+      --utuh-border: #d4a72c66;
 
-      --ppju-0-bg: #e8ecfc; --ppju-0-text: #343d96; --ppju-0-border: #cbd3f8; --ppju-0-active: #4752b8;
-      --ppju-1-bg: #fce8ec; --ppju-1-text: #94233d; --ppju-1-border: #f5c9d2; --ppju-1-active: #b83250;
-      --ppju-2-bg: #e5f5eb; --ppju-2-text: #1e633b; --ppju-2-border: #bfe5ce; --ppju-2-active: #277d4b;
-      --ppju-3-bg: #fcf0e4; --ppju-3-text: #8f4318; --ppju-3-border: #f5d8bc; --ppju-3-active: #b55722;
+      --closed-bg: #dafbe1;
+      --closed-text: #116329;
+      --closed-border: #4ac26b66;
+      --closed-dot: #1a7f37;
+
+      --ppju-0-bg: #e0e7ff; --ppju-0-text: #3730a3; --ppju-0-border: #c7d2fe; --ppju-0-active: #4338ca;
+      --ppju-1-bg: #ffe4e6; --ppju-1-text: #9f1239; --ppju-1-border: #fecdd3; --ppju-1-active: #be123c;
+      --ppju-2-bg: #dcfce7; --ppju-2-text: #166534; --ppju-2-border: #bbf7d0; --ppju-2-active: #15803d;
+      --ppju-3-bg: #ffedd5; --ppju-3-text: #9a3412; --ppju-3-border: #fed7aa; --ppju-3-active: #c2410c;
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #121212;
-      --bg-sidebar: #181818;
-      --bg-hover: #242424;
-      --card-bg: #1a1a1a;
-      --text: #ececec;
-      --text-body: #d0d0ce;
-      --text-muted: #989894;
-      --text-light: #6b6b67;
-      --border: #2a2a28;
-      --border-strong: #3d3d3a;
-      --topbar-bg: rgba(18, 18, 18, 0.94);
-      --tag-bg-subtle: rgba(255, 255, 255, 0.06);
+      --bg: #0d1117;
+      --bg-sidebar: #161b22;
+      --bg-hover: #21262d;
+      --card-bg: #161b22;
+      --text: #e6edf3;
+      --text-body: #c9d1d9;
+      --text-muted: #8b949e;
+      --text-light: #6e7681;
+      --border: #30363d;
+      --border-strong: #484f58;
+      --topbar-bg: rgba(13, 17, 23, 0.94);
+      --tag-bg-subtle: rgba(240, 246, 252, 0.08);
 
-      /* Muted Soft Dark Palette */
-      --habis-accent: #b85c5a;
-      --habis-bg: #281c1e;
-      --habis-badge-bg: #362225;
-      --habis-badge-text: #c86f6d;
-      --habis-border: #442b2e;
+      --habis-accent: #f85149;
+      --habis-bg: #2a181a;
+      --habis-badge-bg: #3b1e21;
+      --habis-badge-text: #ff9492;
+      --habis-border: #6e2d31;
 
-      --sisa-accent: #4e83c2;
-      --sisa-bg: #18202c;
-      --sisa-badge-bg: #1f2b3c;
-      --sisa-badge-text: #6492cb;
-      --sisa-border: #28374d;
+      --sisa-accent: #58a6ff;
+      --sisa-bg: #142030;
+      --sisa-badge-bg: #1b2c42;
+      --sisa-badge-text: #79c0ff;
+      --sisa-border: #2a476b;
 
-      --utuh-accent: #b9843b;
-      --utuh-bg: #262016;
-      --utuh-badge-bg: #332a1b;
-      --utuh-badge-text: #cc974b;
-      --utuh-border: #423521;
+      --utuh-accent: #d29922;
+      --utuh-bg: #251e12;
+      --utuh-badge-bg: #332917;
+      --utuh-badge-text: #e3b341;
+      --utuh-border: #59441d;
 
-      --closed-bg: #192420;
-      --closed-text: #63a97b;
-      --closed-border: #284035;
-      --closed-dot: #4d9b6a;
+      --closed-bg: #13261b;
+      --closed-text: #56d364;
+      --closed-border: #234f32;
+      --closed-dot: #3fb950;
 
       --ppju-0-bg: #1e2340; --ppju-0-text: #9aa7f0; --ppju-0-border: #323b6e; --ppju-0-active: #4752b8;
       --ppju-1-bg: #361c24; --ppju-1-text: #e695a5; --ppju-1-border: #592a38; --ppju-1-active: #b83250;
@@ -99,7 +102,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text-body);
       line-height: 1.4;
@@ -138,7 +141,8 @@
       align-items: center;
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 600;
       border: 1px solid var(--border-strong);
       background: var(--bg-sidebar);
@@ -216,7 +220,7 @@
     .callout {
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 6px;
       padding: 11px 13px;
       font-size: 0.85rem;
       color: var(--text-muted);
@@ -234,12 +238,13 @@
     .controls-panel {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 10px 12px;
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 9px;
+      box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
     }
 
     .source-row { display: flex; align-items: stretch; gap: 8px; }
@@ -259,7 +264,7 @@
     }
     select:focus, .search-input:focus {
       border-color: var(--sisa-accent);
-      box-shadow: 0 0 0 2px rgba(78, 131, 194, 0.18);
+      box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.2);
     }
 
     .search-wrap { position: relative; }
@@ -291,24 +296,16 @@
 
     .filter-rows { display: flex; flex-direction: column; gap: 6px; }
     .pill-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-    .pill-group-label {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--text-light);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      min-width: 52px;
-    }
 
     .pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-family: inherit;
-      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
       font-weight: 600;
       padding: 3px 9px;
-      border-radius: 999px;
+      border-radius: 6px;
       border: 1px solid var(--border-strong);
       background: var(--bg-sidebar);
       color: var(--text-muted);
@@ -346,11 +343,11 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-family: inherit;
-      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       background: transparent;
       border: 1px solid transparent;
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 2px 8px;
       cursor: pointer;
       transition: background-color 0.14s, border-color 0.14s, color 0.14s;
@@ -363,42 +360,58 @@
     .stat-closed { color: var(--closed-text); font-weight: 600; }
     .stat-closed.active { background: var(--closed-bg); border-color: var(--closed-border); }
     .stat-sep { color: var(--text-light); }
-    .ppju-count { font-size: 0.65rem; opacity: 0.72; font-weight: 600; margin-left: 2px; }
+    .ppju-count { font-size: 0.65rem; opacity: 0.75; font-weight: 600; margin-left: 2px; }
 
     .location-list { display: flex; flex-direction: column; gap: 8px; }
-
     .loc-card {
       width: 100%;
       text-align: left;
       font-family: inherit;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
+      background: var(--sisa-bg);
+      border: 1px solid var(--sisa-border);
       border-left: 4px solid var(--sisa-accent);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 10px 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      transition: background-color 0.14s, border-color 0.14s, transform 0.08s;
+      box-shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
+      transition: background-color 0.14s, border-color 0.14s, filter 0.14s, transform 0.08s;
     }
-    .loc-card.is-closed { border-left-color: var(--closed-dot); }
-    .loc-card:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .loc-card.is-closed {
+      background: var(--closed-bg);
+      border-color: var(--closed-border);
+      border-left-color: var(--closed-dot);
+    }
+    .loc-card:hover {
+      border-color: var(--sisa-accent);
+      filter: brightness(0.97);
+    }
+    .loc-card.is-closed:hover {
+      border-color: var(--closed-dot);
+      filter: brightness(0.97);
+    }
+    [data-theme="dark"] .loc-card:hover,
+    [data-theme="dark"] .loc-card.is-closed:hover {
+      filter: brightness(1.12);
+    }
     .loc-card:active { transform: scale(0.99); }
 
     .loc-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .loc-card-title { font-size: 0.9rem; font-weight: 600; color: var(--text); line-height: 1.32; word-break: break-word; }
     .loc-card-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
-    .loc-item-count { font-size: 0.7rem; color: var(--text-light); font-variant-numeric: tabular-nums; }
+    .loc-item-count { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-light); font-variant-numeric: tabular-nums; }
     .loc-card-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-muted); }
-    .loc-date { font-variant-numeric: tabular-nums; color: var(--text-light); }
+    .loc-date { font-family: var(--font-mono); font-size: 0.7rem; font-variant-numeric: tabular-nums; color: var(--text-light); }
 
     .duration-pill {
       display: inline-flex;
       align-items: center;
       padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.68rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
       font-weight: 600;
       background: var(--tag-bg-subtle);
       border: 1px solid var(--border);
@@ -410,7 +423,8 @@
     .mini-badge {
       display: inline-flex;
       align-items: center;
-      font-size: 0.66rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
       font-weight: 700;
       padding: 1px 7px;
       border-radius: 4px;
@@ -424,7 +438,8 @@
       gap: 4px;
       padding: 2px 7px;
       border-radius: 4px;
-      font-size: 0.69rem;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
       font-weight: 700;
       line-height: 1.35;
       white-space: nowrap;
@@ -442,7 +457,7 @@
     .tag-utuh { background-color: var(--utuh-badge-bg); color: var(--utuh-badge-text); border: 1px solid var(--utuh-border); }
     .tag-utuh .tag-dot { background-color: var(--utuh-accent); }
 
-    /* SESI 2 OVERLAY (FROZEN HEADER, SCROLLABLE MATERIAL LIST) */
+    /* SESI 2 OVERLAY */
     .detail-overlay {
       position: fixed;
       inset: 0;
@@ -461,11 +476,11 @@
       max-height: 92vh;
       background: var(--bg);
       border: 1px solid var(--border-strong);
-      border-radius: 12px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
     }
 
     .detail-frozen-top {
@@ -503,12 +518,18 @@
     .nav-loc-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .nav-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
+    .detail-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
     .detail-title {
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.25;
-      margin-bottom: 8px;
     }
 
     .properties-compact {
@@ -516,7 +537,7 @@
       margin-bottom: 10px;
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 6px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -525,7 +546,7 @@
     .prop-line-primary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text); font-weight: 600; }
     .prop-line-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--text-muted); font-size: 0.78rem; }
     .prop-date-label { color: var(--text-light); }
-    .prop-date-val { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .prop-date-val { font-family: var(--font-mono); color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 
     .selesai-inline-edit { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .selesai-date-input {
@@ -535,7 +556,7 @@
       border-radius: 6px;
       padding: 6px 10px;
       font-size: 0.84rem;
-      font-family: inherit;
+      font-family: var(--font-mono);
       min-height: 34px;
       max-width: 100%;
       cursor: pointer;
@@ -552,36 +573,13 @@
       font-size: 0.95rem !important;
     }
 
-    /* Small hover tooltip for pencil & material rows */
-    .has-tooltip { position: relative; }
-    .has-tooltip::after {
-      content: attr(data-tooltip);
-      position: absolute;
-      bottom: calc(100% + 5px);
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1f2428;
-      color: #f0f0f0;
-      border: 1px solid var(--border-strong);
-      font-size: 0.68rem;
-      font-weight: 500;
-      padding: 2px 7px;
-      border-radius: 4px;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.14s;
-      z-index: 40;
-    }
-    .has-tooltip:hover::after { opacity: 1; }
-
     .section-header { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .btn-take-batch {
       margin-left: auto;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-family: inherit;
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
       padding: 4px 10px;
@@ -599,13 +597,14 @@
     }
     .section-title { font-size: 0.86rem; font-weight: 700; color: var(--text); }
     .section-count {
-      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       font-weight: 600;
       color: var(--text-body);
       background: var(--bg-sidebar);
       border: 1px solid var(--border);
       padding: 1px 8px;
-      border-radius: 999px;
+      border-radius: 6px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -619,7 +618,7 @@
       scrollbar-width: none;
     }
     .filter-bar::-webkit-scrollbar { display: none; }
-    .filter-bar .pill-btn { font-size: 0.71rem; padding: 3px 9px; flex-shrink: 0; }
+    .filter-bar .pill-btn { font-size: 0.7rem; padding: 3px 9px; flex-shrink: 0; }
 
     .filter-utuh.active { background: var(--utuh-accent); color: #fff; border-color: var(--utuh-accent); }
     .filter-utuh.active .pill-dot { background: #fff; opacity: 1; }
@@ -628,7 +627,6 @@
     .filter-habis.active { background: var(--habis-accent); color: #fff; border-color: var(--habis-accent); }
     .filter-habis.active .pill-dot { background: #fff; opacity: 1; }
 
-    /* SCROLLABLE MATERIAL AREA */
     .detail-scroll-body {
       flex: 1;
       overflow-y: auto;
@@ -641,7 +639,7 @@
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-left: 4px solid var(--utuh-accent);
-      border-radius: 7px;
+      border-radius: 6px;
       overflow: visible;
       position: relative;
       transition: background-color 0.14s, border-color 0.14s, box-shadow 0.14s;
@@ -652,26 +650,26 @@
 
     body.is-admin .mat-card.is-selectable { cursor: pointer; }
     body.is-admin .mat-card.is-selectable:hover {
-      box-shadow: 0 0 0 1px var(--sisa-accent), 0 4px 14px rgba(78, 131, 194, 0.22);
-      filter: brightness(1.12);
+      box-shadow: 0 0 0 1px var(--sisa-accent), 0 4px 12px rgba(9, 105, 218, 0.18);
     }
     body.is-admin .mat-card.is-habis-item { cursor: not-allowed; }
 
     .mat-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding: 8px 10px 5px; }
     .mat-card-title { font-size: 0.87rem; font-weight: 600; color: var(--text); line-height: 1.3; }
-    .mat-unit-inline { font-size: 0.76rem; font-weight: 500; color: var(--text-muted); }
+    .mat-unit-inline { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
     .mat-metrics { display: grid; grid-template-columns: repeat(3, 1fr); padding: 2px 10px 8px; gap: 6px; }
     .metric-cell { display: flex; flex-direction: column; }
-    .metric-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
-    .metric-value { font-size: 0.96rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+    .metric-label { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-light); }
+    .metric-value { font-family: var(--font-mono); font-size: 0.94rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 
-    .table-wrap { display: none; width: 100%; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .table-wrap { display: none; width: 100%; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     thead th {
       background-color: var(--bg-sidebar);
       color: var(--text-muted);
+      font-family: var(--font-mono);
       font-weight: 600;
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       text-align: left;
@@ -689,17 +687,17 @@
     tbody tr.state-utuh td:first-child { box-shadow: inset 4px 0 0 var(--utuh-accent); }
 
     body.is-admin tbody tr.is-selectable { cursor: pointer; position: relative; transition: filter 0.12s, box-shadow 0.12s; }
-    body.is-admin tbody tr.is-selectable:hover { filter: brightness(1.16); box-shadow: inset 0 0 0 1px var(--sisa-accent); }
+    body.is-admin tbody tr.is-selectable:hover { box-shadow: inset 0 0 0 1px var(--sisa-accent); }
     body.is-admin tbody tr.is-habis-item { cursor: not-allowed; }
 
-    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .center { text-align: center; white-space: nowrap; }
     .mat-name-cell { font-weight: 600; color: var(--text); }
-    .unit-tag { background: var(--tag-bg-subtle); border: 1px solid var(--border); color: var(--text-body); padding: 1px 6px; border-radius: 4px; font-size: 0.72rem; }
+    .unit-tag { font-family: var(--font-mono); background: var(--tag-bg-subtle); border: 1px solid var(--border); color: var(--text-body); padding: 1px 6px; border-radius: 4px; font-size: 0.7rem; }
 
     .empty-box {
       border: 1px dashed var(--border-strong);
-      border-radius: 7px;
+      border-radius: 6px;
       padding: 20px;
       text-align: center;
       font-size: 0.85rem;
@@ -707,7 +705,7 @@
       background: var(--bg-sidebar);
     }
 
-    /* MINI MODALS (LOGIN & TAKE MATERIAL BATCH) */
+    /* MINI MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -724,15 +722,18 @@
       max-width: 380px;
       background: var(--card-bg);
       border: 1px solid var(--border-strong);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       overflow: hidden;
     }
-    .mini-modal.take-batch-modal { max-width: 480px; max-height: 88vh; }
+    .mini-modal.take-batch-modal {
+      max-width: 480px;
+      max-height: 88vh;
+    }
     .mini-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
     .mini-modal-title { font-size: 1rem; font-weight: 700; color: var(--text); }
 
@@ -743,7 +744,6 @@
       overflow-y: auto;
       max-height: 46vh;
       padding-right: 2px;
-      -webkit-overflow-scrolling: touch;
     }
     .take-batch-item {
       display: flex;
@@ -753,7 +753,7 @@
       padding: 9px 10px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       transition: border-color 0.14s, background-color 0.14s;
     }
     .take-batch-item.is-filled { border-color: var(--closed-border); background: var(--closed-bg); }
@@ -762,19 +762,32 @@
     .take-batch-name { font-size: 0.84rem; font-weight: 600; color: var(--text); line-height: 1.25; word-break: break-word; }
     .take-batch-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.72rem; }
     .take-batch-qty-wrap { width: 92px; flex-shrink: 0; }
-    .take-batch-qty-wrap .mini-input { padding: 7px 9px; min-height: 36px; text-align: right; font-variant-numeric: tabular-nums; }
-    .take-batch-footer { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); flex-shrink: 0; }
-    .take-batch-helper { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .take-batch-qty-wrap .mini-input {
+      font-family: var(--font-mono);
+      padding: 7px 9px;
+      min-height: 36px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .take-batch-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .take-batch-helper { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--text-muted); }
     .take-batch-helper.has-items { color: var(--closed-text); }
     .take-batch-helper.has-error { color: var(--habis-badge-text); }
 
-    .sisa-helper { color: var(--sisa-badge-text); font-weight: 600; }
+    .sisa-helper { font-family: var(--font-mono); color: var(--sisa-badge-text); font-weight: 600; }
     .sisa-sim-pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       font-weight: 600;
       background: var(--closed-bg);
       color: var(--closed-text);
@@ -810,17 +823,17 @@
     .mini-input::placeholder { color: var(--text-light); opacity: 0.65; }
     .mini-input:focus { border-color: var(--sisa-accent); }
     .mini-input.is-invalid { border-color: var(--habis-accent); background: var(--habis-bg); color: var(--habis-badge-text); }
-    input[type="date"].mini-input { width: 100%; max-width: 100%; min-width: 0; text-align: left; }
+    input[type="date"].mini-input { font-family: var(--font-mono); width: 100%; max-width: 100%; min-width: 0; text-align: left; }
 
     .mini-error { font-size: 0.76rem; color: var(--habis-badge-text); font-weight: 500; }
-
     .mini-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+
     .btn-secondary {
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 600;
       padding: 9px 14px;
-      border-radius: 7px;
+      border-radius: 6px;
       border: 1px solid var(--border-strong);
       background: var(--bg-sidebar);
       color: var(--text-body);
@@ -828,12 +841,13 @@
       transition: background-color 0.15s, color 0.15s;
     }
     .btn-secondary:hover { background: var(--bg-hover); color: var(--text); }
+
     .btn-primary {
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 600;
       padding: 9px 16px;
-      border-radius: 7px;
+      border-radius: 6px;
       border: 1px solid var(--closed-border);
       background: var(--closed-bg);
       color: var(--closed-text);
@@ -852,7 +866,6 @@
       pointer-events: none;
     }
 
-    /* TOAST NOTICE */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -862,9 +875,10 @@
       background: #1f2428;
       color: #f0f0f0;
       border: 1px solid var(--border-strong);
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 8px 16px;
-      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
       font-weight: 600;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       white-space: nowrap;
@@ -952,8 +966,8 @@
           </div>
         </div>
 
-        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h2 id="detailAlamat" class="detail-title" style="margin-bottom:0;">-</h2>
+        <div class="detail-title-row">
+          <h2 id="detailAlamat" class="detail-title">-</h2>
           <span id="detailStatus" class="tag tag-running"><span class="tag-dot"></span><span id="detailStatusText">Berjalan</span></span>
         </div>
 
@@ -967,7 +981,7 @@
             <span class="selesai-inline-edit">
               <span class="prop-date-label">Selesai:</span>
               <span id="detailSelesai" class="prop-date-val">-</span>
-              <button type="button" id="editSelesaiBtn" class="icon-btn has-tooltip hidden" data-tooltip="Edit Tanggal Selesai" style="width:26px;height:26px;font-size:0.78rem;">✎</button>
+              <button type="button" id="editSelesaiBtn" class="icon-btn hidden" title="Edit Tanggal Selesai" style="width:26px;height:26px;font-size:0.78rem;">✎</button>
               <input type="date" id="selesaiDateInput" class="selesai-date-input hidden" />
               <button type="button" id="saveSelesaiBtn" class="icon-btn is-confirm hidden" title="Simpan Tanggal Selesai">✓</button>
               <button type="button" id="cancelSelesaiBtn" class="icon-btn hidden" title="Batal">×</button>
@@ -1155,7 +1169,9 @@
       try {
         const raw = localStorage.getItem(AUTH_KEY);
         return raw ? JSON.parse(raw) : null;
-      } catch { return null; }
+      } catch {
+        return null;
+      }
     }
 
     function updateAuthUI() {
@@ -1165,67 +1181,31 @@
       roleBadge.classList.toggle('is-admin', isAdmin);
       adminAuthBtn.textContent = isAdmin ? '🔓' : '🔒';
       adminAuthBtn.title = isAdmin ? 'Logout Admin' : 'Login Admin';
-      editSelesaiBtn.classList.toggle('hidden', !isAdmin);
       openBatchTakeBtn.classList.toggle('hidden', !isAdmin);
-      if (currentLocationIndex !== -1 && !session2Overlay.classList.contains('hidden')) {
-        renderDetailMaterials();
-      }
-    }
-
-    function jsonp(url) {
-      return new Promise((resolve, reject) => {
-        const cbName = 'trackerJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-        const script = document.createElement('script');
-        const timeout = setTimeout(() => { cleanup(); reject(new Error('Koneksi timeout.')); }, 15000);
-        function cleanup() {
-          clearTimeout(timeout);
-          delete window[cbName];
-          if (script.parentNode) script.parentNode.removeChild(script);
-        }
-        window[cbName] = data => { cleanup(); resolve(data); };
-        script.onerror = () => { cleanup(); reject(new Error('Gagal memuat data dari server.')); };
-        script.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
-        document.head.appendChild(script);
-      });
+      editSelesaiBtn.classList.toggle('hidden', !isAdmin);
     }
 
     function parseNum(val) {
       if (val === null || val === undefined || val === '') return 0;
-      const n = parseFloat(String(val).replace(/\./g, '').replace(',', '.'));
-      return isNaN(n) ? 0 : n;
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+      const s = String(val).trim().replace(/\s+/g, '');
+      if (s.includes(',') && s.includes('.')) return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0;
+      if (s.includes(',')) return parseFloat(s.replace(',', '.')) || 0;
+      return parseFloat(s) || 0;
     }
 
     function parseInputQty(val) {
       if (val === null || val === undefined) return NaN;
-      const cleaned = String(val).trim().replace(/\s+/g, '').replace(',', '.');
-      if (!cleaned) return NaN;
-      const n = parseFloat(cleaned);
+      const s = String(val).trim().replace(/\s+/g, '');
+      if (s === '') return NaN;
+      const normalized = s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s;
+      const n = Number(normalized);
       return isNaN(n) ? NaN : n;
     }
 
-    function fmtNum(val) {
-      const num = typeof val === 'number' ? val : parseFloat(val);
-      if (isNaN(num)) return String(val || '0');
-      return num.toLocaleString('id-ID', { maximumFractionDigits: 2 });
-    }
-
-    function parseDate(str) {
-      if (!str || str === '-') return null;
-      const s = String(str).trim();
-      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (dmy) return new Date(parseInt(dmy[3], 10), parseInt(dmy[2], 10) - 1, parseInt(dmy[1], 10));
-      const ymd = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
-      if (ymd) return new Date(parseInt(ymd[1], 10), parseInt(ymd[2], 10) - 1, parseInt(ymd[3], 10));
-      return null;
-    }
-
-    function toIsoDate(str) {
-      const d = parseDate(str);
-      if (!d) return '';
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+    function fmtNum(n) {
+      if (isNaN(n)) return '0';
+      return (+n.toFixed(4)).toString().replace('.', ',');
     }
 
     function todayIso() {
@@ -1233,38 +1213,52 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function getDurationDays(mulaiStr, selesaiStr) {
-      const start = parseDate(mulaiStr);
-      if (!start) return null;
-      const end = parseDate(selesaiStr) || new Date();
-      const startMid = new Date(start.getFullYear(), start.getMonth(), start.getDate());
-      const endMid = new Date(end.getFullYear(), end.getMonth(), end.getDate());
-      const diff = Math.round((endMid - startMid) / 86400000);
-      return diff >= 0 ? diff + 1 : 1;
+    function toIsoDate(str) {
+      if (!str) return '';
+      const s = String(str).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m) return `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`;
+      return '';
     }
 
     function getMatState(row) {
-      const sisa = parseNum(row.sisa);
+      const rab = parseNum(row.rab);
       const take = parseNum(row.take);
-      if (sisa <= 0 && parseNum(row.rab) > 0) return 'habis';
+      const sisa = parseNum(row.sisa);
+      if (rab > 0 && sisa <= 0) return 'habis';
       if (take > 0 && sisa > 0) return 'sisa';
       return 'utuh';
     }
 
-    function stateOrder(state) {
-      if (state === 'utuh') return 0;
-      if (state === 'sisa') return 1;
-      return 2;
+    function jsonpFetch(url) {
+      return new Promise((resolve, reject) => {
+        const cb = 'trackerJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        window[cb] = data => {
+          delete window[cb];
+          script.remove();
+          resolve(data);
+        };
+        script.onerror = () => {
+          delete window[cb];
+          script.remove();
+          reject(new Error('Gagal menghubungi server Apps Script.'));
+        };
+        script.src = `${url}${url.includes('?') ? '&' : '?'}callback=${cb}`;
+        document.head.appendChild(script);
+      });
     }
 
     async function loadSources() {
       loadingBox.classList.remove('hidden');
       errorBox.classList.add('hidden');
       try {
-        const res = await jsonp(APPS_SCRIPT_URL + '?action=sources');
-        if (res.status !== 'ok') throw new Error(res.message || 'Gagal memuat daftar sumber.');
-        sourcesList = res.sources || [];
-        sumberSelect.innerHTML = sourcesList.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
+        const data = await jsonpFetch(`${APPS_SCRIPT_URL}?action=sources`);
+        if (data.status !== 'ok') throw new Error(data.message);
+        sourcesList = data.sources || [];
+        sumberSelect.innerHTML = '<option value="">Pilih Sumber Data...</option>' +
+          sourcesList.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
         if (sourcesList.length > 0) {
           sumberSelect.value = sourcesList[0].key;
           await loadSourceData(sourcesList[0].key);
@@ -1273,7 +1267,7 @@
         }
       } catch (err) {
         loadingBox.classList.add('hidden');
-        errorBox.textContent = err.message;
+        errorBox.textContent = err.message || 'Gagal memuat daftar sumber data.';
         errorBox.classList.remove('hidden');
       }
     }
@@ -1284,21 +1278,19 @@
       currentSourceLabel = found ? found.label : key;
       loadingBox.classList.remove('hidden');
       errorBox.classList.add('hidden');
-      topbarRefreshBtn.classList.add('loading');
-      locationList.innerHTML = '';
-      emptyLocationBox.classList.add('hidden');
       searchInput.disabled = true;
+      topbarRefreshBtn.classList.add('loading');
 
       try {
-        const res = await jsonp(APPS_SCRIPT_URL + '?sumber=' + encodeURIComponent(key));
-        if (res.status !== 'ok') throw new Error(res.message || 'Gagal mengambil data.');
-        rawRows = res.data || [];
+        const data = await jsonpFetch(`${APPS_SCRIPT_URL}?sumber=${encodeURIComponent(key)}`);
+        if (data.status !== 'ok') throw new Error(data.message);
+        rawRows = data.data || [];
         buildLocations();
         searchInput.disabled = false;
         loadingBox.classList.add('hidden');
       } catch (err) {
         loadingBox.classList.add('hidden');
-        errorBox.textContent = err.message;
+        errorBox.textContent = err.message || 'Gagal memuat data.';
         errorBox.classList.remove('hidden');
       } finally {
         topbarRefreshBtn.classList.remove('loading');
@@ -1310,9 +1302,11 @@
       const ppjuSet = new Set();
 
       rawRows.forEach(r => {
-        const key = `${r.ppju}||${r.alamat}`;
-        if (!map.has(key)) {
-          map.set(key, {
+        if (!r.ppju || !r.alamat) return;
+        ppjuSet.add(r.ppju);
+        const k = `${r.ppju}|||${r.alamat}`;
+        if (!map.has(k)) {
+          map.set(k, {
             ppju: r.ppju,
             alamat: r.alamat,
             mulai: r.mulai || '',
@@ -1320,47 +1314,44 @@
             materials: []
           });
         }
-        const loc = map.get(key);
+        const loc = map.get(k);
         if (!loc.mulai && r.mulai) loc.mulai = r.mulai;
         if (!loc.selesai && r.selesai) loc.selesai = r.selesai;
         if (r.material) loc.materials.push(r);
-        if (r.ppju) ppjuSet.add(r.ppju);
       });
 
       allLocations = Array.from(map.values()).sort((a, b) => {
         const aClosed = !!a.selesai;
         const bClosed = !!b.selesai;
         if (aClosed !== bClosed) return aClosed ? 1 : -1;
-        const da = parseDate(a.mulai) || new Date(0);
-        const db = parseDate(b.mulai) || new Date(0);
-        return db - da;
+        return a.alamat.localeCompare(b.alamat, 'id');
       });
 
-      const ppjuList = Array.from(ppjuSet).sort();
       ppjuColorMap = {};
-      ppjuList.forEach((p, idx) => { ppjuColorMap[p] = idx % 4; });
+      Array.from(ppjuSet).sort((a, b) => a.localeCompare(b, 'id')).forEach((p, idx) => {
+        ppjuColorMap[p] = idx % 4;
+      });
 
-      renderPpjuPills(ppjuList);
-      filterRows.classList.toggle('hidden', ppjuList.length === 0);
-      ppjuFilterGroup.classList.toggle('hidden', ppjuList.length === 0);
       applyFilters();
     }
 
-    function renderPpjuPills(ppjuList) {
-      ppjuPills.innerHTML = ppjuList.map(p => {
-        const count = allLocations.filter(l => l.ppju === p).length;
-        const cIdx = ppjuColorMap[p] ?? 0;
-        const activeClass = activePpju === p ? 'active' : '';
-        return `<button type="button" class="pill-btn ppju-color-${cIdx} ${activeClass}" data-ppju="${p}">
-          <span class="pill-dot"></span>${p}<span class="ppju-count">(${count})</span>
-        </button>`;
+    function renderPpjuPills(counts) {
+      const names = Object.keys(ppjuColorMap);
+      if (names.length === 0) {
+        filterRows.classList.add('hidden');
+        ppjuFilterGroup.classList.add('hidden');
+        return;
+      }
+      filterRows.classList.remove('hidden');
+      ppjuFilterGroup.classList.remove('hidden');
+      ppjuPills.innerHTML = names.map(p => {
+        const c = ppjuColorMap[p];
+        const active = activePpju === p ? ' active' : '';
+        return `<button type="button" class="pill-btn ppju-color-${c}${active}" data-ppju="${p.replace(/"/g, '&quot;')}"><span class="pill-dot"></span>${p} <span class="ppju-count">(${counts[p] || 0})</span></button>`;
       }).join('');
-
       ppjuPills.querySelectorAll('[data-ppju]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const val = btn.dataset.ppju;
-          activePpju = activePpju === val ? '' : val;
-          renderPpjuPills(ppjuList);
+          activePpju = activePpju === btn.dataset.ppju ? '' : btn.dataset.ppju;
           applyFilters();
         });
       });
@@ -1370,66 +1361,67 @@
       const q = searchInput.value.trim().toLowerCase();
       clearSearchBtn.classList.toggle('hidden', !q);
 
-      const byPpjuAndSearch = allLocations.filter(loc => {
-        if (activePpju && loc.ppju !== activePpju) return false;
-        if (q && !loc.alamat.toLowerCase().includes(q)) return false;
+      const ppjuCounts = {};
+      allLocations.forEach(l => {
+        ppjuCounts[l.ppju] = (ppjuCounts[l.ppju] || 0) + 1;
+      });
+      renderPpjuPills(ppjuCounts);
+
+      const base = allLocations.filter(l => {
+        if (activePpju && l.ppju !== activePpju) return false;
+        if (q && !l.alamat.toLowerCase().includes(q)) return false;
         return true;
       });
 
-      const runningCount = byPpjuAndSearch.filter(l => !l.selesai).length;
-      const closedCount = byPpjuAndSearch.filter(l => !!l.selesai).length;
+      const runCount = base.filter(l => !l.selesai).length;
+      const doneCount = base.filter(l => !!l.selesai).length;
 
-      dirMetaBar.classList.remove('hidden');
-      const totalHtml = activePpju
-        ? ''
-        : `<button type="button" class="stat-btn stat-total ${activeLocStatus === '' ? 'active' : ''}" data-stat-filter="">${byPpjuAndSearch.length} Lokasi</button><span class="stat-sep">·</span>`;
-      dirStats.innerHTML = `${totalHtml}
-        <button type="button" class="stat-btn stat-running ${activeLocStatus === 'running' ? 'active' : ''}" data-stat-filter="running">${runningCount} Berjalan</button>
+      dirMetaBar.classList.toggle('hidden', allLocations.length === 0);
+      dirStats.innerHTML = `
+        ${!activePpju ? `<button type="button" class="stat-btn stat-total${activeLocStatus === '' ? ' active' : ''}" data-stat="">${base.length} Lokasi</button><span class="stat-sep">·</span>` : ''}
+        <button type="button" class="stat-btn stat-running${activeLocStatus === 'running' ? ' active' : ''}" data-stat="running">${runCount} Berjalan</button>
         <span class="stat-sep">·</span>
-        <button type="button" class="stat-btn stat-closed ${activeLocStatus === 'closed' ? 'active' : ''}" data-stat-filter="closed">${closedCount} Selesai</button>`;
-
-      dirStats.querySelectorAll('[data-stat-filter]').forEach(btn => {
+        <button type="button" class="stat-btn stat-closed${activeLocStatus === 'closed' ? ' active' : ''}" data-stat="closed">${doneCount} Selesai</button>
+      `;
+      dirStats.querySelectorAll('[data-stat]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const f = btn.dataset.statFilter;
-          activeLocStatus = activeLocStatus === f ? '' : f;
+          activeLocStatus = activeLocStatus === btn.dataset.stat ? '' : btn.dataset.stat;
           applyFilters();
         });
       });
 
-      currentFilteredLocations = byPpjuAndSearch.filter(loc => {
-        if (activeLocStatus === 'running' && loc.selesai) return false;
-        if (activeLocStatus === 'closed' && !loc.selesai) return false;
+      currentFilteredLocations = base.filter(l => {
+        if (activeLocStatus === 'running' && l.selesai) return false;
+        if (activeLocStatus === 'closed' && !l.selesai) return false;
         return true;
       });
 
-      renderLocationList();
+      renderLocations();
     }
 
-    function renderLocationList() {
+    function renderLocations() {
       if (currentFilteredLocations.length === 0) {
         locationList.innerHTML = '';
         emptyLocationBox.classList.remove('hidden');
         return;
       }
       emptyLocationBox.classList.add('hidden');
-      locationList.innerHTML = currentFilteredLocations.map((loc, idx) => {
-        const isClosed = !!loc.selesai;
-        const cIdx = ppjuColorMap[loc.ppju] ?? 0;
-        const dur = getDurationDays(loc.mulai, loc.selesai);
-        const dateRange = `${loc.mulai || '-'} – ${isClosed ? loc.selesai : 'Sekarang'}`;
+      locationList.innerHTML = currentFilteredLocations.map((l, idx) => {
+        const isClosed = !!l.selesai;
+        const c = ppjuColorMap[l.ppju] || 0;
+        const dateRange = `${l.mulai || '-'} – ${isClosed ? l.selesai : 'Sekarang'}`;
         return `
-          <button type="button" class="loc-card ${isClosed ? 'is-closed' : ''}" data-loc-idx="${idx}">
+          <button type="button" class="loc-card${isClosed ? ' is-closed' : ''}" data-loc-idx="${idx}">
             <div class="loc-card-top">
-              <div class="loc-card-title">${loc.alamat}</div>
+              <div class="loc-card-title">${l.alamat}</div>
               <div class="loc-card-right">
-                <span class="mini-badge ppju-color-${cIdx}">${loc.ppju}</span>
-                <span class="loc-item-count">${loc.materials.length} item</span>
+                <span class="mini-badge ppju-color-${c}">${l.ppju}</span>
+                <span class="loc-item-count">${l.materials.length} item</span>
               </div>
             </div>
             <div class="loc-card-bottom">
               <span class="tag ${isClosed ? 'tag-closed' : 'tag-running'}"><span class="tag-dot"></span>${isClosed ? 'Selesai' : 'Berjalan'}</span>
               <span class="loc-date">${dateRange}</span>
-              ${dur !== null ? `<span class="duration-pill">${dur} hari</span>` : ''}
             </div>
           </button>`;
       }).join('');
@@ -1443,39 +1435,29 @@
       currentLocationIndex = idx;
       const loc = currentFilteredLocations[idx];
       if (!loc) return;
-
-      activeMatFilter = '';
-      detailAlamat.textContent = loc.alamat;
-      detailSumber.textContent = currentSourceLabel;
-      const cIdx = ppjuColorMap[loc.ppju] ?? 0;
-      detailPpjuBadge.textContent = loc.ppju;
-      detailPpjuBadge.className = `mini-badge ppju-color-${cIdx}`;
-
       const isClosed = !!loc.selesai;
+
+      detailAlamat.textContent = loc.alamat;
       detailStatus.className = `tag ${isClosed ? 'tag-closed' : 'tag-running'}`;
       detailStatusText.textContent = isClosed ? 'Selesai' : 'Berjalan';
+      detailSumber.textContent = currentSourceLabel;
+      const c = ppjuColorMap[loc.ppju] || 0;
+      detailPpjuBadge.className = `mini-badge ppju-color-${c}`;
+      detailPpjuBadge.textContent = loc.ppju;
+      detailPpjuBadge.classList.remove('hidden');
 
       detailMulai.textContent = loc.mulai || '-';
       detailSelesai.textContent = loc.selesai || '-';
-      selesaiDateInput.classList.add('hidden', 'is-invalid');
+      detailDurasi.classList.add('hidden');
+      selesaiDateInput.classList.add('hidden');
       saveSelesaiBtn.classList.add('hidden');
       cancelSelesaiBtn.classList.add('hidden');
       detailSelesai.classList.remove('hidden');
       editSelesaiBtn.classList.toggle('hidden', !adminAuth);
-      openBatchTakeBtn.classList.toggle('hidden', !adminAuth);
-
-      const dur = getDurationDays(loc.mulai, loc.selesai);
-      if (dur !== null) {
-        detailDurasi.textContent = `${dur} hari`;
-        detailDurasi.classList.remove('hidden');
-      } else {
-        detailDurasi.classList.add('hidden');
-      }
 
       prevLocBtn.disabled = idx <= 0;
-      prevLocBtn.textContent = idx > 0 ? `‹ ${currentFilteredLocations[idx - 1].alamat}` : '‹ Sebelumnya';
       nextLocBtn.disabled = idx >= currentFilteredLocations.length - 1;
-      nextLocBtn.textContent = idx < currentFilteredLocations.length - 1 ? `${currentFilteredLocations[idx + 1].alamat} ›` : 'Berikutnya ›';
+      activeMatFilter = '';
 
       renderDetailMaterials();
       session2Overlay.classList.remove('hidden');
@@ -1484,19 +1466,19 @@
     function renderDetailMaterials() {
       const loc = currentFilteredLocations[currentLocationIndex];
       if (!loc) return;
-
+      const order = { utuh: 0, sisa: 1, habis: 2 };
       const sorted = [...loc.materials].sort((a, b) => {
-        const diff = stateOrder(getMatState(a)) - stateOrder(getMatState(b));
-        if (diff !== 0) return diff;
+        const sa = order[getMatState(a)];
+        const sb = order[getMatState(b)];
+        if (sa !== sb) return sa - sb;
         return String(a.material || '').localeCompare(String(b.material || ''), 'id');
       });
 
-      const utuhCount = sorted.filter(m => getMatState(m) === 'utuh').length;
-      const sisaCount = sorted.filter(m => getMatState(m) === 'sisa').length;
-      const habisCount = sorted.filter(m => getMatState(m) === 'habis').length;
-      countUtuh.textContent = utuhCount;
-      countSisa.textContent = sisaCount;
-      countHabis.textContent = habisCount;
+      const counts = { utuh: 0, sisa: 0, habis: 0 };
+      sorted.forEach(m => counts[getMatState(m)]++);
+      countUtuh.textContent = counts.utuh;
+      countSisa.textContent = counts.sisa;
+      countHabis.textContent = counts.habis;
       rowCount.textContent = `${sorted.length} item`;
 
       document.querySelectorAll('[data-mat-filter]').forEach(btn => {
@@ -1513,34 +1495,33 @@
       emptyMaterialBox.classList.add('hidden');
 
       const stateLabel = { utuh: 'Utuh', sisa: 'Ada Sisa', habis: 'Habis' };
-
-      materialCards.innerHTML = filtered.map((m, idx) => {
+      materialCards.innerHTML = filtered.map((m, i) => {
         const st = getMatState(m);
         const cls = st === 'habis' ? 'is-habis-item' : 'is-selectable';
         return `
-          <div class="mat-card state-${st} ${cls}" data-mat-idx="${idx}">
+          <div class="mat-card state-${st} ${cls}" data-mat-idx="${i}">
             <div class="mat-card-top">
               <div class="mat-card-title">${m.material} <span class="mat-unit-inline">· ${m.satuan}</span></div>
               <span class="tag tag-${st}"><span class="tag-dot"></span>${stateLabel[st]}</span>
             </div>
             <div class="mat-metrics">
               <div class="metric-cell"><span class="metric-label">RAB</span><span class="metric-value">${m.rab}</span></div>
-              <div class="metric-cell"><span class="metric-label">Diambil</span><span class="metric-value">${m.take}</span></div>
-              <div class="metric-cell"><span class="metric-label">Sisa</span><span class="metric-value">${m.sisa}</span></div>
+              <div class="metric-cell"><span class="metric-label">Diambil</span><span class="metric-value metric-take">${m.take}</span></div>
+              <div class="metric-cell"><span class="metric-label">Sisa</span><span class="metric-value metric-sisa">${m.sisa}</span></div>
             </div>
           </div>`;
       }).join('');
 
-      materialTableBody.innerHTML = filtered.map((m, idx) => {
+      materialTableBody.innerHTML = filtered.map((m, i) => {
         const st = getMatState(m);
         const cls = st === 'habis' ? 'is-habis-item' : 'is-selectable';
         return `
-          <tr class="state-${st} ${cls}" data-mat-idx="${idx}">
-            <td class="center">${idx + 1}</td>
+          <tr class="state-${st} ${cls}" data-mat-idx="${i}">
+            <td class="center">${i + 1}</td>
             <td class="mat-name-cell">${m.material}</td>
             <td class="num">${m.rab}</td>
             <td class="num">${m.take}</td>
-            <td class="num" style="font-weight:700;">${m.sisa}</td>
+            <td class="num">${m.sisa}</td>
             <td class="center"><span class="unit-tag">${m.satuan}</span></td>
             <td class="center"><span class="tag tag-${st}"><span class="tag-dot"></span>${stateLabel[st]}</span></td>
           </tr>`;
@@ -1602,7 +1583,7 @@
         } else {
           selectedCount++;
           itemEl.classList.add('is-filled');
-          const rem = Math.max(0, +(sisa - qty).toFixed(4));
+          const rem = sisa - qty;
           simPill.className = 'sisa-sim-pill';
           simPill.textContent = rem === 0 ? '→ Sisa: 0 (Habis)' : `→ Sisa: ${fmtNum(rem)} ${satuan}`;
           simPill.classList.remove('hidden');
@@ -1655,7 +1636,7 @@
               </div>
             </div>
             <div class="take-batch-qty-wrap">
-              <input type="text" inputmode="decimal" class="mini-input take-batch-qty" placeholder="Qty" autocomplete="off" />
+              <input type="text" inputmode="decimal" class="mini-input take-batch-qty" placeholder="Qty" />
             </div>
           </div>`;
       }).join('');
@@ -1853,6 +1834,7 @@
       if (!tanggal || items.length === 0) return;
 
       confirmTakeBtn.disabled = true;
+      confirmTakeBtn.textContent = 'Menyimpan...';
       try {
         const res = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
@@ -1878,6 +1860,8 @@
         takeErrorMsg.textContent = err.message;
         takeErrorMsg.classList.remove('hidden');
         updateTakeValidation();
+      } finally {
+        confirmTakeBtn.textContent = 'Konfirmasi';
       }
     });
 
