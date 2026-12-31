@@ -889,6 +889,138 @@
     .toast.is-error { background: var(--habis-bg); color: var(--habis-badge-text); border-color: var(--habis-border); }
     .toast.is-ok { background: var(--closed-bg); color: var(--closed-text); border-color: var(--closed-border); }
 
+    /* TABS & REKAP GLOBAL & RIWAYAT */
+    .btn-rekap {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s, border-color 0.14s;
+    }
+    .btn-rekap:hover { background: var(--bg-hover); border-color: var(--sisa-accent); }
+
+    .detail-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .detail-tab-btn {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.14s, border-color 0.14s;
+    }
+    .detail-tab-btn:hover { color: var(--text); }
+    .detail-tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--sisa-accent);
+    }
+
+    .rekap-modal {
+      max-width: 780px;
+      max-height: 88vh;
+    }
+    .rekap-scroll {
+      overflow-y: auto;
+      max-height: 58vh;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .rekap-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg-sidebar);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .rekap-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .rekap-table tr:last-child td { border-bottom: none; }
+    .progress-mini {
+      width: 100%;
+      min-width: 56px;
+      height: 6px;
+      background: var(--tag-bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .progress-mini-fill {
+      height: 100%;
+      background: var(--sisa-accent);
+      border-radius: 999px;
+    }
+    .progress-mini-fill.is-full { background: var(--habis-accent); }
+
+    .history-list { display: flex; flex-direction: column; gap: 10px; }
+    .history-day-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .history-day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 11px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .history-day-items { display: flex; flex-direction: column; }
+    .history-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .history-item-row:last-child { border-bottom: none; }
+    .history-item-qty {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--sisa-badge-text);
+      white-space: nowrap;
+    }
+
     @media (min-width: 640px) {
       .material-cards { display: none; }
       .table-wrap { display: block; }
@@ -942,6 +1074,7 @@
 
       <div id="dirMetaBar" class="dir-meta-bar hidden">
         <div id="dirStats" class="dir-stats"></div>
+        <button type="button" id="openRekapBtn" class="btn-rekap">📊 Rekap Material</button>
       </div>
     </div>
 
@@ -990,13 +1123,13 @@
           </div>
         </div>
 
-        <div class="section-header">
-          <span class="section-title">Rincian Material</span>
-          <span id="rowCount" class="section-count">0 item</span>
-          <button type="button" id="openBatchTakeBtn" class="btn-take-batch hidden">+ Ambil Material</button>
+        <div class="detail-tabs" role="tablist">
+          <button type="button" class="detail-tab-btn active" data-detail-tab="material">Rincian Material (<span id="rowCount">0</span>)</button>
+          <button type="button" class="detail-tab-btn" data-detail-tab="history">Riwayat Pengambilan (<span id="historyCount">0</span>)</button>
+          <button type="button" id="openBatchTakeBtn" class="btn-take-batch hidden" style="margin-bottom:4px;">+ Ambil Material</button>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter Status Material">
+        <div id="detailMatFilterBar" class="filter-bar" role="group" aria-label="Filter Status Material">
           <button type="button" class="pill-btn filter-utuh" data-mat-filter="utuh">
             <span class="pill-dot"></span>Utuh (<span id="countUtuh">0</span>)
           </button>
@@ -1010,24 +1143,62 @@
       </div>
 
       <div class="detail-scroll-body">
-        <div id="materialCards" class="material-cards"></div>
-        <div id="desktopTableWrap" class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th class="center">No</th>
-                <th>Material</th>
-                <th class="num">RAB</th>
-                <th class="num">Diambil</th>
-                <th class="num">Sisa</th>
-                <th class="center">Satuan</th>
-                <th class="center">Status</th>
-              </tr>
-            </thead>
-            <tbody id="materialTableBody"></tbody>
-          </table>
+        <div id="detailMaterialPane">
+          <div id="materialCards" class="material-cards"></div>
+          <div id="desktopTableWrap" class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="center">No</th>
+                  <th>Material</th>
+                  <th class="num">RAB</th>
+                  <th class="num">Diambil</th>
+                  <th class="num">Sisa</th>
+                  <th class="center">Satuan</th>
+                  <th class="center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="materialTableBody"></tbody>
+            </table>
+          </div>
+          <div id="emptyMaterialBox" class="empty-box hidden">Tidak Ada Material Yang Sesuai Filter.</div>
         </div>
-        <div id="emptyMaterialBox" class="empty-box hidden">Tidak Ada Material Yang Sesuai Filter.</div>
+        <div id="detailHistoryPane" class="hidden">
+          <div id="historyList" class="history-list"></div>
+          <div id="emptyHistoryBox" class="empty-box hidden">Belum ada riwayat pengambilan harian untuk lokasi ini.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REKAP TOTAL MATERIAL (GLOBAL) -->
+  <div id="rekapModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="mini-modal rekap-modal">
+      <div class="mini-modal-head">
+        <div>
+          <div class="mini-modal-title">Rekap Total Material</div>
+          <div id="rekapSubtitle" style="font-size:0.72rem;color:var(--text-muted);font-family:var(--font-mono);">Semua Lokasi</div>
+        </div>
+        <button type="button" id="closeRekapModal" class="icon-btn" title="Tutup">×</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="rekapSearchInput" class="search-input" placeholder="Cari nama material..." autocomplete="off" />
+      </div>
+      <div class="rekap-scroll">
+        <table class="rekap-table">
+          <thead>
+            <tr>
+              <th>Material</th>
+              <th class="num">Total RAB</th>
+              <th class="num">Diambil</th>
+              <th class="num">Sisa</th>
+              <th class="center">Satuan</th>
+              <th class="num">%</th>
+            </tr>
+          </thead>
+          <tbody id="rekapTableBody"></tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -1131,6 +1302,19 @@
     const saveSelesaiBtn = document.getElementById('saveSelesaiBtn');
     const cancelSelesaiBtn = document.getElementById('cancelSelesaiBtn');
     const rowCount = document.getElementById('rowCount');
+    const historyCount = document.getElementById('historyCount');
+    const detailMatFilterBar = document.getElementById('detailMatFilterBar');
+    const detailMaterialPane = document.getElementById('detailMaterialPane');
+    const detailHistoryPane = document.getElementById('detailHistoryPane');
+    const historyList = document.getElementById('historyList');
+    const emptyHistoryBox = document.getElementById('emptyHistoryBox');
+    const openRekapBtn = document.getElementById('openRekapBtn');
+    const rekapModal = document.getElementById('rekapModal');
+    const closeRekapModal = document.getElementById('closeRekapModal');
+    const rekapSubtitle = document.getElementById('rekapSubtitle');
+    const rekapSearchInput = document.getElementById('rekapSearchInput');
+    const rekapTableBody = document.getElementById('rekapTableBody');
+    let activeDetailTab = 'material';
     const openBatchTakeBtn = document.getElementById('openBatchTakeBtn');
     const countUtuh = document.getElementById('countUtuh');
     const countSisa = document.getElementById('countSisa');
@@ -1458,9 +1642,110 @@
       prevLocBtn.disabled = idx <= 0;
       nextLocBtn.disabled = idx >= currentFilteredLocations.length - 1;
       activeMatFilter = '';
+      activeDetailTab = 'material';
+      switchDetailTab('material');
 
       renderDetailMaterials();
+      renderDetailHistory();
       session2Overlay.classList.remove('hidden');
+    }
+
+    function switchDetailTab(tab) {
+      activeDetailTab = tab;
+      document.querySelectorAll('[data-detail-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.detailTab === tab);
+      });
+      const isMat = tab === 'material';
+      detailMatFilterBar.classList.toggle('hidden', !isMat);
+      detailMaterialPane.classList.toggle('hidden', !isMat);
+      detailHistoryPane.classList.toggle('hidden', isMat);
+    }
+
+    function renderDetailHistory() {
+      const loc = currentFilteredLocations[currentLocationIndex];
+      if (!loc) return;
+      const byDate = new Map();
+      loc.materials.forEach(m => {
+        const hist = Array.isArray(m.history) ? m.history : [];
+        hist.forEach(h => {
+          if (!h.tanggal || !h.qty) return;
+          if (!byDate.has(h.tanggal)) byDate.set(h.tanggal, []);
+          byDate.get(h.tanggal).push({ material: m.material, qty: h.qty, satuan: m.satuan || '' });
+        });
+      });
+
+      const dates = Array.from(byDate.keys()).sort((a, b) => b.localeCompare(a));
+      historyCount.textContent = dates.length;
+      if (dates.length === 0) {
+        historyList.innerHTML = '';
+        emptyHistoryBox.classList.remove('hidden');
+        return;
+      }
+      emptyHistoryBox.classList.add('hidden');
+      historyList.innerHTML = dates.map(d => {
+        const items = byDate.get(d);
+        return `
+          <div class="history-day-card">
+            <div class="history-day-head">
+              <span>📅 ${d}</span>
+              <span>${items.length} item</span>
+            </div>
+            <div class="history-day-items">
+              ${items.map(it => `
+                <div class="history-item-row">
+                  <span>${it.material}</span>
+                  <span class="history-item-qty">+${fmtNum(it.qty)} ${it.satuan}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderRekapGlobal() {
+      const q = rekapSearchInput.value.trim().toLowerCase();
+      const scope = currentFilteredLocations;
+      rekapSubtitle.textContent = `${activePpju ? 'PPJU: ' + activePpju + ' · ' : 'Semua PPJU · '}${scope.length} Lokasi`;
+
+      const agg = new Map();
+      scope.forEach(l => {
+        l.materials.forEach(m => {
+          const name = String(m.material || '').trim();
+          if (!name) return;
+          const satuan = String(m.satuan || '').trim();
+          const key = `${name.toLowerCase()}|||${satuan.toLowerCase()}`;
+          if (!agg.has(key)) agg.set(key, { material: name, satuan, rab: 0, take: 0, sisa: 0 });
+          const entry = agg.get(key);
+          entry.rab += parseNum(m.rab);
+          entry.take += parseNum(m.take);
+          entry.sisa += parseNum(m.sisa);
+        });
+      });
+
+      const list = Array.from(agg.values())
+        .filter(x => !q || x.material.toLowerCase().includes(q))
+        .sort((a, b) => a.material.localeCompare(b.material, 'id'));
+
+      if (list.length === 0) {
+        rekapTableBody.innerHTML = `<tr><td colspan="6" class="center" style="padding:18px;color:var(--text-muted);">Tidak ada material yang cocok.</td></tr>`;
+        return;
+      }
+
+      rekapTableBody.innerHTML = list.map(x => {
+        const pct = x.rab > 0 ? Math.min(100, Math.round((x.take / x.rab) * 100)) : 0;
+        return `
+          <tr>
+            <td class="mat-name-cell">${x.material}</td>
+            <td class="num">${fmtNum(x.rab)}</td>
+            <td class="num">${fmtNum(x.take)}</td>
+            <td class="num" style="font-weight:700;">${fmtNum(x.sisa)}</td>
+            <td class="center"><span class="unit-tag">${x.satuan}</span></td>
+            <td class="num" style="min-width:68px;">
+              <span>${pct}%</span>
+              <div class="progress-mini"><div class="progress-mini-fill${pct >= 100 ? ' is-full' : ''}" style="width:${pct}%;"></div></div>
+            </td>
+          </tr>`;
+      }).join('');
     }
 
     function renderDetailMaterials() {
@@ -1479,7 +1764,7 @@
       countUtuh.textContent = counts.utuh;
       countSisa.textContent = counts.sisa;
       countHabis.textContent = counts.habis;
-      rowCount.textContent = `${sorted.length} item`;
+      rowCount.textContent = sorted.length;
 
       document.querySelectorAll('[data-mat-filter]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.matFilter === activeMatFilter);
@@ -1687,6 +1972,18 @@
         renderDetailMaterials();
       });
     });
+
+    document.querySelectorAll('[data-detail-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchDetailTab(btn.dataset.detailTab));
+    });
+
+    openRekapBtn.addEventListener('click', () => {
+      rekapSearchInput.value = '';
+      renderRekapGlobal();
+      rekapModal.classList.remove('hidden');
+    });
+    closeRekapModal.addEventListener('click', () => rekapModal.classList.add('hidden'));
+    rekapSearchInput.addEventListener('input', renderRekapGlobal);
 
     closeDetailBtn.addEventListener('click', () => session2Overlay.classList.add('hidden'));
     prevLocBtn.addEventListener('click', () => { if (currentLocationIndex > 0) openDetail(currentLocationIndex - 1); });
