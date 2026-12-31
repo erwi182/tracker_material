@@ -1194,6 +1194,14 @@
       return isNaN(n) ? 0 : n;
     }
 
+    function parseInputQty(val) {
+      if (val === null || val === undefined) return NaN;
+      const cleaned = String(val).trim().replace(/\s+/g, '').replace(',', '.');
+      if (!cleaned) return NaN;
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? NaN : n;
+    }
+
     function fmtNum(val) {
       const num = typeof val === 'number' ? val : parseFloat(val);
       if (isNaN(num)) return String(val || '0');
@@ -1570,15 +1578,15 @@
       takeBatchList.querySelectorAll('.take-batch-item').forEach(itemEl => {
         const input = itemEl.querySelector('.take-batch-qty');
         const simPill = itemEl.querySelector('.sisa-sim-pill');
-        const sisa = parseNum(itemEl.dataset.sisa);
+        const sisa = parseFloat(itemEl.dataset.sisa) || 0;
         const satuan = itemEl.dataset.satuan || '';
         const rawVal = input.value;
-        const qty = parseFloat(rawVal);
+        const qty = parseInputQty(rawVal);
 
         itemEl.classList.remove('is-filled', 'is-invalid');
         input.classList.remove('is-invalid');
 
-        if (rawVal === '' || isNaN(qty) || qty <= 0) {
+        if (rawVal.trim() === '' || isNaN(qty) || qty <= 0) {
           simPill.classList.add('hidden');
           return;
         }
@@ -1593,7 +1601,7 @@
         } else {
           selectedCount++;
           itemEl.classList.add('is-filled');
-          const rem = sisa - qty;
+          const rem = Math.max(0, +(sisa - qty).toFixed(4));
           simPill.className = 'sisa-sim-pill';
           simPill.textContent = rem === 0 ? '→ Sisa: 0 (Habis)' : `→ Sisa: ${fmtNum(rem)} ${satuan}`;
           simPill.classList.remove('hidden');
@@ -1646,7 +1654,7 @@
               </div>
             </div>
             <div class="take-batch-qty-wrap">
-              <input type="number" class="mini-input take-batch-qty" placeholder="Qty" step="any" min="0" />
+              <input type="text" inputmode="decimal" class="mini-input take-batch-qty" placeholder="Qty" autocomplete="off" />
             </div>
           </div>`;
       }).join('');
@@ -1836,9 +1844,9 @@
       const tanggal = takeDateInput.value;
       const items = [];
       takeBatchList.querySelectorAll('.take-batch-item').forEach(itemEl => {
-        const qty = parseFloat(itemEl.querySelector('.take-batch-qty').value);
+        const qty = parseInputQty(itemEl.querySelector('.take-batch-qty').value);
         if (!isNaN(qty) && qty > 0) {
-          items.push({ material: itemEl.dataset.material, qty });
+          items.push({ material: itemEl.dataset.material, qty: String(qty).replace('.', ',') });
         }
       });
       if (!tanggal || items.length === 0) return;
