@@ -229,6 +229,8 @@
     .search-wrap { position: relative; }
     .search-input { padding-left: 32px; padding-right: 30px; }
     .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; color: var(--text-light); pointer-events: none; }
+    .search-input:disabled { opacity: 0.65; cursor: not-allowed; }
+    .is-loading-disabled { opacity: 0.45; pointer-events: none; cursor: not-allowed; }
     .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border: none; background: transparent; color: var(--text-light); font-size: 1rem; border-radius: 4px; cursor: pointer; }
     .search-clear:hover { background: var(--bg-hover); color: var(--text); }
 
@@ -769,7 +771,7 @@
           </div>
         </div>
         <div class="search-wrap">
-          <span class="search-icon">🔍</span>
+          <span id="searchIcon" class="search-icon">🔍</span>
           <input type="text" id="searchInput" class="search-input" placeholder="Ketik alamat...." autocomplete="off" disabled />
           <button type="button" id="clearSearchBtn" class="search-clear hidden" aria-label="Hapus Pencarian">×</button>
         </div>
@@ -784,7 +786,6 @@
       </div>
     </div>
 
-    <div id="loadingBox" class="callout">⏳ <span>Memuat Data, Mohon Tunggu...</span></div>
     <div id="errorBox" class="callout callout-error hidden"></div>
 
     <div id="locationList" class="location-list"></div>
@@ -1000,8 +1001,8 @@
     const $ = id => document.getElementById(id);
     const roleBadge = $('roleBadge'), adminAuthBtn = $('adminAuthBtn'), topbarRefreshBtn = $('topbarRefreshBtn'), themeToggleBtn = $('themeToggleBtn');
     const sumberSelect = $('sumberSelect'), filterRows = $('filterRows'), ppjuFilterGroup = $('ppjuFilterGroup'), ppjuPills = $('ppjuPills');
-    const searchInput = $('searchInput'), clearSearchBtn = $('clearSearchBtn'), dirMetaBar = $('dirMetaBar'), dirStats = $('dirStats');
-    const loadingBox = $('loadingBox'), errorBox = $('errorBox'), locationList = $('locationList'), emptyLocationBox = $('emptyLocationBox');
+    const searchIcon = $('searchIcon'), searchInput = $('searchInput'), clearSearchBtn = $('clearSearchBtn'), dirMetaBar = $('dirMetaBar'), dirStats = $('dirStats');
+    const errorBox = $('errorBox'), locationList = $('locationList'), emptyLocationBox = $('emptyLocationBox');
     const session2Overlay = $('session2Overlay'), prevLocBtn = $('prevLocBtn'), nextLocBtn = $('nextLocBtn'), closeDetailBtn = $('closeDetailBtn');
     const detailAlamat = $('detailAlamat'), detailStatus = $('detailStatus'), detailStatusText = $('detailStatusText'), detailSumber = $('detailSumber');
     const detailPpjuBadge = $('detailPpjuBadge'), detailMulai = $('detailMulai'), detailSelesai = $('detailSelesai'), detailDurasi = $('detailDurasi');
@@ -1042,66 +1043,114 @@
       if (val === null || val === undefined || val === '') return 0;
       if (typeof val === 'number') return isNaN(val) ? 0 : val;
       const s = String(val).trim().replace(/\s+/g, '');
-      if (s.includes(',') && s.includes('.')) return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0;
-      if (s.includes(',')) return parseFloat(s.replace(',', '.')) || 0;
-      return parseFloat(s) || 0;
+      if (s.includes(',') && s.includes('.')) return Number(s.replace(/\./g, '').replace(',', '.')) || 0;
+      if (s.includes(',')) return Number(s.replace(',', '.')) || 0;
+      return Number(s) || 0;
     }
-    function fmtNum(n) { return isNaN(n) ? '0' : (+n.toFixed(4)).toString().replace('.', ','); }
-    function todayIso() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function fmtNum(n) {
+      const v = Number(n);
+      if (isNaN(v)) return '0';
+      return v.toLocaleString('id-ID', { maximumFractionDigits: 4 });
+    }
     function toIsoDate(str) {
       if (!str) return '';
       const s = String(str).trim();
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
       const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (m) return `${m[3]}-${String(m[2]).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`;
+      if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
       return '';
+    }
+    function todayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
     function formatTanggalIndo(dateStr) {
       const iso = toIsoDate(dateStr);
-      if (!iso) return dateStr || '-';
+      if (!iso) return String(dateStr || '-');
       const [y, m, d] = iso.split('-').map(Number);
-      const hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][new Date(y, m - 1, d).getDay()];
-      return `(${hari}) ${String(d).padStart(2, '0')}-${String(m).padStart(2, '0')}-${y}`;
+      const dt = new Date(y, m - 1, d);
+      const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const hari = hariList[dt.getDay()];
+      return `${String(d).padStart(2, '0')}-${String(m).padStart(2, '0')}-${y} (${hari})`;
     }
     function formatBulanIndo(ym) {
-      const [, m] = ym.split('-').map(Number);
-      const b = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-      return b[(m || 1) - 1] || ym;
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return String(ym || '');
+      const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const m = parseInt(ym.split('-')[1], 10);
+      return bulanList[m - 1] || ym;
     }
-    function syncSelectPlaceholder(el) {
-      el.classList.toggle('is-placeholder', !el.value);
+    function syncSelectPlaceholder(sel) {
+      if (!sel) return;
+      sel.classList.toggle('is-placeholder', !sel.value);
     }
-    function getMatState(row) {
-      const rab = parseNum(row.rab), take = parseNum(row.take), sisa = parseNum(row.sisa);
+    function getMatState(m) {
+      const rab = parseNum(m.rab);
+      const take = parseNum(m.take);
+      const sisa = parseNum(m.sisa);
       if (rab > 0 && sisa <= 0) return 'habis';
       if (take > 0 && sisa > 0) return 'sisa';
       return 'utuh';
     }
-    function getGradColor(pct) {
-      if (pct >= 100) return 'linear-gradient(90deg, #f85149, #da3633)';
-      if (pct >= 75) return 'linear-gradient(90deg, #d29922, #f85149)';
-      if (pct >= 45) return 'linear-gradient(90deg, #58a6ff, #d29922)';
-      return 'linear-gradient(90deg, #3fb950, #58a6ff)';
-    }
     function calcDurasi(mulai, selesai) {
-      const a = toIsoDate(mulai), b = toIsoDate(selesai) || todayIso();
-      if (!a) return '';
-      const diff = Math.round((new Date(b) - new Date(a)) / 86400000);
-      return diff >= 0 ? `${diff} hari` : '';
+      const mIso = toIsoDate(mulai);
+      if (!mIso) return '';
+      const sIso = toIsoDate(selesai) || todayIso();
+      const [my, mm, md] = mIso.split('-').map(Number);
+      const [sy, sm, sd] = sIso.split('-').map(Number);
+      const diff = Math.round((new Date(sy, sm - 1, sd) - new Date(my, mm - 1, md)) / 86400000);
+      if (isNaN(diff) || diff < 0) return '';
+      return `${diff + 1} hari`;
+    }
+    function getGradColor(pct) {
+      if (pct >= 100) return 'linear-gradient(90deg, #f85149, #ff7b72)';
+      if (pct >= 75) return 'linear-gradient(90deg, #d29922, #f85149)';
+      if (pct >= 40) return 'linear-gradient(90deg, #58a6ff, #d29922)';
+      return 'linear-gradient(90deg, #3fb950, #58a6ff)';
     }
     function jsonpFetch(url) {
       return new Promise((resolve, reject) => {
-        const cb = 'trackerJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const cbName = 'trackerJsonp_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
         const script = document.createElement('script');
-        window[cb] = data => { delete window[cb]; script.remove(); resolve(data); };
-        script.onerror = () => { delete window[cb]; script.remove(); reject(new Error('Gagal menghubungi server Apps Script.')); };
-        script.src = `${url}${url.includes('?') ? '&' : '?'}callback=${cb}`;
-        document.head.appendChild(script);
+        const cleanup = () => {
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('Koneksi timeout. Silakan coba lagi.'));
+        }, 20000);
+        window[cbName] = data => {
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+        script.onerror = () => {
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('Gagal memuat data dari server.'));
+        };
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}callback=${cbName}`;
+        document.body.appendChild(script);
       });
     }
 
+    function setLoadingState(isLoading) {
+      sumberSelect.disabled = isLoading;
+      searchInput.disabled = isLoading;
+      searchIcon.textContent = isLoading ? '⏳' : '🔍';
+      searchInput.placeholder = isLoading ? 'Memuat data, mohon tunggu...' : 'Ketik alamat....';
+      if (isLoading) clearSearchBtn.classList.add('hidden');
+      openRekapBtn.disabled = isLoading;
+      openGlobalHistoryBtn.disabled = isLoading;
+      filterRows.classList.toggle('is-loading-disabled', isLoading);
+      dirMetaBar.classList.toggle('is-loading-disabled', isLoading);
+      locationList.classList.toggle('is-loading-disabled', isLoading);
+      topbarRefreshBtn.disabled = isLoading;
+    }
+
     async function loadSources() {
-      loadingBox.classList.remove('hidden');
+      setLoadingState(true);
       errorBox.classList.add('hidden');
       try {
         const data = await jsonpFetch(`${APPS_SCRIPT_URL}?action=sources`);
@@ -1109,9 +1158,9 @@
         sourcesList = data.sources || [];
         sumberSelect.innerHTML = sourcesList.map(s => `<option value="${s.key}">${s.label}</option>`).join('');
         if (sourcesList.length > 0) await loadSourceData(sourcesList[0].key);
-        else loadingBox.classList.add('hidden');
+        else setLoadingState(false);
       } catch (err) {
-        loadingBox.classList.add('hidden');
+        setLoadingState(false);
         errorBox.textContent = err.message;
         errorBox.classList.remove('hidden');
       }
@@ -1120,9 +1169,8 @@
     async function loadSourceData(key) {
       currentSourceKey = key;
       currentSourceLabel = (sourcesList.find(s => s.key === key) || {}).label || key;
-      loadingBox.classList.remove('hidden');
+      setLoadingState(true);
       errorBox.classList.add('hidden');
-      searchInput.disabled = true;
       try {
         const data = await jsonpFetch(`${APPS_SCRIPT_URL}?sumber=${encodeURIComponent(key)}`);
         if (data.status !== 'ok') throw new Error(data.message);
@@ -1156,11 +1204,10 @@
         filterRows.classList.remove('hidden');
         ppjuFilterGroup.classList.toggle('hidden', ppjuNames.length === 0);
         dirMetaBar.classList.remove('hidden');
-        searchInput.disabled = false;
-        loadingBox.classList.add('hidden');
+        setLoadingState(false);
         applyFilters();
       } catch (err) {
-        loadingBox.classList.add('hidden');
+        setLoadingState(false);
         errorBox.textContent = err.message;
         errorBox.classList.remove('hidden');
       }
@@ -1358,7 +1405,7 @@
               <span class="history-day-meta"><span>${items.length} item</span><span class="history-day-chevron">›</span></span>
             </button>
             <div class="history-day-items">
-              ${items.map(it => `<div class="history-item-row"><span>${it.material}</span><span class="history-item-qty">+${fmtNum(it.qty)} ${it.satuan}</span></div>`).join('')}
+              ${items.map(it => `<div class="history-item-row"><span>${it.material}</span><span class="history-item-qty">${fmtNum(it.qty)} ${it.satuan}</span></div>`).join('')}
             </div>
           </div>`;
       }).join('');
@@ -1523,7 +1570,7 @@
               <span class="history-day-meta"><span>${items.length} item</span><span class="history-day-chevron">›</span></span>
             </button>
             <div class="history-day-items">
-              ${items.map(it => `<div class="history-item-row"><span><strong>${it.material}.</strong> (${it.ppju})<span class="history-loc-sub">${it.alamat}</span></span><span class="history-item-qty">+${fmtNum(it.qty)} ${it.satuan}</span></div>`).join('')}
+              ${items.map(it => `<div class="history-item-row"><span><strong>${it.material}.</strong> (${it.ppju})<span class="history-loc-sub">${it.alamat}</span></span><span class="history-item-qty">${fmtNum(it.qty)} ${it.satuan}</span></div>`).join('')}
             </div>
           </div>`;
       }).join('');
