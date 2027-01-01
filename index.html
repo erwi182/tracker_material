@@ -974,7 +974,7 @@
       <input type="text" id="takeDateInput" class="mini-input" placeholder="Tanggal Pengambilan" />
       <div id="takeBatchList" class="take-batch-list"></div>
       <div id="takeErrorMsg" class="mini-error hidden"></div>
-      <div class="take-batch-helper" id="takeBatchHelper">0 Jenis Item Dipilih</div>
+      <div class="take-batch-helper" id="takeBatchHelper">0 Item Dipilih</div>
       <div class="mini-actions">
         <button type="button" id="cancelTakeBtn" class="btn-secondary">Batal</button>
         <button type="button" id="confirmTakeBtn" class="btn-primary" disabled>Konfirmasi</button>
@@ -1544,7 +1544,7 @@
         if (qty > sisa) { hasErr = true; el.classList.add('is-invalid'); inp.classList.add('is-invalid'); sim.className = 'sisa-sim-pill is-error'; sim.textContent = `Kurang ${fmtNum(qty - sisa)}`; sim.classList.remove('hidden'); }
         else { count++; el.classList.add('is-filled'); sim.className = 'sisa-sim-pill'; sim.textContent = `→ Sisa ${fmtNum(sisa - qty)}`; sim.classList.remove('hidden'); }
       });
-      takeBatchHelper.textContent = hasErr ? 'Ada jumlah melebihi sisa' : `${count} Jenis Item Dipilih`;
+      takeBatchHelper.textContent = hasErr ? 'Ada jumlah melebihi sisa' : `${count} Item Dipilih`;
       confirmTakeBtn.disabled = !(dateVal && count > 0 && !hasErr);
     }
 
