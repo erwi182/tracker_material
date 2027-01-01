@@ -1176,8 +1176,8 @@
         <button type="button" class="stat-btn stat-running ${activeLocStatus === 'running' ? 'active' : ''}" data-st="running">${runningCount} Berjalan</button>
         <span class="stat-sep">·</span>
         <button type="button" class="stat-btn stat-closed ${activeLocStatus === 'closed' ? 'active' : ''}" data-st="closed">${closedCount} Selesai</button>
-        <span class="stat-sep">·</span>
-        <button type="button" class="stat-btn stat-total ${activeLocStatus === '' ? 'active' : ''}" data-st="">${base.length} Lokasi</button>`;
+        ${!activePpju ? `<span class="stat-sep">·</span>
+        <button type="button" class="stat-btn stat-total ${activeLocStatus === '' ? 'active' : ''}" data-st="">${base.length} Lokasi</button>` : ''}`;
       dirStats.querySelectorAll('[data-st]').forEach(b => {
         b.addEventListener('click', () => { activeLocStatus = b.dataset.st; applyFilters(); });
       });
