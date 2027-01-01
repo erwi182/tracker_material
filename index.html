@@ -330,9 +330,9 @@
 
     .dir-meta-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
       padding: 2px 2px 4px;
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -573,7 +573,6 @@
       font-size: 0.95rem !important;
     }
 
-    .section-header { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
     .btn-take-batch {
       margin-left: auto;
       display: inline-flex;
@@ -594,18 +593,6 @@
       background: var(--closed-dot);
       color: #fff;
       border-color: var(--closed-dot);
-    }
-    .section-title { font-size: 0.86rem; font-weight: 700; color: var(--text); }
-    .section-count {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--text-body);
-      background: var(--bg-sidebar);
-      border: 1px solid var(--border);
-      padding: 1px 8px;
-      border-radius: 6px;
-      font-variant-numeric: tabular-nums;
     }
 
     .filter-bar {
@@ -891,7 +878,6 @@
 
     /* TABS & REKAP GLOBAL & RIWAYAT */
     .btn-rekap {
-      margin-left: auto;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -921,11 +907,13 @@
       font-size: 0.78rem;
       font-weight: 600;
       padding: 6px 12px;
-      border: none;
       background: transparent;
-      color: var(--text-muted);
+      border: none;
       border-bottom: 2px solid transparent;
+      color: var(--text-muted);
       cursor: pointer;
+      white-space: nowrap;
+      margin-bottom: -1px;
       transition: color 0.14s, border-color 0.14s;
     }
     .detail-tab-btn:hover { color: var(--text); }
@@ -934,57 +922,138 @@
       border-bottom-color: var(--sisa-accent);
     }
 
-    .rekap-modal {
-      max-width: 780px;
+    .mini-modal.rekap-modal {
+      max-width: 680px;
+      width: 100%;
       max-height: 88vh;
     }
     .rekap-scroll {
+      flex: 1;
       overflow-y: auto;
-      max-height: 58vh;
+      overflow-x: hidden;
       border: 1px solid var(--border);
       border-radius: 6px;
+      background: var(--bg);
+      -webkit-overflow-scrolling: touch;
     }
     .rekap-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
-    .rekap-table th {
+    .rekap-table thead th {
       position: sticky;
       top: 0;
       z-index: 2;
       background: var(--bg-sidebar);
       color: var(--text-muted);
       font-family: var(--font-mono);
-      font-size: 0.68rem;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 7px 6px;
+      border-bottom: 1px solid var(--border-strong);
       text-align: left;
       white-space: nowrap;
     }
-    .rekap-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
+    .rekap-table thead th:first-child { width: 46%; padding-left: 10px; }
+    .rekap-table thead th.num { width: 18%; text-align: right; }
+    .rekap-table thead th:last-child { padding-right: 10px; }
+    .rekap-table tbody tr.rekap-data-row td {
+      padding: 8px 6px 4px;
+      border-bottom: none;
+      vertical-align: top;
+      word-break: break-word;
     }
-    .rekap-table tr:last-child td { border-bottom: none; }
-    .progress-mini {
+    .rekap-table tbody tr.rekap-data-row td:first-child { padding-left: 10px; }
+    .rekap-table tbody tr.rekap-data-row td:last-child { padding-right: 10px; }
+    .rekap-table tbody tr.rekap-prog-row td {
+      padding: 0 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rekap-table tbody tr.rekap-prog-row:last-child td {
+      border-bottom: none;
+    }
+    .rekap-table tbody.rekap-group { transition: background-color 0.12s; }
+    .rekap-table tbody.rekap-group.is-clickable { cursor: pointer; }
+    .rekap-table tbody.rekap-group.is-clickable:hover { background: var(--bg-hover); }
+    .rekap-table tbody.rekap-group.is-clickable:hover td { background: transparent; }
+    .rekap-table thead th.is-sortable { cursor: pointer; user-select: none; }
+    .rekap-table thead th.is-sortable:hover { color: var(--text); }
+    .rekap-nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .rekap-nav-group { display: flex; align-items: center; gap: 6px; }
+    .rekap-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--text-body);
+      cursor: pointer;
+    }
+    .rekap-nav-btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); }
+    .rekap-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .rekap-unit-inline {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      opacity: 0.65;
+      margin-left: 5px;
+    }
+    .rekap-mat-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       width: 100%;
-      min-width: 56px;
-      height: 6px;
+    }
+    .rekap-pct-text {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      min-width: 28px;
+    }
+    .progress-mini {
+      flex: 1;
+      width: 100%;
+      height: 5px;
       background: var(--tag-bg-subtle);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 3px;
     }
     .progress-mini-fill {
       height: 100%;
-      background: var(--sisa-accent);
       border-radius: 999px;
+      background: linear-gradient(90deg, #3fb950 0%, #58a6ff 100%);
+      transition: width 0.25s ease;
     }
-    .progress-mini-fill.is-full { background: var(--habis-accent); }
+    .progress-mini-fill.is-mid {
+      background: linear-gradient(90deg, #58a6ff 0%, #d29922 100%);
+    }
+    .progress-mini-fill.is-high {
+      background: linear-gradient(90deg, #d29922 0%, #f85149 100%);
+    }
+    .progress-mini-fill.is-full {
+      background: linear-gradient(90deg, #f85149 0%, #cf222e 100%);
+    }
+    .rekap-back-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--text-body);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rekap-back-btn:hover { background: var(--bg-hover); color: var(--text); }
 
-    .history-list { display: flex; flex-direction: column; gap: 10px; }
+    .history-list { display: flex; flex-direction: column; gap: 8px; }
     .history-day-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -992,24 +1061,50 @@
       overflow: hidden;
     }
     .history-day-head {
+      width: 100%;
+      border: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 11px;
+      padding: 9px 12px;
       background: var(--bg-sidebar);
-      border-bottom: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.14s;
     }
-    .history-day-items { display: flex; flex-direction: column; }
+    .history-day-head:hover { background: var(--bg-hover); }
+    .history-day-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .history-day-chevron {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+    .history-day-card.is-open .history-day-chevron {
+      transform: rotate(90deg);
+    }
+    .history-day-items {
+      display: none;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+    .history-day-card.is-open .history-day-items {
+      display: flex;
+    }
     .history-item-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-bottom: 1px solid var(--border);
       font-size: 0.82rem;
     }
@@ -1074,7 +1169,7 @@
 
       <div id="dirMetaBar" class="dir-meta-bar hidden">
         <div id="dirStats" class="dir-stats"></div>
-        <button type="button" id="openRekapBtn" class="btn-rekap">📊 Rekap Material</button>
+        <button type="button" id="openRekapBtn" class="btn-rekap">📊 Rekapitulasi</button>
       </div>
     </div>
 
@@ -1174,9 +1269,16 @@
   <!-- MODAL REKAP TOTAL MATERIAL (GLOBAL) -->
   <div id="rekapModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="mini-modal rekap-modal">
+      <div id="rekapNavBar" class="rekap-nav-bar hidden">
+        <div class="rekap-nav-group">
+          <button type="button" id="rekapPrevMatBtn" class="rekap-nav-btn">‹ Sebelumnya</button>
+          <button type="button" id="rekapNextMatBtn" class="rekap-nav-btn">Berikutnya ›</button>
+        </div>
+        <button type="button" id="rekapBackBtn" class="rekap-back-btn hidden">‹ Kembali</button>
+      </div>
       <div class="mini-modal-head">
-        <div>
-          <div class="mini-modal-title">Rekap Total Material</div>
+        <div style="min-width:0;flex:1;">
+          <div id="rekapModalTitle" class="mini-modal-title">Rekapitulasi Material</div>
           <div id="rekapSubtitle" style="font-size:0.72rem;color:var(--text-muted);font-family:var(--font-mono);">Semua Lokasi</div>
         </div>
         <button type="button" id="closeRekapModal" class="icon-btn" title="Tutup">×</button>
@@ -1189,12 +1291,10 @@
         <table class="rekap-table">
           <thead>
             <tr>
-              <th>Material</th>
-              <th class="num">Total RAB</th>
-              <th class="num">Diambil</th>
-              <th class="num">Sisa</th>
-              <th class="center">Satuan</th>
-              <th class="num">%</th>
+              <th id="rekapColHead1" class="is-sortable" data-rekap-sort="name">Material</th>
+              <th class="num is-sortable" data-rekap-sort="rab">RAB</th>
+              <th class="num is-sortable" data-rekap-sort="take">Diambil</th>
+              <th class="num is-sortable" data-rekap-sort="sisa">Sisa</th>
             </tr>
           </thead>
           <tbody id="rekapTableBody"></tbody>
@@ -1302,25 +1402,31 @@
     const cancelSelesaiBtn = document.getElementById('cancelSelesaiBtn');
     const rowCount = document.getElementById('rowCount');
     const historyCount = document.getElementById('historyCount');
+    const openBatchTakeBtn = document.getElementById('openBatchTakeBtn');
     const detailMatFilterBar = document.getElementById('detailMatFilterBar');
     const detailMaterialPane = document.getElementById('detailMaterialPane');
     const detailHistoryPane = document.getElementById('detailHistoryPane');
     const historyList = document.getElementById('historyList');
     const emptyHistoryBox = document.getElementById('emptyHistoryBox');
-    const openRekapBtn = document.getElementById('openRekapBtn');
-    const rekapModal = document.getElementById('rekapModal');
-    const closeRekapModal = document.getElementById('closeRekapModal');
-    const rekapSubtitle = document.getElementById('rekapSubtitle');
-    const rekapSearchInput = document.getElementById('rekapSearchInput');
-    const rekapTableBody = document.getElementById('rekapTableBody');
-    let activeDetailTab = 'material';
-    const openBatchTakeBtn = document.getElementById('openBatchTakeBtn');
     const countUtuh = document.getElementById('countUtuh');
     const countSisa = document.getElementById('countSisa');
     const countHabis = document.getElementById('countHabis');
     const materialCards = document.getElementById('materialCards');
     const materialTableBody = document.getElementById('materialTableBody');
     const emptyMaterialBox = document.getElementById('emptyMaterialBox');
+
+    // Rekap elements
+    const openRekapBtn = document.getElementById('openRekapBtn');
+    const rekapModal = document.getElementById('rekapModal');
+    const closeRekapModal = document.getElementById('closeRekapModal');
+    const rekapBackBtn = document.getElementById('rekapBackBtn');
+    const rekapNavBar = document.getElementById('rekapNavBar');
+    const rekapPrevMatBtn = document.getElementById('rekapPrevMatBtn');
+    const rekapNextMatBtn = document.getElementById('rekapNextMatBtn');
+    const rekapModalTitle = document.getElementById('rekapModalTitle');
+    const rekapSubtitle = document.getElementById('rekapSubtitle');
+    const rekapSearchInput = document.getElementById('rekapSearchInput');
+    const rekapTableBody = document.getElementById('rekapTableBody');
 
     // Modals
     const adminLoginModal = document.getElementById('adminLoginModal');
@@ -1340,6 +1446,13 @@
     const confirmTakeBtn = document.getElementById('confirmTakeBtn');
     const toastNotice = document.getElementById('toastNotice');
 
+    let activeDetailTab = 'material';
+    let activeRekapMaterial = null;
+    let rekapMaterialList = [];
+    let rekapSortKey = 'default';
+    let rekapSortDir = 'asc';
+
+    // Helpers
     function showToast(msg, type = '') {
       clearTimeout(toastTimer);
       toastNotice.textContent = msg;
@@ -1377,12 +1490,11 @@
     }
 
     function parseInputQty(val) {
-      if (val === null || val === undefined) return NaN;
-      const s = String(val).trim().replace(/\s+/g, '');
-      if (s === '') return NaN;
-      const normalized = s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s;
-      const n = Number(normalized);
-      return isNaN(n) ? NaN : n;
+      const s = String(val || '').trim().replace(/\s+/g, '');
+      if (!s) return NaN;
+      if (s.includes(',') && s.includes('.')) return parseFloat(s.replace(/\./g, '').replace(',', '.'));
+      if (s.includes(',')) return parseFloat(s.replace(',', '.'));
+      return parseFloat(s);
     }
 
     function fmtNum(n) {
@@ -1560,10 +1672,10 @@
 
       dirMetaBar.classList.toggle('hidden', allLocations.length === 0);
       dirStats.innerHTML = `
-        ${!activePpju ? `<button type="button" class="stat-btn stat-total${activeLocStatus === '' ? ' active' : ''}" data-stat="">${base.length} Lokasi</button><span class="stat-sep">·</span>` : ''}
         <button type="button" class="stat-btn stat-running${activeLocStatus === 'running' ? ' active' : ''}" data-stat="running">${runCount} Berjalan</button>
         <span class="stat-sep">·</span>
         <button type="button" class="stat-btn stat-closed${activeLocStatus === 'closed' ? ' active' : ''}" data-stat="closed">${doneCount} Selesai</button>
+        ${!activePpju ? `<span class="stat-sep">·</span><button type="button" class="stat-btn stat-total${activeLocStatus === '' ? ' active' : ''}" data-stat="">${base.length} Lokasi</button>` : ''}
       `;
       dirStats.querySelectorAll('[data-stat]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1640,7 +1752,6 @@
       prevLocBtn.disabled = idx <= 0;
       nextLocBtn.disabled = idx >= currentFilteredLocations.length - 1;
       activeMatFilter = '';
-      activeDetailTab = 'material';
       switchDetailTab('material');
 
       renderDetailMaterials();
@@ -1684,10 +1795,13 @@
         const items = byDate.get(d);
         return `
           <div class="history-day-card">
-            <div class="history-day-head">
+            <button type="button" class="history-day-head">
               <span>📅 ${d}</span>
-              <span>${items.length} item</span>
-            </div>
+              <span class="history-day-meta">
+                <span>${items.length} item</span>
+                <span class="history-day-chevron">›</span>
+              </span>
+            </button>
             <div class="history-day-items">
               ${items.map(it => `
                 <div class="history-item-row">
@@ -1698,12 +1812,125 @@
             </div>
           </div>`;
       }).join('');
+
+      historyList.querySelectorAll('.history-day-head').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.history-day-card').classList.toggle('is-open');
+        });
+      });
+    }
+
+    function updateRekapSortHeaders() {
+      document.querySelectorAll('[data-rekap-sort]').forEach(th => {
+        const key = th.dataset.rekapSort;
+        const baseLabel = key === 'name' ? (activeRekapMaterial ? 'Lokasi' : 'Material')
+          : key === 'rab' ? 'RAB'
+          : key === 'take' ? 'Diambil'
+          : 'Sisa';
+        const arrow = rekapSortKey === key ? (rekapSortDir === 'asc' ? ' ↑' : ' ↓') : '';
+        th.innerHTML = `${baseLabel}${arrow ? `<span class="rekap-sort-arrow">${arrow}</span>` : ''}`;
+      });
     }
 
     function renderRekapGlobal() {
       const q = rekapSearchInput.value.trim().toLowerCase();
       const scope = currentFilteredLocations;
+      const rekapTable = rekapTableBody.closest('table');
+      rekapTable.querySelectorAll('tbody.rekap-group').forEach(tb => tb.remove());
+
+      if (activeRekapMaterial) {
+        rekapBackBtn.classList.remove('hidden');
+        closeRekapModal.classList.add('hidden');
+        rekapNavBar.classList.remove('hidden');
+        const curIdx = rekapMaterialList.findIndex(m => m.key === activeRekapMaterial.key);
+        rekapPrevMatBtn.disabled = curIdx <= 0;
+        rekapNextMatBtn.disabled = curIdx === -1 || curIdx >= rekapMaterialList.length - 1;
+        rekapModalTitle.innerHTML = `${activeRekapMaterial.material}<span class="rekap-unit-inline">${activeRekapMaterial.satuan}</span>`;
+        rekapSearchInput.placeholder = 'Cari alamat lokasi...';
+        updateRekapSortHeaders();
+
+        const locRows = [];
+        scope.forEach((l, locIdx) => {
+          l.materials.forEach(m => {
+            const name = String(m.material || '').trim();
+            const satuan = String(m.satuan || '').trim();
+            const key = `${name.toLowerCase()}|||${satuan.toLowerCase()}`;
+            if (key === activeRekapMaterial.key) {
+              locRows.push({
+                locIdx,
+                alamat: l.alamat,
+                ppju: l.ppju,
+                selesaiIso: toIsoDate(l.selesai) || '',
+                rab: parseNum(m.rab),
+                take: parseNum(m.take),
+                sisa: parseNum(m.sisa)
+              });
+            }
+          });
+        });
+
+        const filteredLocs = locRows
+          .filter(x => !q || x.alamat.toLowerCase().includes(q))
+          .sort((a, b) => {
+            if (rekapSortKey === 'name') {
+              return rekapSortDir === 'asc'
+                ? a.alamat.localeCompare(b.alamat, 'id')
+                : b.alamat.localeCompare(a.alamat, 'id');
+            }
+            if (rekapSortKey === 'rab' || rekapSortKey === 'take' || rekapSortKey === 'sisa') {
+              return rekapSortDir === 'asc' ? a[rekapSortKey] - b[rekapSortKey] : b[rekapSortKey] - a[rekapSortKey];
+            }
+            const aRun = !a.selesaiIso;
+            const bRun = !b.selesaiIso;
+            if (aRun !== bRun) return aRun ? -1 : 1;
+            if (a.selesaiIso !== b.selesaiIso) return b.selesaiIso.localeCompare(a.selesaiIso);
+            return a.alamat.localeCompare(b.alamat, 'id');
+          });
+
+        rekapSubtitle.textContent = `${filteredLocs.length} Lokasi · ${activePpju ? 'PPJU: ' + activePpju : 'Semua PPJU'}`;
+
+        if (filteredLocs.length === 0) {
+          rekapTableBody.innerHTML = `<tr><td colspan="4" class="center" style="padding:18px;color:var(--text-muted);">Tidak ada lokasi yang cocok.</td></tr>`;
+          return;
+        }
+
+        rekapTableBody.innerHTML = '';
+        filteredLocs.forEach(x => {
+          const pct = x.rab > 0 ? Math.min(100, Math.round((x.take / x.rab) * 100)) : 0;
+          const fillClass = pct >= 100 ? ' is-full' : (pct >= 75 ? ' is-high' : (pct >= 40 ? ' is-mid' : ''));
+          const tb = document.createElement('tbody');
+          tb.className = 'rekap-group is-clickable';
+          tb.innerHTML = `
+            <tr class="rekap-data-row">
+              <td class="mat-name-cell">${x.alamat}<span class="rekap-unit-inline">${x.ppju}</span></td>
+              <td class="num">${fmtNum(x.rab)}</td>
+              <td class="num">${fmtNum(x.take)}</td>
+              <td class="num" style="font-weight:700;">${fmtNum(x.sisa)}</td>
+            </tr>
+            <tr class="rekap-prog-row">
+              <td colspan="4">
+                <div class="rekap-mat-meta">
+                  <span class="rekap-pct-text">${pct}%</span>
+                  <div class="progress-mini"><div class="progress-mini-fill${fillClass}" style="width:${pct}%;"></div></div>
+                </div>
+              </td>
+            </tr>`;
+          tb.addEventListener('click', () => {
+            rekapModal.classList.add('hidden');
+            openDetail(x.locIdx);
+          });
+          rekapTable.appendChild(tb);
+        });
+        return;
+      }
+
+      rekapBackBtn.classList.add('hidden');
+      closeRekapModal.classList.remove('hidden');
+      rekapNavBar.classList.add('hidden');
+      rekapModalTitle.textContent = 'Rekapitulasi Material';
+      rekapSearchInput.placeholder = 'Cari nama material...';
       rekapSubtitle.textContent = `${activePpju ? 'PPJU: ' + activePpju + ' · ' : 'Semua PPJU · '}${scope.length} Lokasi`;
+      updateRekapSortHeaders();
 
       const agg = new Map();
       scope.forEach(l => {
@@ -1712,7 +1939,7 @@
           if (!name) return;
           const satuan = String(m.satuan || '').trim();
           const key = `${name.toLowerCase()}|||${satuan.toLowerCase()}`;
-          if (!agg.has(key)) agg.set(key, { material: name, satuan, rab: 0, take: 0, sisa: 0 });
+          if (!agg.has(key)) agg.set(key, { key, material: name, satuan, rab: 0, take: 0, sisa: 0 });
           const entry = agg.get(key);
           entry.rab += parseNum(m.rab);
           entry.take += parseNum(m.take);
@@ -1722,28 +1949,54 @@
 
       const list = Array.from(agg.values())
         .filter(x => !q || x.material.toLowerCase().includes(q))
-        .sort((a, b) => a.material.localeCompare(b.material, 'id'));
+        .sort((a, b) => {
+          if (rekapSortKey === 'rab' || rekapSortKey === 'take' || rekapSortKey === 'sisa') {
+            return rekapSortDir === 'asc' ? a[rekapSortKey] - b[rekapSortKey] : b[rekapSortKey] - a[rekapSortKey];
+          }
+          if (rekapSortKey === 'name') {
+            return rekapSortDir === 'asc'
+              ? a.material.localeCompare(b.material, 'id')
+              : b.material.localeCompare(a.material, 'id');
+          }
+          return a.material.localeCompare(b.material, 'id');
+        });
+      rekapMaterialList = list;
 
       if (list.length === 0) {
-        rekapTableBody.innerHTML = `<tr><td colspan="6" class="center" style="padding:18px;color:var(--text-muted);">Tidak ada material yang cocok.</td></tr>`;
+        rekapTableBody.innerHTML = `<tr><td colspan="4" class="center" style="padding:18px;color:var(--text-muted);">Tidak ada material yang cocok.</td></tr>`;
         return;
       }
 
-      rekapTableBody.innerHTML = list.map(x => {
-        const pct = x.rab > 0 ? Math.min(100, Math.round((x.take / x.rab) * 100)) : 0;
-        return `
-          <tr>
-            <td class="mat-name-cell">${x.material}</td>
-            <td class="num">${fmtNum(x.rab)}</td>
-            <td class="num">${fmtNum(x.take)}</td>
-            <td class="num" style="font-weight:700;">${fmtNum(x.sisa)}</td>
-            <td class="center"><span class="unit-tag">${x.satuan}</span></td>
-            <td class="num" style="min-width:68px;">
-              <span>${pct}%</span>
-              <div class="progress-mini"><div class="progress-mini-fill${pct >= 100 ? ' is-full' : ''}" style="width:${pct}%;"></div></div>
+      rekapTableBody.innerHTML = '';
+      list.forEach(item => {
+        const pct = item.rab > 0 ? Math.min(100, Math.round((item.take / item.rab) * 100)) : 0;
+        const fillClass = pct >= 100 ? ' is-full' : (pct >= 75 ? ' is-high' : (pct >= 40 ? ' is-mid' : ''));
+        const tb = document.createElement('tbody');
+        tb.className = 'rekap-group is-clickable';
+        tb.innerHTML = `
+          <tr class="rekap-data-row">
+            <td class="mat-name-cell">${item.material}<span class="rekap-unit-inline">${item.satuan}</span></td>
+            <td class="num">${fmtNum(item.rab)}</td>
+            <td class="num">${fmtNum(item.take)}</td>
+            <td class="num" style="font-weight:700;">${fmtNum(item.sisa)}</td>
+          </tr>
+          <tr class="rekap-prog-row">
+            <td colspan="4">
+              <div class="rekap-mat-meta">
+                <span class="rekap-pct-text">${pct}%</span>
+                <div class="progress-mini"><div class="progress-mini-fill${fillClass}" style="width:${pct}%;"></div></div>
+              </div>
             </td>
           </tr>`;
-      }).join('');
+        tb.addEventListener('click', () => {
+          activeRekapMaterial = item;
+          rekapSortKey = 'default';
+          rekapSortDir = 'asc';
+          rekapSearchInput.value = '';
+          renderRekapGlobal();
+        });
+        rekapTable.appendChild(tb);
+      });
     }
 
     function renderDetailMaterials() {
@@ -1976,9 +2229,52 @@
     });
 
     openRekapBtn.addEventListener('click', () => {
+      activeRekapMaterial = null;
+      rekapSortKey = 'default';
+      rekapSortDir = 'asc';
       rekapSearchInput.value = '';
       renderRekapGlobal();
       rekapModal.classList.remove('hidden');
+    });
+    rekapBackBtn.addEventListener('click', () => {
+      activeRekapMaterial = null;
+      rekapSortKey = 'default';
+      rekapSortDir = 'asc';
+      rekapSearchInput.value = '';
+      renderRekapGlobal();
+    });
+    rekapPrevMatBtn.addEventListener('click', () => {
+      const idx = rekapMaterialList.findIndex(m => m.key === activeRekapMaterial?.key);
+      if (idx > 0) {
+        activeRekapMaterial = rekapMaterialList[idx - 1];
+        rekapSearchInput.value = '';
+        renderRekapGlobal();
+      }
+    });
+    rekapNextMatBtn.addEventListener('click', () => {
+      const idx = rekapMaterialList.findIndex(m => m.key === activeRekapMaterial?.key);
+      if (idx !== -1 && idx < rekapMaterialList.length - 1) {
+        activeRekapMaterial = rekapMaterialList[idx + 1];
+        rekapSearchInput.value = '';
+        renderRekapGlobal();
+      }
+    });
+    document.querySelectorAll('[data-rekap-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.rekapSort;
+        const firstDir = key === 'name' ? 'asc' : 'desc';
+        const secondDir = key === 'name' ? 'desc' : 'asc';
+        if (rekapSortKey !== key) {
+          rekapSortKey = key;
+          rekapSortDir = firstDir;
+        } else if (rekapSortDir === firstDir) {
+          rekapSortDir = secondDir;
+        } else {
+          rekapSortKey = 'default';
+          rekapSortDir = 'asc';
+        }
+        renderRekapGlobal();
+      });
     });
     closeRekapModal.addEventListener('click', () => rekapModal.classList.add('hidden'));
     rekapSearchInput.addEventListener('input', renderRekapGlobal);
