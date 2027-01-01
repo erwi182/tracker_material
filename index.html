@@ -523,6 +523,9 @@
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
+    #desktopTableWrap thead th[data-det-sort] { cursor: pointer; user-select: none; }
+    #desktopTableWrap thead th[data-det-sort]:hover { color: var(--text); }
+    .det-sort-icon { margin-left: 2px; font-size: 0.62rem; }
     tbody td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text); }
     tbody tr.state-habis { background-color: var(--habis-bg); }
     tbody tr.state-sisa { background-color: var(--sisa-bg); }
@@ -844,12 +847,12 @@
               <thead>
                 <tr>
                   <th class="center">No</th>
-                  <th>Material</th>
-                  <th class="num">RAB</th>
-                  <th class="num">Diambil</th>
-                  <th class="num">Sisa</th>
-                  <th class="center">Satuan</th>
-                  <th class="center">Status</th>
+                  <th data-det-sort="material">Material<span class="det-sort-icon"></span></th>
+                  <th data-det-sort="rab" class="num">RAB<span class="det-sort-icon"></span></th>
+                  <th data-det-sort="take" class="num">Diambil<span class="det-sort-icon"></span></th>
+                  <th data-det-sort="sisa" class="num">Sisa<span class="det-sort-icon"></span></th>
+                  <th data-det-sort="satuan" class="center">Satuan<span class="det-sort-icon"></span></th>
+                  <th data-det-sort="status" class="center">Status<span class="det-sort-icon"></span></th>
                 </tr>
               </thead>
               <tbody id="materialTableBody"></tbody>
@@ -991,6 +994,7 @@
     let ppjuColorMap = {}, adminAuth = loadAuth(), toastTimer = null;
 
     let activeRekapMaterial = null, rekapMaterialList = [], rekapSortKey = 'default', rekapSortDir = 'asc';
+    let detailSortKey = 'default', detailSortDir = 'asc';
     let ghCurrentPage = 1;
 
     const $ = id => document.getElementById(id);
@@ -1223,6 +1227,8 @@
       const loc = currentFilteredLocations[idx];
       if (!loc) return;
       activeMatFilter = '';
+      detailSortKey = 'default';
+      detailSortDir = 'asc';
       prevLocBtn.disabled = idx <= 0;
       nextLocBtn.disabled = idx >= currentFilteredLocations.length - 1;
       detailAlamat.textContent = loc.alamat;
@@ -1234,14 +1240,18 @@
       detailPpjuBadge.className = `mini-badge ppju-color-${ppjuColorMap[loc.ppju] ?? 0}`;
       detailMulai.textContent = loc.mulai || '-';
       detailSelesai.textContent = loc.selesai || '-';
+      const dur = calcDurasi(loc.mulai, loc.selesai);
+      if (dur) {
+        detailDurasi.textContent = dur;
+        detailDurasi.classList.remove('hidden');
+      } else {
+        detailDurasi.classList.add('hidden');
+      }
       detailSelesai.classList.remove('hidden');
+      editSelesaiBtn.classList.toggle('hidden', !adminAuth);
       selesaiDateInput.classList.add('hidden');
       saveSelesaiBtn.classList.add('hidden');
       cancelSelesaiBtn.classList.add('hidden');
-      editSelesaiBtn.classList.toggle('hidden', !adminAuth);
-      const dur = calcDurasi(loc.mulai, loc.selesai);
-      detailDurasi.textContent = dur;
-      detailDurasi.classList.toggle('hidden', !dur);
       switchDetailTab('materials');
       renderDetailMaterials();
       renderDetailHistory();
@@ -1257,6 +1267,17 @@
       detailHistoryPane.classList.toggle('hidden', isMat);
     }
 
+    function updateDetailSortHeaders() {
+      document.querySelectorAll('#desktopTableWrap thead th[data-det-sort]').forEach(th => {
+        const icon = th.querySelector('.det-sort-icon');
+        if (th.dataset.detSort === detailSortKey && detailSortKey !== 'default') {
+          icon.textContent = detailSortDir === 'asc' ? ' ↑' : ' ↓';
+        } else {
+          icon.textContent = '';
+        }
+      });
+    }
+
     function renderDetailMaterials() {
       const loc = currentFilteredLocations[currentLocationIndex];
       if (!loc) return;
@@ -1266,7 +1287,21 @@
       countSisa.textContent = mats.filter(m => getMatState(m) === 'sisa').length;
       countHabis.textContent = mats.filter(m => getMatState(m) === 'habis').length;
       document.querySelectorAll('[data-mat-filter]').forEach(b => b.classList.toggle('active', b.dataset.matFilter === activeMatFilter));
-      const filtered = mats.filter(m => !activeMatFilter || getMatState(m) === activeMatFilter);
+      const stateOrder = { utuh: 0, sisa: 1, habis: 2 };
+      const filtered = mats
+        .filter(m => !activeMatFilter || getMatState(m) === activeMatFilter)
+        .slice()
+        .sort((a, b) => {
+          if (detailSortKey === 'default') {
+            return (stateOrder[getMatState(a)] ?? 9) - (stateOrder[getMatState(b)] ?? 9);
+          }
+          const dir = detailSortDir === 'asc' ? 1 : -1;
+          if (detailSortKey === 'material') return String(a.material || '').localeCompare(String(b.material || ''), 'id') * dir;
+          if (detailSortKey === 'satuan') return String(a.satuan || '').localeCompare(String(b.satuan || ''), 'id') * dir;
+          if (detailSortKey === 'status') return ((stateOrder[getMatState(a)] ?? 9) - (stateOrder[getMatState(b)] ?? 9)) * dir;
+          return (parseNum(a[detailSortKey]) - parseNum(b[detailSortKey])) * dir;
+        });
+      updateDetailSortHeaders();
       emptyMaterialBox.classList.toggle('hidden', filtered.length > 0);
       const labelMap = { habis: 'Habis', sisa: 'Ada Sisa', utuh: 'Utuh' };
       materialCards.innerHTML = filtered.map(m => {
@@ -1542,6 +1577,15 @@
     tabMaterialsBtn.addEventListener('click', () => switchDetailTab('materials'));
     tabHistoryBtn.addEventListener('click', () => switchDetailTab('history'));
     document.querySelectorAll('[data-mat-filter]').forEach(b => b.addEventListener('click', () => { activeMatFilter = activeMatFilter === b.dataset.matFilter ? '' : b.dataset.matFilter; renderDetailMaterials(); }));
+    document.querySelectorAll('#desktopTableWrap thead th[data-det-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.detSort;
+        if (detailSortKey !== key) { detailSortKey = key; detailSortDir = 'asc'; }
+        else if (detailSortDir === 'asc') { detailSortDir = 'desc'; }
+        else { detailSortKey = 'default'; detailSortDir = 'asc'; }
+        renderDetailMaterials();
+      });
+    });
     closeDetailBtn.addEventListener('click', () => session2Overlay.classList.add('hidden'));
     prevLocBtn.addEventListener('click', () => { if (currentLocationIndex > 0) openDetail(currentLocationIndex - 1); });
     nextLocBtn.addEventListener('click', () => { if (currentLocationIndex < currentFilteredLocations.length - 1) openDetail(currentLocationIndex + 1); });
