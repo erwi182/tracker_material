@@ -991,12 +991,14 @@
       font-family: var(--font-mono);
       font-size: 0.7rem;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
       background: var(--bg-sidebar);
       color: var(--text-body);
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .rekap-nav-btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); }
     .rekap-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -1223,9 +1225,9 @@
         </div>
 
         <div class="detail-tabs" role="tablist">
-          <button type="button" class="detail-tab-btn active" data-detail-tab="material">Rincian Material (<span id="rowCount">0</span>)</button>
-          <button type="button" class="detail-tab-btn" data-detail-tab="history">Riwayat Pengambilan (<span id="historyCount">0</span>)</button>
-          <button type="button" id="openBatchTakeBtn" class="btn-take-batch hidden" style="margin-bottom:4px;">+ Ambil Material</button>
+          <button type="button" class="detail-tab-btn active" data-detail-tab="material">Rincian (<span id="rowCount">0</span>)</button>
+          <button type="button" class="detail-tab-btn" data-detail-tab="history">Riwayat (<span id="historyCount">0</span>)</button>
+          <button type="button" id="openBatchTakeBtn" class="btn-take-batch hidden" style="margin-bottom:4px;">+ Ambil</button>
         </div>
 
         <div id="detailMatFilterBar" class="filter-bar" role="group" aria-label="Filter Status Material">
@@ -1275,10 +1277,10 @@
     <div class="mini-modal rekap-modal">
       <div id="rekapNavBar" class="rekap-nav-bar hidden">
         <div class="rekap-nav-group">
-          <button type="button" id="rekapPrevMatBtn" class="rekap-nav-btn">‹ Sebelumnya</button>
-          <button type="button" id="rekapNextMatBtn" class="rekap-nav-btn">Berikutnya ›</button>
+          <button type="button" id="rekapPrevMatBtn" class="rekap-nav-btn">‹ Prev</button>
+          <button type="button" id="rekapNextMatBtn" class="rekap-nav-btn">Next ›</button>
         </div>
-        <button type="button" id="rekapBackBtn" class="rekap-back-btn hidden">‹ Kembali</button>
+        <button type="button" id="rekapBackBtn" class="icon-btn hidden" title="Kembali ke Rekapitulasi" aria-label="Kembali ke Rekapitulasi">↩</button>
       </div>
       <div class="mini-modal-head">
         <div style="min-width:0;flex:1;">
