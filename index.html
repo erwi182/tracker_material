@@ -1563,11 +1563,12 @@
       const pageDates = dates.slice((ghCurrentPage - 1) * pageSize, ghCurrentPage * pageSize);
       globalHistoryList.innerHTML = pageDates.map(d => {
         const items = byDate.get(d);
+        const locCount = new Set(items.map(it => `${it.ppju}|||${it.alamat}`)).size;
         return `
           <div class="history-day-card">
             <button type="button" class="history-day-head">
               <span>📅 ${formatTanggalIndo(d)}</span>
-              <span class="history-day-meta"><span>${items.length} item</span><span class="history-day-chevron">›</span></span>
+              <span class="history-day-meta"><span>${locCount} lokasi · ${items.length} item</span><span class="history-day-chevron">›</span></span>
             </button>
             <div class="history-day-items">
               ${items.map(it => `<div class="history-item-row"><span><strong>${it.material}.</strong> (${it.ppju})<span class="history-loc-sub">${it.alamat}</span></span><span class="history-item-qty">${fmtNum(it.qty)} ${it.satuan}</span></div>`).join('')}
