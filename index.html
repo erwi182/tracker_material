@@ -948,9 +948,9 @@
           <thead>
             <tr>
               <th data-sort="name" style="width:46%;">Material<span class="rekap-sort-icon"></span></th>
-              <th data-sort="rab" class="num" style="width:18%;">RAB<span class="rekap-sort-icon"></span></th>
-              <th data-sort="take" class="num" style="width:18%;">Diambil<span class="rekap-sort-icon"></span></th>
-              <th data-sort="sisa" class="num" style="width:18%;">Sisa<span class="rekap-sort-icon"></span></th>
+              <th data-sort="rab" class="num" style="width:18%;color:var(--sisa-badge-text);">RAB<span class="rekap-sort-icon"></span></th>
+              <th data-sort="take" class="num" style="width:18%;color:var(--habis-badge-text);">Diambil<span class="rekap-sort-icon"></span></th>
+              <th data-sort="sisa" class="num" style="width:18%;color:var(--closed-text);">Sisa<span class="rekap-sort-icon"></span></th>
             </tr>
           </thead>
           <tbody id="rekapTableBody"></tbody>
@@ -1592,7 +1592,10 @@
           if (rekapSortKey === 'name') return a.alamat.localeCompare(b.alamat, 'id') * dir;
           return (a[rekapSortKey] - b[rekapSortKey]) * dir;
         });
-        rekapSubtitle.textContent = `${rows.length} Lokasi`;
+        const totRab = rows.reduce((s, r) => s + r.rab, 0);
+        const totTake = rows.reduce((s, r) => s + r.take, 0);
+        const totSisa = rows.reduce((s, r) => s + r.sisa, 0);
+        rekapSubtitle.innerHTML = `<div>${rows.length} Lokasi</div><div style="white-space:nowrap;margin-top:2px;"><strong style="color:var(--sisa-badge-text);">R: ${fmtNum(totRab)}</strong> · <strong style="color:var(--habis-badge-text);">D: ${fmtNum(totTake)}</strong> · <strong style="color:var(--closed-text);">S: ${fmtNum(totSisa)}</strong></div>`;
         rekapTableBody.innerHTML = rows.length ? '' : '<tr><td colspan="4" class="center" style="padding:18px;color:var(--text-muted);">Tidak ada lokasi yang cocok.</td></tr>';
         rows.forEach(r => {
           const tb = document.createElement('tbody');
@@ -1689,17 +1692,18 @@
       const totalPages = Math.max(1, Math.ceil(dates.length / pageSize));
       ghCurrentPage = Math.min(Math.max(1, ghCurrentPage), totalPages);
       const pageDates = dates.slice((ghCurrentPage - 1) * pageSize, ghCurrentPage * pageSize);
+
       globalHistoryList.innerHTML = pageDates.map(d => {
         const items = byDate.get(d);
-        const locCount = new Set(items.map(it => `${it.ppju}|||${it.alamat}`)).size;
+        const uniqueLocs = new Set(items.map(it => `${it.ppju}|||${it.alamat}`)).size;
         return `
           <div class="history-day-card">
             <button type="button" class="history-day-head">
               <span>📅 ${formatTanggalIndo(d)}</span>
-              <span class="history-day-meta"><span>${locCount} lokasi · ${items.length} item</span><span class="history-day-chevron">›</span></span>
+              <span class="history-day-meta"><span>${uniqueLocs} lokasi · ${items.length} item</span><span class="history-day-chevron">›</span></span>
             </button>
             <div class="history-day-items">
-              ${items.map(it => `<div class="history-item-row"><span><strong>${it.material}.</strong> (${it.ppju})<span class="history-loc-sub">${it.alamat}</span></span><span class="history-item-qty">${fmtNum(it.qty)} ${it.satuan}</span></div>`).join('')}
+              ${items.map(it => `<div class="history-item-row"><div><strong>${it.material}.</strong> (${it.ppju})<span class="history-loc-sub">${it.alamat}</span></div><span class="history-item-qty">${fmtNum(it.qty)} ${it.satuan}</span></div>`).join('')}
             </div>
           </div>`;
       }).join('');
