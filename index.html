@@ -790,6 +790,11 @@
 
     <div id="locationList" class="location-list"></div>
     <div id="emptyLocationBox" class="empty-box hidden">Tidak Ada Lokasi Yang Cocok Dengan Filter Atau Pencarian.</div>
+    <div id="locationPagination" class="history-pagination hidden" style="margin-top:12px;">
+      <button type="button" id="locPrevPageBtn" class="rekap-nav-btn">‹ Prev</button>
+      <span id="locPageInfo">Hal 1 / 1</span>
+      <button type="button" id="locNextPageBtn" class="rekap-nav-btn">Next ›</button>
+    </div>
   </main>
 
   <!-- SESI 2: DETAIL LOKASI -->
@@ -997,12 +1002,15 @@
     let activeRekapMaterial = null, rekapMaterialList = [], rekapSortKey = 'default', rekapSortDir = 'asc';
     let detailSortKey = 'default', detailSortDir = 'asc';
     let ghCurrentPage = 1;
+    let locCurrentPage = 1;
+    const LOC_PAGE_SIZE = 10;
 
     const $ = id => document.getElementById(id);
     const roleBadge = $('roleBadge'), adminAuthBtn = $('adminAuthBtn'), topbarRefreshBtn = $('topbarRefreshBtn'), themeToggleBtn = $('themeToggleBtn');
     const sumberSelect = $('sumberSelect'), filterRows = $('filterRows'), ppjuFilterGroup = $('ppjuFilterGroup'), ppjuPills = $('ppjuPills');
     const searchIcon = $('searchIcon'), searchInput = $('searchInput'), clearSearchBtn = $('clearSearchBtn'), dirMetaBar = $('dirMetaBar'), dirStats = $('dirStats');
     const errorBox = $('errorBox'), locationList = $('locationList'), emptyLocationBox = $('emptyLocationBox');
+    const locationPagination = $('locationPagination'), locPrevPageBtn = $('locPrevPageBtn'), locNextPageBtn = $('locNextPageBtn'), locPageInfo = $('locPageInfo');
     const session2Overlay = $('session2Overlay'), prevLocBtn = $('prevLocBtn'), nextLocBtn = $('nextLocBtn'), closeDetailBtn = $('closeDetailBtn');
     const detailAlamat = $('detailAlamat'), detailStatus = $('detailStatus'), detailStatusText = $('detailStatusText'), detailSumber = $('detailSumber');
     const detailPpjuBadge = $('detailPpjuBadge'), detailMulai = $('detailMulai'), detailSelesai = $('detailSelesai'), detailDurasi = $('detailDurasi');
@@ -1197,6 +1205,7 @@
         ppjuPills.querySelectorAll('[data-ppju]').forEach(btn => {
           btn.addEventListener('click', () => {
             activePpju = activePpju === btn.dataset.ppju ? '' : btn.dataset.ppju;
+            locCurrentPage = 1;
             ppjuPills.querySelectorAll('[data-ppju]').forEach(b => b.classList.toggle('active', b.dataset.ppju === activePpju));
             applyFilters();
           });
@@ -1204,6 +1213,7 @@
         filterRows.classList.remove('hidden');
         ppjuFilterGroup.classList.toggle('hidden', ppjuNames.length === 0);
         dirMetaBar.classList.remove('hidden');
+        locCurrentPage = 1;
         setLoadingState(false);
         applyFilters();
       } catch (err) {
@@ -1230,7 +1240,7 @@
         ${!activePpju ? `<span class="stat-sep">·</span>
         <button type="button" class="stat-btn stat-total ${activeLocStatus === '' ? 'active' : ''}" data-st="">${base.length} Lokasi</button>` : ''}`;
       dirStats.querySelectorAll('[data-st]').forEach(b => {
-        b.addEventListener('click', () => { activeLocStatus = b.dataset.st; applyFilters(); });
+        b.addEventListener('click', () => { activeLocStatus = b.dataset.st; locCurrentPage = 1; applyFilters(); });
       });
 
       currentFilteredLocations = base.filter(l => {
@@ -1243,8 +1253,25 @@
         return toIsoDate(b.selesai || b.mulai).localeCompare(toIsoDate(a.selesai || a.mulai));
       });
 
-      emptyLocationBox.classList.toggle('hidden', currentFilteredLocations.length > 0);
-      locationList.innerHTML = currentFilteredLocations.map((l, idx) => {
+      renderLocationListPage();
+    }
+
+    function renderLocationListPage() {
+      const total = currentFilteredLocations.length;
+      emptyLocationBox.classList.toggle('hidden', total > 0);
+      if (total === 0) {
+        locationList.innerHTML = '';
+        locationPagination.classList.add('hidden');
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(total / LOC_PAGE_SIZE));
+      locCurrentPage = Math.min(Math.max(1, locCurrentPage), totalPages);
+      const startIdx = (locCurrentPage - 1) * LOC_PAGE_SIZE;
+      const pageItems = currentFilteredLocations.slice(startIdx, startIdx + LOC_PAGE_SIZE);
+
+      locationList.innerHTML = pageItems.map((l, offset) => {
+        const idx = startIdx + offset;
         const closed = !!l.selesai;
         const dur = calcDurasi(l.mulai, l.selesai);
         const cIdx = ppjuColorMap[l.ppju] ?? 0;
@@ -1267,6 +1294,11 @@
       locationList.querySelectorAll('[data-loc-idx]').forEach(el => {
         el.addEventListener('click', () => openDetail(parseInt(el.dataset.locIdx, 10)));
       });
+
+      locPageInfo.textContent = `Hal ${locCurrentPage} / ${totalPages}`;
+      locPrevPageBtn.disabled = locCurrentPage <= 1;
+      locNextPageBtn.disabled = locCurrentPage >= totalPages;
+      locationPagination.classList.toggle('hidden', totalPages <= 1);
     }
 
     function openDetail(idx) {
@@ -1608,11 +1640,11 @@
           <div class="take-batch-qty-wrap"><input type="text" inputmode="decimal" class="mini-input take-batch-qty" placeholder="Qty" /></div>
         </div>`).join('');
       takeBatchList.querySelectorAll('.take-batch-qty').forEach(i => i.addEventListener('input', updateTakeValidation));
+      confirmTakeBtn.disabled = true;
       updateTakeValidation();
       takeModal.classList.remove('hidden');
     }
 
-    // Event Listeners
     sumberSelect.addEventListener('change', () => { if (sumberSelect.value) loadSourceData(sumberSelect.value); });
     topbarRefreshBtn.addEventListener('click', () => { if (currentSourceKey) loadSourceData(currentSourceKey); });
     themeToggleBtn.addEventListener('click', () => {
@@ -1620,8 +1652,20 @@
       document.documentElement.setAttribute('data-theme', next);
       themeToggleBtn.textContent = next === 'dark' ? '☀️' : '🌙';
     });
-    searchInput.addEventListener('input', applyFilters);
-    clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; applyFilters(); });
+    searchInput.addEventListener('input', () => { locCurrentPage = 1; applyFilters(); });
+    clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; locCurrentPage = 1; applyFilters(); });
+    locPrevPageBtn.addEventListener('click', () => {
+      if (locCurrentPage > 1) {
+        locCurrentPage--;
+        renderLocationListPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    locNextPageBtn.addEventListener('click', () => {
+      locCurrentPage++;
+      renderLocationListPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     tabMaterialsBtn.addEventListener('click', () => switchDetailTab('materials'));
     tabHistoryBtn.addEventListener('click', () => switchDetailTab('history'));
     document.querySelectorAll('[data-mat-filter]').forEach(b => b.addEventListener('click', () => { activeMatFilter = activeMatFilter === b.dataset.matFilter ? '' : b.dataset.matFilter; renderDetailMaterials(); }));
