@@ -687,13 +687,49 @@
     .history-pagination {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--text-muted);
+    }
+    .pg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--text-body);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+    }
+    .pg-btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); }
+    .pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .pg-btn.is-active {
+      background: var(--sisa-accent);
+      border-color: var(--sisa-accent);
+      color: #ffffff;
+    }
+    .pg-ellipsis {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 30px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      user-select: none;
     }
 
     /* BATCH TAKE MODAL */
@@ -790,11 +826,7 @@
 
     <div id="locationList" class="location-list"></div>
     <div id="emptyLocationBox" class="empty-box hidden">Tidak Ada Lokasi Yang Cocok Dengan Filter Atau Pencarian.</div>
-    <div id="locationPagination" class="history-pagination hidden" style="margin-top:12px;">
-      <button type="button" id="locPrevPageBtn" class="rekap-nav-btn">‹ Prev</button>
-      <span id="locPageInfo">Hal 1 / 1</span>
-      <button type="button" id="locNextPageBtn" class="rekap-nav-btn">Next ›</button>
-    </div>
+    <div id="locationPagination" class="history-pagination hidden" style="margin-top:12px;"></div>
   </main>
 
   <!-- SESI 2: DETAIL LOKASI -->
@@ -947,11 +979,7 @@
         <select id="ghMonthSelect" class="rekap-filter-select is-placeholder" aria-label="Filter Bulan Riwayat"><option value="">Bulan</option></select>
       </div>
       <div id="globalHistoryList" class="history-modal-scroll"></div>
-      <div class="history-pagination">
-        <button type="button" id="ghPrevPageBtn" class="rekap-nav-btn">‹ Prev</button>
-        <span id="ghPageInfo">Hal 1 / 1</span>
-        <button type="button" id="ghNextPageBtn" class="rekap-nav-btn">Next ›</button>
-      </div>
+      <div id="ghPagination" class="history-pagination"></div>
     </div>
   </div>
 
@@ -1010,7 +1038,7 @@
     const sumberSelect = $('sumberSelect'), filterRows = $('filterRows'), ppjuFilterGroup = $('ppjuFilterGroup'), ppjuPills = $('ppjuPills');
     const searchIcon = $('searchIcon'), searchInput = $('searchInput'), clearSearchBtn = $('clearSearchBtn'), dirMetaBar = $('dirMetaBar'), dirStats = $('dirStats');
     const errorBox = $('errorBox'), locationList = $('locationList'), emptyLocationBox = $('emptyLocationBox');
-    const locationPagination = $('locationPagination'), locPrevPageBtn = $('locPrevPageBtn'), locNextPageBtn = $('locNextPageBtn'), locPageInfo = $('locPageInfo');
+    const locationPagination = $('locationPagination');
     const session2Overlay = $('session2Overlay'), prevLocBtn = $('prevLocBtn'), nextLocBtn = $('nextLocBtn'), closeDetailBtn = $('closeDetailBtn');
     const detailAlamat = $('detailAlamat'), detailStatus = $('detailStatus'), detailStatusText = $('detailStatusText'), detailSumber = $('detailSumber');
     const detailPpjuBadge = $('detailPpjuBadge'), detailMulai = $('detailMulai'), detailSelesai = $('detailSelesai'), detailDurasi = $('detailDurasi');
@@ -1025,7 +1053,7 @@
     const rekapPpjuFilterWrap = $('rekapPpjuFilterWrap'), rekapStatusFilterWrap = $('rekapStatusFilterWrap'), rekapSearchInput = $('rekapSearchInput'), rekapTableBody = $('rekapTableBody');
     const globalHistoryModal = $('globalHistoryModal'), openGlobalHistoryBtn = $('openGlobalHistoryBtn'), closeGlobalHistoryModal = $('closeGlobalHistoryModal');
     const globalHistorySubtitle = $('globalHistorySubtitle'), ghPpjuSelect = $('ghPpjuSelect'), ghStatusSelect = $('ghStatusSelect'), ghMonthSelect = $('ghMonthSelect');
-    const globalHistoryList = $('globalHistoryList'), ghPrevPageBtn = $('ghPrevPageBtn'), ghNextPageBtn = $('ghNextPageBtn'), ghPageInfo = $('ghPageInfo');
+    const globalHistoryList = $('globalHistoryList'), ghPagination = $('ghPagination');
     const adminLoginModal = $('adminLoginModal'), closeLoginModal = $('closeLoginModal'), adminEmailInput = $('adminEmailInput'), adminPinInput = $('adminPinInput'), loginErrorMsg = $('loginErrorMsg'), confirmLoginBtn = $('confirmLoginBtn');
     const takeModal = $('takeModal'), cancelTakeBtn = $('cancelTakeBtn'), takeModalTitle = $('takeModalTitle'), takeDateInput = $('takeDateInput');
     const takeBatchList = $('takeBatchList'), takeBatchHelper = $('takeBatchHelper'), takeErrorMsg = $('takeErrorMsg'), confirmTakeBtn = $('confirmTakeBtn');
@@ -1210,50 +1238,115 @@
             applyFilters();
           });
         });
-        filterRows.classList.remove('hidden');
         ppjuFilterGroup.classList.toggle('hidden', ppjuNames.length === 0);
+        filterRows.classList.toggle('hidden', ppjuNames.length === 0);
         dirMetaBar.classList.remove('hidden');
         locCurrentPage = 1;
-        setLoadingState(false);
         applyFilters();
       } catch (err) {
-        setLoadingState(false);
         errorBox.textContent = err.message;
         errorBox.classList.remove('hidden');
+      } finally {
+        setLoadingState(false);
       }
     }
 
     function applyFilters() {
       const q = searchInput.value.trim().toLowerCase();
       clearSearchBtn.classList.toggle('hidden', !q);
-      const base = allLocations.filter(l => {
+
+      const byPpjuAndSearch = allLocations.filter(l => {
         if (activePpju && l.ppju !== activePpju) return false;
-        if (q && !l.alamat.toLowerCase().includes(q)) return false;
+        if (q && !String(l.alamat || '').toLowerCase().includes(q)) return false;
         return true;
-      });
-      const runningCount = base.filter(l => !l.selesai).length;
-      const closedCount = base.filter(l => !!l.selesai).length;
-      dirStats.innerHTML = `
-        <button type="button" class="stat-btn stat-running ${activeLocStatus === 'running' ? 'active' : ''}" data-st="running">${runningCount} Berjalan</button>
-        <span class="stat-sep">·</span>
-        <button type="button" class="stat-btn stat-closed ${activeLocStatus === 'closed' ? 'active' : ''}" data-st="closed">${closedCount} Selesai</button>
-        ${!activePpju ? `<span class="stat-sep">·</span>
-        <button type="button" class="stat-btn stat-total ${activeLocStatus === '' ? 'active' : ''}" data-st="">${base.length} Lokasi</button>` : ''}`;
-      dirStats.querySelectorAll('[data-st]').forEach(b => {
-        b.addEventListener('click', () => { activeLocStatus = b.dataset.st; locCurrentPage = 1; applyFilters(); });
       });
 
-      currentFilteredLocations = base.filter(l => {
-        if (activeLocStatus === 'running' && l.selesai) return false;
-        if (activeLocStatus === 'closed' && !l.selesai) return false;
-        return true;
-      }).sort((a, b) => {
-        const aC = !!a.selesai, bC = !!b.selesai;
-        if (aC !== bC) return aC ? 1 : -1;
-        return toIsoDate(b.selesai || b.mulai).localeCompare(toIsoDate(a.selesai || a.mulai));
+      const runningCount = byPpjuAndSearch.filter(l => !l.selesai).length;
+      const closedCount = byPpjuAndSearch.filter(l => !!l.selesai).length;
+      const totalCount = byPpjuAndSearch.length;
+
+      let statsHtml = `
+        <button type="button" class="stat-btn stat-running ${activeLocStatus === 'running' ? 'active' : ''}" data-stat-status="running">${runningCount} Berjalan</button>
+        <span class="stat-sep">·</span>
+        <button type="button" class="stat-btn stat-closed ${activeLocStatus === 'closed' ? 'active' : ''}" data-stat-status="closed">${closedCount} Selesai</button>`;
+      if (!activePpju) {
+        statsHtml += `
+        <span class="stat-sep">·</span>
+        <button type="button" class="stat-btn stat-total ${activeLocStatus === '' ? 'active' : ''}" data-stat-status="">${totalCount} Lokasi</button>`;
+      }
+      dirStats.innerHTML = statsHtml;
+      dirStats.querySelectorAll('[data-stat-status]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.statStatus;
+          activeLocStatus = (val && activeLocStatus === val) ? '' : val;
+          locCurrentPage = 1;
+          applyFilters();
+        });
       });
+
+      currentFilteredLocations = byPpjuAndSearch
+        .filter(l => {
+          if (activeLocStatus === 'running') return !l.selesai;
+          if (activeLocStatus === 'closed') return !!l.selesai;
+          return true;
+        })
+        .slice()
+        .sort((a, b) => {
+          const aClosed = !!a.selesai;
+          const bClosed = !!b.selesai;
+          if (aClosed !== bClosed) return aClosed ? 1 : -1;
+          return toIsoDate(b.selesai || b.mulai).localeCompare(toIsoDate(a.selesai || a.mulai));
+        });
 
       renderLocationListPage();
+    }
+
+    function renderPagination(container, currentPage, totalPages, onPageChange) {
+      if (totalPages <= 1) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+
+      const pages = [];
+      const sibling = 2; // jumlah halaman di kiri & kanan halaman aktif
+      let start = Math.max(2, currentPage - sibling);
+      let end = Math.min(totalPages - 1, currentPage + sibling);
+
+      if (currentPage <= 3) {
+        start = 2;
+        end = Math.min(totalPages - 1, 5);
+      } else if (currentPage >= totalPages - 2) {
+        start = Math.max(2, totalPages - 4);
+        end = totalPages - 1;
+      }
+
+      pages.push(1);
+      if (start > 2) pages.push('...');
+      for (let i = start; i <= end; i++) pages.push(i);
+      if (end < totalPages - 1) pages.push('...');
+      if (totalPages > 1) pages.push(totalPages);
+
+      let html = `<button type="button" class="pg-btn" data-pg="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}>Prev</button>`;
+      pages.forEach(p => {
+        if (p === '...') {
+          html += `<span class="pg-ellipsis">...</span>`;
+        } else {
+          html += `<button type="button" class="pg-btn ${p === currentPage ? 'is-active' : ''}" data-pg="${p}">${p}</button>`;
+        }
+      });
+      html += `<button type="button" class="pg-btn" data-pg="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}>Next</button>`;
+
+      container.innerHTML = html;
+      container.querySelectorAll('button[data-pg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = parseInt(btn.dataset.pg, 10);
+          if (!isNaN(target) && target >= 1 && target <= totalPages && target !== currentPage) {
+            onPageChange(target);
+          }
+        });
+      });
     }
 
     function renderLocationListPage() {
@@ -1295,10 +1388,11 @@
         el.addEventListener('click', () => openDetail(parseInt(el.dataset.locIdx, 10)));
       });
 
-      locPageInfo.textContent = `Hal ${locCurrentPage} / ${totalPages}`;
-      locPrevPageBtn.disabled = locCurrentPage <= 1;
-      locNextPageBtn.disabled = locCurrentPage >= totalPages;
-      locationPagination.classList.toggle('hidden', totalPages <= 1);
+      renderPagination(locationPagination, locCurrentPage, totalPages, page => {
+        locCurrentPage = page;
+        renderLocationListPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     }
 
     function openDetail(idx) {
@@ -1586,7 +1680,9 @@
       globalHistorySubtitle.textContent = `${dates.length} Kali Pengambilan · ${fp || 'Semua PPJU'}`;
       if (!dates.length) {
         globalHistoryList.innerHTML = '<div class="empty-box">Tidak ada riwayat pengambilan sesuai filter.</div>';
-        ghPageInfo.textContent = 'Hal 0 / 0'; ghPrevPageBtn.disabled = true; ghNextPageBtn.disabled = true; return;
+        ghPagination.innerHTML = '';
+        ghPagination.classList.add('hidden');
+        return;
       }
       const listHeight = globalHistoryList.clientHeight || Math.max(360, window.innerHeight * 0.58);
       const pageSize = Math.max(5, Math.floor(listHeight / 46));
@@ -1608,9 +1704,10 @@
           </div>`;
       }).join('');
       globalHistoryList.querySelectorAll('.history-day-head').forEach(b => b.addEventListener('click', () => b.closest('.history-day-card').classList.toggle('is-open')));
-      ghPageInfo.textContent = `Hal ${ghCurrentPage} / ${totalPages}`;
-      ghPrevPageBtn.disabled = ghCurrentPage <= 1;
-      ghNextPageBtn.disabled = ghCurrentPage >= totalPages;
+      renderPagination(ghPagination, ghCurrentPage, totalPages, page => {
+        ghCurrentPage = page;
+        renderGlobalHistory();
+      });
     }
 
     function updateTakeValidation() {
@@ -1654,18 +1751,6 @@
     });
     searchInput.addEventListener('input', () => { locCurrentPage = 1; applyFilters(); });
     clearSearchBtn.addEventListener('click', () => { searchInput.value = ''; locCurrentPage = 1; applyFilters(); });
-    locPrevPageBtn.addEventListener('click', () => {
-      if (locCurrentPage > 1) {
-        locCurrentPage--;
-        renderLocationListPage();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
-    locNextPageBtn.addEventListener('click', () => {
-      locCurrentPage++;
-      renderLocationListPage();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
     tabMaterialsBtn.addEventListener('click', () => switchDetailTab('materials'));
     tabHistoryBtn.addEventListener('click', () => switchDetailTab('history'));
     document.querySelectorAll('[data-mat-filter]').forEach(b => b.addEventListener('click', () => { activeMatFilter = activeMatFilter === b.dataset.matFilter ? '' : b.dataset.matFilter; renderDetailMaterials(); }));
@@ -1723,8 +1808,6 @@
     ghPpjuSelect.addEventListener('change', () => { syncSelectPlaceholder(ghPpjuSelect); ghCurrentPage = 1; renderGlobalHistory(); });
     ghStatusSelect.addEventListener('change', () => { syncSelectPlaceholder(ghStatusSelect); ghCurrentPage = 1; renderGlobalHistory(); });
     ghMonthSelect.addEventListener('change', () => { syncSelectPlaceholder(ghMonthSelect); ghCurrentPage = 1; renderGlobalHistory(); });
-    ghPrevPageBtn.addEventListener('click', () => { if (ghCurrentPage > 1) { ghCurrentPage--; renderGlobalHistory(); } });
-    ghNextPageBtn.addEventListener('click', () => { ghCurrentPage++; renderGlobalHistory(); });
 
     editSelesaiBtn.addEventListener('click', () => {
       const loc = currentFilteredLocations[currentLocationIndex];
