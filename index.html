@@ -1563,8 +1563,8 @@
         rekapBackBtn.classList.remove('hidden');
         closeRekapModal.classList.add('hidden');
         rekapNavBar.classList.remove('hidden');
-        rekapPpjuFilterWrap.classList.add('hidden');
-        rekapStatusFilterWrap.classList.add('hidden');
+        rekapPpjuFilterWrap.classList.remove('hidden');
+        rekapStatusFilterWrap.classList.remove('hidden');
         const curIdx = rekapMaterialList.findIndex(m => m.key === activeRekapMaterial.key);
         rekapPrevMatBtn.disabled = curIdx <= 0;
         rekapNextMatBtn.disabled = curIdx === -1 || curIdx >= rekapMaterialList.length - 1;
@@ -1592,7 +1592,7 @@
           if (rekapSortKey === 'name') return a.alamat.localeCompare(b.alamat, 'id') * dir;
           return (a[rekapSortKey] - b[rekapSortKey]) * dir;
         });
-        rekapSubtitle.textContent = `${rows.length} Lokasi · ${filterPpju || 'Semua PPJU'}`;
+        rekapSubtitle.textContent = `${rows.length} Lokasi`;
         rekapTableBody.innerHTML = rows.length ? '' : '<tr><td colspan="4" class="center" style="padding:18px;color:var(--text-muted);">Tidak ada lokasi yang cocok.</td></tr>';
         rows.forEach(r => {
           const tb = document.createElement('tbody');
@@ -1617,7 +1617,7 @@
       rekapStatusFilterWrap.classList.remove('hidden');
       rekapModalTitle.textContent = 'Rekapitulasi Material';
       rekapSearchInput.placeholder = 'Cari nama material...';
-      rekapSubtitle.textContent = `${filterPpju ? filterPpju + ' · ' : 'Semua PPJU · '}${scope.length} Lokasi`;
+      rekapSubtitle.textContent = `${scope.length} Lokasi`;
       updateRekapSortHeaders();
 
       const map = new Map();
@@ -1677,7 +1677,7 @@
         }));
       });
       const dates = Array.from(byDate.keys()).sort((a, b) => b.localeCompare(a));
-      globalHistorySubtitle.textContent = `${dates.length} Kali Pengambilan · ${fp || 'Semua PPJU'}`;
+      globalHistorySubtitle.textContent = `${dates.length} Kali Pengambilan`;
       if (!dates.length) {
         globalHistoryList.innerHTML = '<div class="empty-box">Tidak ada riwayat pengambilan sesuai filter.</div>';
         ghPagination.innerHTML = '';
